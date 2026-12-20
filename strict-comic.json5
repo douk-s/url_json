@@ -12145,6 +12145,2646 @@
               }
             }
           }
+        },
+        {
+          "name": "The Under",
+          "baseUrl": "https://theunder.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://theunder.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://theunder.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "KICKS",
+          "baseUrl": "https://kicks.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://kicks.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://kicks.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Raining Knives",
+          "baseUrl": "https://je-re-my.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://je-re-my.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://je-re-my.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Taxipsychy",
+          "baseUrl": "https://taxipsychy.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://taxipsychy.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://taxipsychy.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Game Warped",
+          "baseUrl": "https://gamewarped.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://gamewarped.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://gamewarped.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "HawkandFlo Adventures!",
+          "baseUrl": "https://hawkandfloadventures.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://hawkandfloadventures.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://hawkandfloadventures.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Kingdom of Cats",
+          "baseUrl": "https://kingdomofcats.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://kingdomofcats.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://kingdomofcats.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tusk",
+          "baseUrl": "https://thelandoftusk.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://thelandoftusk.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://thelandoftusk.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Word is the Bird",
+          "baseUrl": "https://wordisthebird.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://wordisthebird.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://wordisthebird.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vanilla Mizrahi",
+          "baseUrl": "https://vanillamizrahi.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://vanillamizrahi.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://vanillamizrahi.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sleight of Hand",
+          "baseUrl": "https://sleightofhand.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://sleightofhand.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://sleightofhand.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Kristal Cosmic",
+          "baseUrl": "https://kristal-cosmic.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://kristal-cosmic.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://kristal-cosmic.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nervvy Nelly's New Gig",
+          "baseUrl": "https://nervvynelly.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://nervvynelly.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://nervvynelly.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Forest Reckoning",
+          "baseUrl": "https://forestreckoning.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://forestreckoning.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://forestreckoning.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Turn Back the Sun",
+          "baseUrl": "https://tbts.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://tbts.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://tbts.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Withdrawn",
+          "baseUrl": "https://withdrawncomic.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://withdrawncomic.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://withdrawncomic.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Legends of Candralar",
+          "baseUrl": "https://legendsofcandralar.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://legendsofcandralar.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://legendsofcandralar.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Weird in a Can",
+          "baseUrl": "https://weirdinacan.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://weirdinacan.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://weirdinacan.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "King Fish of the Charles",
+          "baseUrl": "https://kingfishofthecharles.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://kingfishofthecharles.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://kingfishofthecharles.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Dark Paradise",
+          "baseUrl": "https://darkparadise.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://darkparadise.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://darkparadise.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alien Heart",
+          "baseUrl": "https://alienheart.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://alienheart.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://alienheart.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "First Song",
+          "baseUrl": "https://firstsong.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://firstsong.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://firstsong.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Adventure Club",
+          "baseUrl": "https://adventureclub.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://adventureclub.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://adventureclub.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bananas",
+          "baseUrl": "https://itsbananas.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://itsbananas.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://itsbananas.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Splitting Image",
+          "baseUrl": "https://splittingimage.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://splittingimage.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://splittingimage.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Twin Runes",
+          "baseUrl": "https://twinrunes.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://twinrunes.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://twinrunes.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "WONDERPUNCH!",
+          "baseUrl": "https://wonderpunch.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://wonderpunch.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://wonderpunch.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nuclear Summer 1997",
+          "baseUrl": "https://ns97.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://ns97.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://ns97.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sever & Pierce",
+          "baseUrl": "https://severandpierce.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://severandpierce.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://severandpierce.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Saffron",
+          "baseUrl": "https://saffron.webcomic.ws",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://saffron.webcomic.ws/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://saffron.webcomic.ws/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -15685,6 +18325,3614 @@
               }
             }
           }
+        },
+        {
+          "name": "what happens next",
+          "baseUrl": "https://whathappensnext.webcomic.ws",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://whathappensnext.webcomic.ws/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://whathappensnext.webcomic.ws/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Home",
+          "baseUrl": "https://home-comic.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://home-comic.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://home-comic.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "-Zebra Girl-",
+          "baseUrl": "https://zebragirl.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://zebragirl.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://zebragirl.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Wastelanders Anonymous",
+          "baseUrl": "https://wastelanders.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://wastelanders.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://wastelanders.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Aether: Earth and Sun",
+          "baseUrl": "https://aether.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://aether.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://aether.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Marble Gate Dungeon - The Comic Series",
+          "baseUrl": "https://marblegate.webcomic.ws",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://marblegate.webcomic.ws/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://marblegate.webcomic.ws/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crimson Knights",
+          "baseUrl": "https://crimsonknights.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://crimsonknights.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://crimsonknights.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ignition Zero",
+          "baseUrl": "https://ignitionzero.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://ignitionzero.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://ignitionzero.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Heavy Metal Sailor Moon",
+          "baseUrl": "https://hmsm.the-comic.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://hmsm.the-comic.org/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://hmsm.the-comic.org/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Aethernaut",
+          "baseUrl": "https://aethernaut.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://aethernaut.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://aethernaut.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The Emergency Coven",
+          "baseUrl": "https://emergencycoven.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://emergencycoven.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://emergencycoven.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Trixie Slaughteraxe for President",
+          "baseUrl": "https://trixie.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://trixie.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://trixie.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "A-Ville",
+          "baseUrl": "https://a-ville.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://a-ville.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://a-ville.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bog Man",
+          "baseUrl": "https://bogman.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://bogman.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://bogman.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Gnosis",
+          "baseUrl": "https://gnosis.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://gnosis.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://gnosis.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "+1",
+          "baseUrl": "https://plus-one.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://plus-one.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://plus-one.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sandbox Drama",
+          "baseUrl": "https://sandboxdrama.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://sandboxdrama.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://sandboxdrama.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Captain Gold and the Robotrons",
+          "baseUrl": "https://robotrons.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://robotrons.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://robotrons.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tiger Wrestling",
+          "baseUrl": "https://anybodythere.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://anybodythere.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://anybodythere.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Stanton Creek",
+          "baseUrl": "https://stantoncreek.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://stantoncreek.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://stantoncreek.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Godcleaver",
+          "baseUrl": "https://godcleaver.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://godcleaver.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://godcleaver.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Devils Moon",
+          "baseUrl": "https://devilsmoon.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://devilsmoon.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://devilsmoon.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Solanaceae - Prologue",
+          "baseUrl": "https://solanaceaeprologue.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://solanaceaeprologue.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://solanaceaeprologue.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Dragons and Silk",
+          "baseUrl": "https://dragonsandsilk.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://dragonsandsilk.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://dragonsandsilk.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tails from the Wasteland",
+          "baseUrl": "https://tailsfromthewasteland.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://tailsfromthewasteland.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://tailsfromthewasteland.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The Sword Interval",
+          "baseUrl": "https://swordinterval.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://swordinterval.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://swordinterval.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mildreth of the Night",
+          "baseUrl": "https://mildreth.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://mildreth.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://mildreth.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Owl People",
+          "baseUrl": "https://owl-people.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://owl-people.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://owl-people.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Shadewalk",
+          "baseUrl": "https://shadewalk.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://shadewalk.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://shadewalk.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Idyllic Island",
+          "baseUrl": "https://idyllicisland.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://idyllicisland.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://idyllicisland.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Untrammeled",
+          "baseUrl": "https://untrammeled.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://untrammeled.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://untrammeled.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Loud Era",
+          "baseUrl": "https://loudera.webcomic.ws",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://loudera.webcomic.ws/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://loudera.webcomic.ws/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Theia Mania",
+          "baseUrl": "https://theiamania.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://theiamania.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://theiamania.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Now Hiring",
+          "baseUrl": "https://nowhiring.cfw.me",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://nowhiring.cfw.me/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://nowhiring.cfw.me/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Red Rabbit",
+          "baseUrl": "https://redrabbit.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://redrabbit.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://redrabbit.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "A Day in Hillsburg",
+          "baseUrl": "https://hillsburg.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://hillsburg.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://hillsburg.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ultraviolents",
+          "baseUrl": "https://ultraviolents.webcomic.ws",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://ultraviolents.webcomic.ws/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://ultraviolents.webcomic.ws/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The Alchemists Collective",
+          "baseUrl": "https://alchemistscollective.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://alchemistscollective.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://alchemistscollective.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sacrimony",
+          "baseUrl": "https://sacrimony.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://sacrimony.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://sacrimony.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Seeking Salvation",
+          "baseUrl": "https://seekingsalvation.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://seekingsalvation.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://seekingsalvation.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bad Company",
+          "baseUrl": "https://badcompany.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://badcompany.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://badcompany.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -16135,6 +22383,182 @@
                 "assets": {
                   "headers": {
                     "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Where the Heart Is",
+          "baseUrl": "https://wthicomic.webcomic.ws",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://wthicomic.webcomic.ws/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://wthicomic.webcomic.ws/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cargo",
+          "baseUrl": "https://cargo.thecomicseries.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://cargo.thecomicseries.com/archive/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "join": [
+                        "{{archiveUrl}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "archiveUrl": {
+                    "init": "https://cargo.thecomicseries.com/archive/"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img#comicimage",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
                   }
                 }
               }

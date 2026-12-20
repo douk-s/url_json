@@ -22008,6 +22008,1066 @@
               }
             }
           }
+        },
+        {
+          "name": "peertube.1984.cz · 公开视频",
+          "baseUrl": "https://peertube.1984.cz",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peertube\\.1984\\.cz/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.f3a.net · 公开视频",
+          "baseUrl": "https://tube.f3a.net",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.f3a\\.net/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.t-dose.org · 公开视频",
+          "baseUrl": "https://tube.t-dose.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.t-dose\\.org/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peertube.cloud.nerdraum.de · 公开视频",
+          "baseUrl": "https://peertube.cloud.nerdraum.de",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peertube\\.cloud\\.nerdraum\\.de/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "video.2bpencil.online · 公开视频",
+          "baseUrl": "https://video.2bpencil.online",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://video\\.2bpencil\\.online/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peer.acidfog.com · 公开视频",
+          "baseUrl": "https://peer.acidfog.com",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peer\\.acidfog\\.com/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "benslightofday.com · 公开视频",
+          "baseUrl": "https://benslightofday.com",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://benslightofday\\.com/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "piraten.space · 公开视频",
+          "baseUrl": "https://piraten.space",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://piraten\\.space/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.dddug.in · 公开视频",
+          "baseUrl": "https://tube.dddug.in",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.dddug\\.in/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peertube.skorpil.cz · 公开视频",
+          "baseUrl": "https://peertube.skorpil.cz",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peertube\\.skorpil\\.cz/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -28707,6 +29767,1384 @@
               }
             }
           }
+        },
+        {
+          "name": "elltube.gr · 公开视频",
+          "baseUrl": "https://elltube.gr",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://elltube\\.gr/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peertube.teftera.com · 公开视频",
+          "baseUrl": "https://peertube.teftera.com",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peertube\\.teftera\\.com/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "pt.minhinprom.ru · 公开视频",
+          "baseUrl": "https://pt.minhinprom.ru",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://pt\\.minhinprom\\.ru/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.felinn.org · 公开视频",
+          "baseUrl": "https://tube.felinn.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.felinn\\.org/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peertube.great-service.de · 公开视频",
+          "baseUrl": "https://peertube.great-service.de",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peertube\\.great-service\\.de/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "video.mttv.it · 公开视频",
+          "baseUrl": "https://video.mttv.it",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://video\\.mttv\\.it/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peertube.th3rdsergeevich.xyz · 公开视频",
+          "baseUrl": "https://peertube.th3rdsergeevich.xyz",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peertube\\.th3rdsergeevich\\.xyz/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.yourdata.network · 公开视频",
+          "baseUrl": "https://tube.yourdata.network",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.yourdata\\.network/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "peer.pvddhhnk.nl · 公开视频",
+          "baseUrl": "https://peer.pvddhhnk.nl",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://peer\\.pvddhhnk\\.nl/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "videos.sabbai.one · 公开视频",
+          "baseUrl": "https://videos.sabbai.one",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://videos\\.sabbai\\.one/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "video.fassberg.app · 公开视频",
+          "baseUrl": "https://video.fassberg.app",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://video\\.fassberg\\.app/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.niel.me · 公开视频",
+          "baseUrl": "https://tube.niel.me",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.niel\\.me/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tube.sinux.pl · 公开视频",
+          "baseUrl": "https://tube.sinux.pl",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "author": "$.channel.displayName",
+                    "summary": "$.description"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.streamingPlaylists[*]",
+                  "fields": {
+                    "title": "{{playlistLabel}}",
+                    "url": {
+                      "rule": "$.playlistUrl",
+                      "regex": "^(https://tube\\.sinux\\.pl/[^?#]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -29206,6 +31644,206 @@
                       "replacements": [
                         {
                           "pattern": "^.*/",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "[-_]",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "join": [
+                        "{{url}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "url": {
+                      "rule": "video source[src]@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "video/mp4"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PORNTREX · 成人短片",
+          "baseUrl": "https://www.porntrex.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 30
+                },
+                "response": {
+                  "list": ".video-item a.thumb[href^=\"https://www.porntrex.com/\"]",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^https?://[^/]+/",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "[-_]",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "join": [
+                        "{{url}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "url": {
+                      "rule": "script:containsData(video_url)@html",
+                      "regex": "['\"]?video_url['\"]?\\s*:\\s*['\"](https://(?:[a-zA-Z0-9])[^'\"]+\\.mp4[^'\"]*)['\"]"
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "video/mp4"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ALPHAPORNO · 成人短片",
+          "baseUrl": "https://m.alphaporno.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 30
+                },
+                "response": {
+                  "list": ".image-holder > a[href^=\"https://m.alphaporno.com/\"]",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^https?://[^/]+/",
                           "replacement": ""
                         },
                         {

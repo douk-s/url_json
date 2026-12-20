@@ -22748,6 +22748,801 @@
               }
             }
           }
+        },
+        {
+          "baseUrl": "https://www.biquge345.com",
+          "name": "笔趣阁 · biquge345.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.biquge345.com/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.biquge345\\.com)?/book/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.biquge345\\.com)?/chapter/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#txt@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.bqquge.org",
+          "name": "笔趣阁 · bqquge.org",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.bqquge.org/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.bqquge\\.org)?/[0-9]+$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.bqquge\\.org)?/[0-9]+/[0-9]+$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".con@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://shuqugu.org",
+          "name": "书趣谷 · shuqugu.org",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://shuqugu.org/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//shuqugu\\.org)?/book/[0-9]+_[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//shuqugu\\.org)?/book/[0-9]+_[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#booktxt@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.xs222.com",
+          "name": "顶点小说网 · xs222.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.xs222.com/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.xs222\\.com)?/html/[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.xs222\\.com)?/html/[0-9]+/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".font_max@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.6ksu.app",
+          "name": "6K小說網 · 6ksu.app",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.6ksu.app/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.6ksu\\.app)?/novel/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.6ksu\\.app)?/novel/[0-9]+/chapter/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".chapter@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://biquge.xin",
+          "name": "笔趣阁 · biquge.xin",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://biquge.xin/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//biquge\\.xin)?/book/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//biquge\\.xin)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#chaptercontent@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.piaotian.cc",
+          "name": "飄天文學 · piaotian.cc",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.piaotian.cc/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.piaotian\\.cc)?/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "dd a[href~=^((https?:)?//www\\.piaotian\\.cc)?/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#content@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.17kxs.com",
+          "name": "17k小说网 · 17kxs.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.17kxs.com/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.17kxs\\.com)?/book/[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.17kxs\\.com)?/book/[0-9]+/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".font_max@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.xbshu.com",
+          "name": "新笔趣阁 · xbshu.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.xbshu.com/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.xbshu\\.com)?/[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.xbshu\\.com)?/[0-9]+/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".font_max@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -30911,6 +31706,637 @@
               }
             }
           }
+        },
+        {
+          "baseUrl": "https://www.po18rr.com",
+          "name": "新御书屋 · po18rr.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.po18rr.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.po18rr\\.com)?/[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#content@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.po18shu.com",
+          "name": "PO18小说网 · po18shu.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.po18shu.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.po18shu\\.com)?/read/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "dd a[href~=^((https?:)?//www\\.po18shu\\.com)?/read/[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#main@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.haitangwenxue.com",
+          "name": "海棠文学 · haitangwenxue.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.haitangwenxue.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.haitangwenxue\\.com)?/read/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "dd a[href~=^((https?:)?//www\\.haitangwenxue\\.com)?/read/[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#main@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.haitang38.com",
+          "name": "海棠文学 · haitang38.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.haitang38.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.haitang38\\.com)?/book/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "dd a[href~=^((https?:)?//www\\.haitang38\\.com)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#content@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.po18k.com",
+          "name": "PO18文学 · po18k.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.po18k.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.po18k\\.com)?/book/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "dd a[href~=^((https?:)?//www\\.po18k\\.com)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#content@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.haitangshuwu.net",
+          "name": "海棠书屋 · haitangshuwu.net",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.haitangshuwu.net/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.haitangshuwu\\.net)?/book/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.haitangshuwu\\.net)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#YiJianZhan, #novelcontent, #rtext, #apage, #booktxt, #nr1, #content, #book_text, .readcontent, #TextContent, #article, #chaptercontent@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.po18cc.com",
+          "name": "PO文学 · po18cc.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.po18cc.com/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.po18cc\\.com)?/book/[0-9]+$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.po18cc\\.com)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#YiJianZhan, #novelcontent, #rtext, #apage, #booktxt, #nr1, #content, #book_text, .readcontent, #TextContent, #article, #chaptercontent@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -32214,6 +33640,543 @@
                 "output": {
                   "kind": "text",
                   "field": "body"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://uukanshu.cc",
+          "name": "UU看書 · uukanshu.cc",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://uukanshu.cc/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//uukanshu\\.cc)?/book/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "dd a[href~=^((https?:)?//uukanshu\\.cc)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".readcotent@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.dmxs.org",
+          "name": "耽美小说 · dmxs.org",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.dmxs.org/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.dmxs\\.org)?/cycs/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.dmxs\\.org)?/view/[0-9]+-[0-9]+-[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".read_chapterDetail@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.kanunu8.com",
+          "name": "努努书坊 · kanunu8.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.kanunu8.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.kanunu8\\.com)?/book[0-9]+/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#Article@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.biquge.tw",
+          "name": "笔趣阁 · biquge.tw",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.biquge.tw/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.biquge\\.tw)?/book/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.biquge\\.tw)?/book/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#chaptercontent@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://www.yqxs.com",
+          "name": "言情小说 · yqxs.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://www.yqxs.com/",
+                  "charset": "GBK"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//www\\.yqxs\\.com)?/yqxs_[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//www\\.yqxs\\.com)?/yqxs_[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "charset": "GBK"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#content@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseUrl": "https://sto9.com",
+          "name": "思兔閱讀 · sto9.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://sto9.com/"
+                },
+                "catalog": {
+                  "pageSize": 30,
+                  "searchFields": [
+                    "title"
+                  ]
+                },
+                "response": {
+                  "list": "a[href~=^((https?:)?//sto9\\.com)?/book/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^((https?:)?//sto9\\.com)?/txt/[0-9]+/[0-9]+\\.html$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": ".txtnav@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 25,
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
