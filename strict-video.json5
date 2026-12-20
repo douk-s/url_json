@@ -26003,6 +26003,417 @@
               }
             }
           }
+        },
+        {
+          "name": "越南资源",
+          "baseUrl": "https://api.vnzyz.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://api.vnzyz.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://api.vnzyz.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "搜AV资源 · 备用",
+          "baseUrl": "https://souavzy.net",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://souavzy.net/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://souavzy.net/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "黑料资源",
+          "baseUrl": "https://www.heiliaozyapi.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://www.heiliaozyapi.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://www.heiliaozyapi.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -28434,6 +28845,439 @@
                   "kind": "media",
                   "field": "url",
                   "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "星夜资源",
+          "baseUrl": "https://xyezy.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://xyezy.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://xyezy.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TNAFLIX · 成人短片",
+          "baseUrl": "https://www.tnaflix.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 30
+                },
+                "response": {
+                  "list": "a.video-thumb[href]",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "[-_]",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "join": [
+                        "{{url}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "url": {
+                      "rule": "video source[src]@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "video/mp4"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "XVIDEOS · 成人短片",
+          "baseUrl": "https://www.xvideos.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 30
+                },
+                "response": {
+                  "list": "div.thumb a[href^=\"/video.\"]",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.*/",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "[-_]",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "join": [
+                        "{{url}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "url": {
+                      "rule": "script:containsData(html5player.setVideoHLS)@html",
+                      "regex": "setVideoHLS\\(\\s*['\"](https://(?:[a-zA-Z0-9])[^'\"]+\\.m3u8[^'\"]*)['\"]"
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SPANKINGTUBE · 成人短片",
+          "baseUrl": "https://www.spankingtube.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 30
+                },
+                "response": {
+                  "list": ".h-100 a[href^=\"/video/\"]",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.*/",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "[-_]",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head title@text"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "head > title",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "join": [
+                        "{{url}}"
+                      ]
+                    }
+                  }
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "url": {
+                      "rule": "video source[src]@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "mimeType": "video/mp4"
                 }
               }
             }
