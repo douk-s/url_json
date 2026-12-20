@@ -6849,5 +6849,116 @@
         }
       }
     }
+  },
+  {
+    "name": "Bug Martini · 上下篇",
+    "baseUrl": "https://www.bugmartini.com",
+    "request": {
+      "timeoutMs": 30000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/archives/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "replacements": [
+                  {
+                    "pattern": "\\s*[-–—]?\\s*Part 1$",
+                    "replacement": ""
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "td.archive-title a[href$=-part-1/]"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": {
+                "rule": "h2.post-title@text",
+                "replacements": [
+                  {
+                    "pattern": "\\s*[-–—]?\\s*Part 1$",
+                    "replacement": ""
+                  }
+                ]
+              }
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "regex": "part-([12])/?$",
+                "replacements": [
+                  {
+                    "pattern": "^([12])$",
+                    "replacement": "Part $1"
+                  }
+                ]
+              },
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "link[rel=canonical], a.comic-nav-next[href$=-part-2/]"
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "list": "#comic img"
+          }
+        }
+      }
+    }
   }
 ]

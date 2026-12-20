@@ -1,46 +1,46 @@
 {
   "name": "GiYU 严格实测配置订阅",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "appFormat": "统一配置订阅（JSON5 数组）",
   "counts": {
-    "novel": 102,
-    "comic": 63,
+    "novel": 103,
+    "comic": 64,
     "video": {
-      "total": 136,
-      "general": 12,
+      "total": 138,
+      "general": 14,
       "publicSeries": 124
     }
   },
   "files": [
     {
       "file": "strict-novel.json5",
-      "sha256": "f67788a7754db81407ae1d8ad79ec539896ed30a6569f19b2b28d792bc907e08",
-      "count": 102,
-      "bytes": 425559,
+      "sha256": "305a40b0c1f6b00c1470621c05d0bc494a2c13d0b5ec7549325a6fc5666a327b",
+      "count": 103,
+      "bytes": 427626,
       "type": "novel",
       "label": "小说"
     },
     {
       "file": "strict-comic.json5",
-      "sha256": "05e50eff8fb00fcd761c7c78a8d33a1e0b3d469c1f10af25616365b9faee7663",
-      "count": 63,
-      "bytes": 170717,
+      "sha256": "9d878072a5dc0a7b9bafaf750450d55ce0e602f7c0f07ffa53542878672816b2",
+      "count": 64,
+      "bytes": 173429,
       "type": "comic",
       "label": "漫画"
     },
     {
       "file": "strict-video.json5",
-      "sha256": "0cb7329f7af172c6a3f7a0c5b9d44eefef252596470ed03a6060da3a40a7c058",
-      "count": 136,
-      "bytes": 406869,
+      "sha256": "26fecd6fb91adb5f0f559973b3c32972eccfe1dc2e9eb555750038b1c1c36655",
+      "count": 138,
+      "bytes": 414015,
       "type": "video",
       "label": "视频（全部）"
     },
     {
       "file": "strict-video-general.json5",
-      "sha256": "ff61dffcaf74dfa15ea625e7d3e2fa40161dfa16e878280a974ddc05e923331e",
-      "count": 12,
-      "bytes": 42040,
+      "sha256": "7ddfea15975b840a51d9d0fcb24c412cba1937e93dc43a378f2089762d2b23aa",
+      "count": 14,
+      "bytes": 49186,
       "type": "video",
       "label": "视频：影视及动画（总包子集）"
     },
@@ -56,7 +56,16 @@
   "provenance": {
     "stage": "strict-20261220",
     "package": "strict-301-import-round35.zip",
-    "packageSha256": "bbed4b82e679584cd3781337f7b416694239ee824ca45428806ec01934519311"
+    "packageSha256": "bbed4b82e679584cd3781337f7b416694239ee824ca45428806ec01934519311",
+    "supplement": {
+      "date": "2026-12-21",
+      "sources": [
+        "非凡资源",
+        "暴风资源",
+        "Bug Martini · 上下篇",
+        "古诗集 · 古文典籍"
+      ]
+    }
   },
   "usage": [
     "在手机 GiYU 的“源分组管理”右上/右下“添加来源 → 添加订阅”中粘贴对应文件的 raw 链接。",
@@ -67,6 +76,6 @@
   "notes": [
     "严格验证：小说和漫画逐站至少两部作品、每部至少两章，验证正文或完整章节图片逐张解码和切章返回；视频使用隔离 Android 模拟器 Media3 验证实际播放、非静音音频、连续播放、拖动与切集。",
     "通过不代表所有内容长期可用；站点结构、版权状态或网络可达性可能变化。演示与仅返回播放链接的配置未计入。",
-    "视频 12 条为影视及动画系列；其余 124 条为教育、会议、创作或社区等公开系列，非影视剧站，已单独分包。"
+    "视频 14 条为影视及动画系列；其余 124 条为教育、会议、创作或社区等公开系列，非影视剧站，已单独分包。"
   ]
 }

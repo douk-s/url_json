@@ -15452,5 +15452,96 @@
         }
       }
     }
+  },
+  {
+    "name": "古诗集 · 古文典籍",
+    "baseUrl": "https://www.gushiji.org",
+    "request": {
+      "timeoutMs": 18000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/guwen/"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "list": "ul.m-dot-list-2 li a[href^=/guwen/b]",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "regex": "《(.+?)》"
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              },
+              "author": "em@text"
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "title": ".m-article-hd h1@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "list": ".plist ul.m-dot-list-2 li a[href^=/guwen/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "body": ".m-article-cn > p@allHtml"
+            }
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
   }
 ]
