@@ -53051,6 +53051,170 @@
               }
             }
           }
+        },
+        {
+          "name": "Pornhub · 集羽原生测试",
+          "baseUrl": "https://www.pornhub.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "encoded": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                },
+                "request": {
+                  "url": "https://www.pornhub.com/video/search?search={{encoded}}",
+                  "method": "GET",
+                  "timeoutMs": 15000,
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "networkidle"
+                    },
+                    "trigger": {
+                      "type": "script",
+                      "delayMs": 2100,
+                      "script": "(() => {\n    const collect=() => {\n        if (!document.body) return;\n        const visible = el => {\n            if (!el || !el.isConnected || !el.getClientRects().length) return false;\n            for (let p=el; p; p=p.parentElement) {\n                const s=getComputedStyle(p);\n                if (s.display==='none' || s.visibility==='hidden' || Number(s.opacity)===0 || p.hidden) return false;\n            }\n            return true;\n        };\n        const any = (root, selector) => Array.from(root.querySelectorAll(selector)).some(visible);\n        const ageGate = () => {\n            if (any(document,'#js-ageDisclaimerModal, #ageDisclaimerOverlay, #js-underageModal, #ageDisclaimerMainBG, [id*=\"ageVerif\" i], [class*=\"ageDisclaimer\" i], [class*=\"age-verification\" i]')) return true;\n            const prompt=/\\bI am (?:over )?18\\b|\\bverify your age\\b|\\bage[- ]restricted (?:website|site|content)\\b|if you are under 18|18 (?:years (?:of age )?)?or older|我已满\\s*18\\s*岁/i;\n            if (prompt.test(document.body.innerText || '')) return true;\n            return Array.from(document.querySelectorAll('button,[role=\"button\"],input[type=\"submit\"],dialog')).some(el=>prompt.test(el.textContent || el.value || ''));\n        };\n        const gated = () => ageGate() || any(document,'[role=\"dialog\"][aria-modal=\"true\"], form[action*=\"captcha\"], iframe[src*=\"captcha\"], form[action*=\"login\"]');\n        const access = () => ageGate() ? 'age' : 'verification';\n        if (!gated() && (location.origin!=='https://www.pornhub.com' || location.pathname!=='/video/search')) return;\n        const out=document.createElement('section');\n        out.id='giyu-ph-results';\n        out.hidden=true;\n        document.querySelectorAll('#giyu-ph-results').forEach(n=>n.remove());\n        const add=(title, url) => {\n            const a=document.createElement('a');\n            a.textContent=title; a.setAttribute('href',url); out.appendChild(a);\n        };\n        const seen=new Set();\n        if (gated()) {\n            out.dataset.giyuAccess=access();\n        } else {\n            const anchors=document.querySelectorAll('#videoSearchResult a[href*=\"view_video.php\"], li.videoBox a[href*=\"view_video.php\"], li[data-video-vkey] a[href*=\"view_video.php\"], .videoWrapper a[href*=\"view_video.php\"], .videoTitle a[href*=\"view_video.php\"], .title a[href*=\"view_video.php\"]');\n            for (const a of anchors) {\n                if (!visible(a) || a.closest('[data-ad], .sponsored, [data-sponsored=\"true\"]')) continue;\n                const title=(a.title || a.getAttribute('aria-label') || a.querySelector('img[alt]')?.alt || a.textContent || '').trim();\n                const url=new URL(a.href,location.href);\n                const key=url.searchParams.get('viewkey');\n                if (url.origin!==location.origin || url.pathname!=='/view_video.php' || !/^[a-zA-Z0-9_-]{4,96}$/.test(key||'') || seen.has(key) || !title) continue;\n                seen.add(key);\n                add(title, location.origin+'/view_video.php?viewkey='+key);\n            }\n        }\n        document.body.appendChild(out);\n    };\n    collect();\n    setTimeout(collect,1800);\n})();"
+                    },
+                    "extract": {
+                      "type": "html",
+                      "selector": "#giyu-ph-results"
+                    }
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#giyu-ph-results a",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "regex": "^(https://www\\.pornhub\\.com/view_video\\.php\\?viewkey=[A-Za-z0-9_-]+)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET",
+                  "timeoutMs": 25000,
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "networkidle"
+                    },
+                    "trigger": {
+                      "type": "script",
+                      "delayMs": 2100,
+                      "script": "(() => {\n    const collect=() => {\n        if (!document.body) return;\n        const visible = el => {\n            if (!el || !el.isConnected || !el.getClientRects().length) return false;\n            for (let p=el; p; p=p.parentElement) {\n                const s=getComputedStyle(p);\n                if (s.display==='none' || s.visibility==='hidden' || Number(s.opacity)===0 || p.hidden) return false;\n            }\n            return true;\n        };\n        const any = (root, selector) => Array.from(root.querySelectorAll(selector)).some(visible);\n        const ageGate = () => {\n            if (any(document,'#js-ageDisclaimerModal, #ageDisclaimerOverlay, #js-underageModal, #ageDisclaimerMainBG, [id*=\"ageVerif\" i], [class*=\"ageDisclaimer\" i], [class*=\"age-verification\" i]')) return true;\n            const prompt=/\\bI am (?:over )?18\\b|\\bverify your age\\b|\\bage[- ]restricted (?:website|site|content)\\b|if you are under 18|18 (?:years (?:of age )?)?or older|我已满\\s*18\\s*岁/i;\n            if (prompt.test(document.body.innerText || '')) return true;\n            return Array.from(document.querySelectorAll('button,[role=\"button\"],input[type=\"submit\"],dialog')).some(el=>prompt.test(el.textContent || el.value || ''));\n        };\n        const gated = () => ageGate() || any(document,'[role=\"dialog\"][aria-modal=\"true\"], form[action*=\"captcha\"], iframe[src*=\"captcha\"], form[action*=\"login\"]');\n        const access = () => ageGate() ? 'age' : 'verification';\n        if (!gated() && (location.origin!=='https://www.pornhub.com' || location.pathname!=='/view_video.php')) return;\n        document.querySelectorAll('#giyu-ph-info').forEach(n=>n.remove());\n        const out=document.createElement('section');\n        out.id='giyu-ph-info';\n        out.hidden=true;\n        document.body.appendChild(out);\n        if (gated()) {out.dataset.giyuAccess=access();return;}\n        const key=new URL(location.href).searchParams.get('viewkey');\n        const title=document.querySelector('h1')?.textContent.trim() || document.querySelector('meta[property=\"og:title\"]')?.content.trim();\n        if (!title || !/^[a-zA-Z0-9_-]{4,96}$/.test(key||'')) return;\n        const h=document.createElement('h1');\n        h.textContent=title;\n        const a=document.createElement('a');\n        a.href=location.origin+'/view_video.php?viewkey='+key;\n        a.textContent='正片';\n        out.append(h,a);\n    };\n    collect();\n    setTimeout(collect,1800);\n})();"
+                    },
+                    "extract": {
+                      "type": "html",
+                      "selector": "#giyu-ph-info"
+                    }
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#giyu-ph-info a",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "regex": "^(https://www\\.pornhub\\.com/view_video\\.php\\?viewkey=[A-Za-z0-9_-]+)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET",
+                  "timeoutMs": 35000,
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "networkidle"
+                    },
+                    "trigger": {
+                      "type": "script",
+                      "delayMs": 2800,
+                      "script": "(() => {\n    if (!document.body) return;\n    const visible = el => {\n        if (!el || !el.isConnected || !el.getClientRects().length) return false;\n        for (let p=el; p; p=p.parentElement) {\n            const s=getComputedStyle(p);\n            if (s.display==='none' || s.visibility==='hidden' || Number(s.opacity)===0 || p.hidden) return false;\n        }\n        return true;\n    };\n    const any = (root, selector) => Array.from(root.querySelectorAll(selector)).some(visible);\n    const ageGate = () => {\n        if (any(document,'#js-ageDisclaimerModal, #ageDisclaimerOverlay, #js-underageModal, #ageDisclaimerMainBG, [id*=\"ageVerif\" i], [class*=\"ageDisclaimer\" i], [class*=\"age-verification\" i]')) return true;\n        const prompt=/\\bI am (?:over )?18\\b|\\bverify your age\\b|\\bage[- ]restricted (?:website|site|content)\\b|if you are under 18|18 (?:years (?:of age )?)?or older|我已满\\s*18\\s*岁/i;\n        if (prompt.test(document.body.innerText || '')) return true;\n        return Array.from(document.querySelectorAll('button,[role=\"button\"],input[type=\"submit\"],dialog')).some(el=>prompt.test(el.textContent || el.value || ''));\n    };\n    const gated = () => ageGate() || any(document,'[role=\"dialog\"][aria-modal=\"true\"], form[action*=\"captcha\"], iframe[src*=\"captcha\"], form[action*=\"login\"]');\n    const access = () => ageGate() ? 'age' : 'verification';\n    if (!gated() && (location.origin!=='https://www.pornhub.com' || location.pathname!=='/view_video.php')) return;\n    document.querySelectorAll('#giyu-ph-media').forEach(n=>n.remove());\n    const result=document.createElement('span');\n    result.id='giyu-ph-media'; result.dataset.giyuAccess='no-media'; result.hidden=true; document.body.appendChild(result);\n    const adSelector='.mgp_adRollPlaying, .mgp_adWrapper, .mgp_adPlayer, .videoAdContainer, [data-ad-active=\"true\"], [data-ad-playing=\"true\"], .ad-showing, [data-role=\"preroll\"], .vjs-ad-playing';\n    const skipSelector='.mgp_adRollSkipButton, button.mgp_skipAd, button.skipAd, button[data-action=\"skip-ad\"], .mgp_skipAd[role=\"button\"]';\n    const mediaUrl = src => {\n        try {\n            const url = new URL(src);\n            if (url.protocol!=='https:' || url.username || url.password || url.port ||\n                !/(^|\\.)(pornhub\\.com|phncdn\\.com)$/i.test(url.hostname) ||\n                !/\\.(mp4|m3u8|mpd|webm)$/i.test(url.pathname) ||\n                /(^|[\\/_.-])(ad|ads|preroll|trailer|promo|preview|vast|teaser|outstream)([\\/_.-]|$)/i.test(url.pathname)) return '';\n            return url.href;\n        } catch {return '';}\n    };\n    const mainVideo = (player, node) => visible(node) && !node.closest('.mgp_outstream-ad, .mgp_outstreamAd, .outstream-ad, [data-role=\"outstream-ad\"]') &&\n        (!player.matches('.mgp_container') || node.closest('.mgp_container')===player);\n    const activate = (player,video) => {\n        if (requested || !video.paused || video.ended) return;\n        video.muted=true;\n        if (player.matches('.playerFlvContainer.mgp_container')) {\n            const button=Array.from(player.querySelectorAll('.mgp_playbackBtn,.mgp_btn-playback,.mgp_playIcon,[aria-label=\"Play\"]')).find(el=>mainVideo(player,el) && !el.disabled && !el.closest(adSelector));\n            if (button) { requested=true; button.click(); return; }\n        }\n        if (video.currentSrc || video.querySelector('source[src]')) {\n            requested=true;\n            video.play().catch(()=>{});\n        }\n    };\n    const declaredStream = player => {\n        if (!player.matches('.playerFlvContainer.mgp_container') || !/^playerDiv_\\d+$/.test(player.id)) return '';\n        const id=player.id.slice('playerDiv_'.length);\n        const marker=new RegExp('\\\\bflashvars_'+id+'\\\\s*=\\\\s*');\n        const duration=Number(document.querySelector('meta[property=\"video:duration\"]')?.content);\n        for (const script of document.scripts) {\n            const text=script.textContent;\n            const match=marker.exec(text);\n            if (!match) continue;\n            const json=text.slice(match.index+match[0].length);\n            const raw=json.match(/^\\{[^\\n]*?\\}\\s*;/)?.[0];\n            if (!raw) continue;\n            let config;\n            try {config=JSON.parse(raw.slice(0,-1));} catch {continue;}\n            if (!Array.isArray(config.mediaDefinitions) || config.drm || config.isDrm || config.encrypted) continue;\n            if (config.video_id && String(config.video_id)!==id) continue;\n            if (duration>0 && Number(config.video_duration)>0 && Math.abs(duration-Number(config.video_duration))>3) continue;\n            const streams=config.mediaDefinitions.filter(d=>d && d.format==='hls' && !d.encrypted && !d.drm && typeof d.videoUrl==='string' &&\n                mediaUrl(d.videoUrl) && /\\.m3u8(?:\\?|$)/i.test(d.videoUrl));\n            const best=streams.find(d=>Number(d.quality)===720) || streams.find(d=>Array.isArray(d.quality)) || streams[0];\n            if (best) return mediaUrl(best.videoUrl);\n        }\n        return '';\n    };\n    let tried=false, sample=null, blockedSrc='', requested=false;\n    const observe=() => {\n        result.removeAttribute('data-main');\n        if (gated()) {result.dataset.giyuAccess=access();sample=null;return;}\n        result.dataset.giyuAccess='no-media';\n        if (location.origin!=='https://www.pornhub.com' || location.pathname!=='/view_video.php') {sample=null;return;}\n        const player=document.querySelector('.playerFlvContainer.mgp_container') || document.querySelector('#player, #playerContainer, .mgp_container, [data-role=\"video-player\"]');\n        if (!visible(player)) {sample=null;return;}\n        const videos=Array.from(player.querySelectorAll('video')).filter(v=>mainVideo(player,v));\n        const ad=player.matches(adSelector) || any(player,adSelector);\n        if (ad) {\n            sample=null;\n            const adVideo=videos.find(v=>v.closest(adSelector)) || (videos.length===1 ? videos[0] : null);\n            if (adVideo && adVideo.currentSrc && !adVideo.paused) blockedSrc=adVideo.currentSrc;\n            const button=Array.from(player.querySelectorAll(skipSelector)).find(b=>visible(b) && b.closest(adSelector));\n            if (!tried && button && !button.disabled && !button.matches(':disabled, .disabled, [aria-disabled=\"true\"]') && getComputedStyle(button).pointerEvents!=='none' && /^(skip( ad| ads| advertisement)?|跳过(广告)?|跳過(廣告)?)$/i.test(button.textContent.trim())) {\n                tried=true; button.click();\n            }\n            return;\n        }\n        if (videos.length===1 && !videos[0].mediaKeys && !videos[0].closest(adSelector)) {\n            const stream=declaredStream(player);\n            if (stream && stream!==blockedSrc) {\n                delete result.dataset.giyuAccess;\n                result.setAttribute('data-main',stream);\n                return;\n            }\n        }\n        if (videos.length!==1) {sample=null;return;}\n        const v=videos[0];\n        if (v.closest(adSelector) || v.mediaKeys || v.error) {sample=null;return;}\n        activate(player,v);\n        const src=v.currentSrc;\n        if (!src || src===blockedSrc || v.paused || v.ended || v.readyState<2 || !v.videoWidth || !Number.isFinite(v.currentTime)) {sample=null;return;}\n        const direct=mediaUrl(src);\n        if (!direct) {sample=null;return;}\n        const declared=Array.from(document.querySelectorAll('meta[itemprop=\"contentUrl\"],meta[property=\"og:video:url\"]')).some(n=>n.content===src);\n        const explicit=(player.matches('.playerFlvContainer.mgp_container') && v.matches('.mgp_videoWrapper video.mgp_videoElement') && !player.matches('.mgp_adRollPlaying, .mgp_outstream-ad')) || v.matches('[data-role=\"main-video\"],[data-content-type=\"main\"]') || player.matches('[data-playback-state=\"content\"],[data-ad-active=\"false\"]');\n        const mainTrack=v.closest('.mgp_videoWrapper, .mgp_videoPlayer') && blockedSrc && blockedSrc!==src;\n        if (!declared && !explicit && !mainTrack) {sample=null;return;}\n        if (!sample || sample.url!==src || sample.node!==v || v.currentTime<sample.time) sample={url:src,node:v,time:v.currentTime};\n        if (v.currentTime-sample.time>=1.5) {\n            delete result.dataset.giyuAccess;\n            result.setAttribute('data-main',direct);\n        }\n    };\n    if (gated()) {result.dataset.giyuAccess=access();return;}\n    if (location.origin!=='https://www.pornhub.com' || location.pathname!=='/view_video.php') return;\n    observe();\n    const timer=setInterval(observe,300);\n    setTimeout(()=>clearInterval(timer),4200);\n})();"
+                    },
+                    "extract": {
+                      "type": "html",
+                      "selector": "#giyu-ph-media[data-main], #giyu-ph-media[data-giyu-access]"
+                    }
+                  },
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",
+                    "Origin": "https://www.pornhub.com",
+                    "Referer": "https://www.pornhub.com/"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "confirmed": {
+                      "rule": "span#giyu-ph-media[data-main]@data-main",
+                      "regex": "^(https://)"
+                    },
+                    "url": {
+                      "rule": "span#giyu-ph-media[data-main]@data-main",
+                      "regex": "^(https://(?:[a-zA-Z0-9-]+\\.)*(?:phncdn\\.com|pornhub\\.com)/[^\\s]+\\.(?:mp4|m3u8|mpd|webm)(?:\\?[^\\s]*)?)$"
+                    }
+                  },
+                  "requiredFields": [
+                    "confirmed",
+                    "url"
+                  ]
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
         }
       ]
     }

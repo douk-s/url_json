@@ -25651,6 +25651,879 @@
             }
           },
           "groupName": "成人"
+        },
+        {
+          "name": "A漫🔞",
+          "baseUrl": "https://aman8.org",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                },
+                "request": {
+                  "url": "https://aman8.org/cata.php?key={{urlKeyword}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "a@data-original",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:ul.hl-vod-list.clearfix@li",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "legacy:tag.h1@text",
+                        "meta[property='og:novel:book_name']@content"
+                      ]
+                    },
+                    "author": {
+                      "first": [
+                        "legacy:div.hl-data-xs.hl-text-muted@tag.span.1@text",
+                        "meta[property='og:novel:author']@content"
+                      ]
+                    },
+                    "cover": {
+                      "rule": "div.hl-dc-pic@span@data-original",
+                      "asUrl": true
+                    },
+                    "summary": "legacy:div.hl-data-xs.hl-text-muted@tag.span.3@text",
+                    "category": "legacy:div.hl-data-xs.hl-text-muted@tag.span.2@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a@text",
+                    "url": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:class.hl-col-xs-4 hl-col-sm-2",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "🔞 久久动漫",
+          "baseUrl": "https://www.jjmhw.cc/",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "method": "GET",
+                  "url": "https://www.jjmhw.cc/search?keyword={{urlKeyword}}"
+                },
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "fromInput": "page"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".book-list-info",
+                  "fields": {
+                    "title": ".book-list-info-title@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-original",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": ".detail-main-info-title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#detail-list-select li a",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#cp_img img",
+                  "fields": {
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "@data-original",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@src",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "漫画家📱⛅",
+          "baseUrl": "http://mhjia.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                },
+                "request": {
+                  "url": "https://mhjia.com/e/search/index.php?keyboard={{urlKeyword}}&show=title,writer,byr&searchget=1",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a@title",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    },
+                    "latestSectionTitle": "legacy:class.chi-tiet tt-status@text#New#"
+                  },
+                  "list": "legacy:class.col-md-3 col-sm-6 col-xs-6 home-truyendecu",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "pagination": {
+                  "nextRule": "legacy:text.next@href",
+                  "maxPages": 30
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "legacy:tag.h1@text",
+                        "meta[property='og:novel:book_name']@content"
+                      ]
+                    },
+                    "author": ".info-chitiet@a[itemprop='author']@text",
+                    "cover": {
+                      "rule": "legacy:class.book@img@src",
+                      "asUrl": true
+                    },
+                    "summary": "legacy:class.desc-text@text",
+                    "category": ".info-chitiet@a[itemprop='genre']@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a@text",
+                    "url": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".light-off-list .list-chapter li",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "pagination": {
+                  "maxPages": 30,
+                  "nextRule": "legacy:text.next@href"
+                }
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-original",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "img"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "鳥鳥韓漫nnhanman5",
+          "baseUrl": "https://nnhanman5.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "https://nnhanman5.com/catalog.php?key={{urlKeyword}}&page={{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a.txtA@text",
+                    "detailUrl": {
+                      "rule": "a.ImgA@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "a.ImgA img@src",
+                      "asUrl": true
+                    },
+                    "latestSectionTitle": ".info a@text"
+                  },
+                  "list": "ul.col_3_1 li",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "[id=Cover] img@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "p.txtDesc@text",
+                      "replacements": [
+                        {
+                          "pattern": "^介绍:",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "category": "p.txtItme a@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^(.+)$",
+                          "replacement": "https://nnhanman5.com$1"
+                        }
+                      ]
+                    }
+                  },
+                  "list": "ul[id=mh-chapter-list-ol-0] a",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "reverse"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".img-wrap img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "鸟鸟韩漫",
+          "baseUrl": "https://nnhm7.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "method": "GET",
+                  "url": "https://nnhm7.com/search/{{urlKeyword}}?page={{page}}"
+                },
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "fromInput": "page"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".comic-list .comic-item",
+                  "fields": {
+                    "title": ".comic-title@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".chapter-list li a",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".image-list img",
+                  "fields": {
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@src",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "鸟鸟韩漫·直连",
+          "baseUrl": "https://nnhm95.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "https://nnhm95.com/catalog.php?key={{urlKeyword}}&page={{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a.txtA@text",
+                    "detailUrl": {
+                      "rule": "a.ImgA@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "a.ImgA img@src",
+                      "asUrl": true
+                    },
+                    "latestSectionTitle": ".info a@text"
+                  },
+                  "list": "ul.col_3_1 li",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "[id=Cover] img@title",
+                    "author": {
+                      "rule": "p.txtItme@text",
+                      "replacements": [
+                        {
+                          "pattern": "\\n[\\s\\S]*",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "[id=Cover] img@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "p.txtDesc@text",
+                      "replacements": [
+                        {
+                          "pattern": "^介绍:",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "category": "p.txtItme a@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^(.+)$",
+                          "replacement": "https://nnhm95.com$1"
+                        }
+                      ]
+                    }
+                  },
+                  "list": "ul[id=mh-chapter-list-ol-0] a",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "reverse"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".img-wrap img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "污漫天堂🔞",
+          "baseUrl": "https://wmtt5.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "method": "GET",
+                  "url": "https://wmtt5.com/cata.php?key={{urlKeyword}}"
+                },
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "fromInput": "page"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".module-item",
+                  "fields": {
+                    "title": "a@title",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-original",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a.module-play-list-link",
+                  "fields": {
+                    "title": "@title",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img[data-original], img[data-src]",
+                  "fields": {
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "@data-original",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@data-src",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -26995,6 +27868,530 @@
                 "assets": {
                   "headers": {
                     "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "WNACG",
+          "baseUrl": "https://www.wnacg.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "https://www.wnacg.com/search/index.php?sname={{urlKeyword}}&page={{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": ".title@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": ".pic_box img@src",
+                      "asUrl": true
+                    },
+                    "author": ".info@text",
+                    "category": ".info a@text"
+                  },
+                  "list": ".gallary_item",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "h2.uwconn@text",
+                    "author": ".uwuinfo li:nth-child(1)@text",
+                    "cover": {
+                      "rule": ".uwthumb img@src",
+                      "asUrl": true
+                    },
+                    "summary": ".uwuinfo@text",
+                    "category": ".tagshow a@text",
+                    "latestSectionTitle": ".pic_box:first-child a@title"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "@title",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".pic_box a",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".pic_box img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "Referer": "https://www.wnacg.com/",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "紳士漫畫·国内直连",
+          "baseUrl": "https://www.wn09.cfd",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "https://www.wn09.cfd/search/?q={{urlKeyword}}&f=_all&s=create_time_DESC&syn=yes&p={{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "rule": "a@title",
+                      "replacements": [
+                        {
+                          "pattern": "</?em>",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "^/+",
+                          "replacement": "http://"
+                        }
+                      ]
+                    }
+                  },
+                  "list": "li.gallary_item",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "h2@text",
+                    "cover": {
+                      "rule": ".uwthumb img@src",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "^/+",
+                          "replacement": "http://"
+                        }
+                      ]
+                    },
+                    "summary": ".addtags@text",
+                    "category": "label@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "{{legacyChapterTitle}}",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^(.*?)\\Qslide\\E",
+                          "replacement": "$1gallery"
+                        },
+                        {
+                          "pattern": "(?s)^(.*?)\\Qlist\\E",
+                          "replacement": "$1gallery"
+                        },
+                        {
+                          "pattern": "(?s)^(.+)$",
+                          "replacement": "https://www.wn09.cfd$1"
+                        }
+                      ]
+                    }
+                  },
+                  "list": "a[href*='photos-slide-aid-'] | a[href*='photos-list-aid-']",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "vars": {
+                  "legacyChapterTitle": {
+                    "init": "正文"
+                  }
+                }
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "text",
+                  "matchImageUrls": true,
+                  "imagePathPrefixes": [
+                    "/data/",
+                    "/t/"
+                  ],
+                  "imageHosts": {
+                    "wnimg1.ru": "wnacgimg.date"
+                  },
+                  "imageScheme": "http"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "MANHUA18",
+          "baseUrl": "https://manhwa18.cc/",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                },
+                "request": {
+                  "url": "/search?q={{urlKeyword}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "legacy:h3@a@text",
+                    "detailUrl": {
+                      "rule": "legacy:h3@a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-src",
+                      "asUrl": true
+                    },
+                    "category": {
+                      "concat": [
+                        {
+                          "rule": "legacy:span.0@text"
+                        },
+                        {
+                          "literal": ","
+                        },
+                        {
+                          "rule": "legacy:.item-rate@span@text"
+                        },
+                        {
+                          "literal": ","
+                        },
+                        {
+                          "rule": "legacy:.chapter-item@span@text"
+                        }
+                      ]
+                    }
+                  },
+                  "list": "legacy:.manga-lists@.bsx",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "text"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a@text",
+                    "url": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:#chapterlist@li",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "reverse"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "img"
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ManhwaWeb public chapters (draft)",
+          "baseUrl": "https://www.manhwaweb.com",
+          "request": {
+            "timeoutMs": 35000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://api.manhwaweb.com/manhwa/library",
+                  "method": "GET",
+                  "query": {
+                    "buscar": "{{keyword}}",
+                    "page": "0",
+                    "erotico": "no"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name_esp",
+                    "detailUrl": {
+                      "rule": "$._id",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "^(?=.)",
+                          "replacement": "https://www.manhwaweb.com/manga/"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword",
+                    "testValue": "Decidi ser un Villano"
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "selector",
+                      "selector": "a[href^=\"/leer/\"]"
+                    }
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h2.text-left@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a[href^=\"/leer/\"]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "selector",
+                      "selector": "div.flex-col.items-center > img.w-full[src]"
+                    }
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.flex-col.items-center > img.w-full[src]",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
                   }
                 }
               }
