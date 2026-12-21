@@ -66323,8 +66323,8 @@
                     },
                     "category": {
                       "join": [
-                        "legacy:class.article_info_td@tag.a.0@text",
-                        "legacy:class.article_info_td@tag.time@text"
+                        "//*[contains(concat(' ', normalize-space(@class), ' '), ' article_info_td ')]//a[1]//text()",
+                        "//*[contains(concat(' ', normalize-space(@class), ' '), ' article_info_td ')]//time[1]//text()"
                       ],
                       "separator": "\n"
                     }
@@ -66613,11 +66613,11 @@
                   "fields": {
                     "title": "//h3/a/text()",
                     "detailUrl": {
-                      "rule": "h3>a@href",
+                      "rule": "//h3/a/@href",
                       "asUrl": true
                     },
                     "author": "//p[1]/strong/text()",
-                    "summary": ".abstract>a@text"
+                    "summary": "//*[contains(concat(' ', normalize-space(@class), ' '), ' abstract ')]/a//text()"
                   },
                   "list": "//*[@class=\"common-bookele\"]",
                   "requiredFields": [
@@ -66638,14 +66638,14 @@
                   "format": "html",
                   "engine": "xpath",
                   "fields": {
-                    "title": ".h_nav_items li:nth-of-type(2)@text",
-                    "author": ".article_info_td h2@text",
-                    "summary": "#novelMain pre@text",
+                    "title": "//*[contains(concat(' ', normalize-space(@class), ' '), ' h_nav_items ')]//li[2]//text()",
+                    "author": "//*[contains(concat(' ', normalize-space(@class), ' '), ' article_info_td ')]//h2//text()",
+                    "summary": "//*[@id='novelMain']//pre//text()",
                     "chaptersUrl": {
-                      "rule": ".chapterList a[style=\"color:red;\"]@href",
+                      "rule": "//*[contains(concat(' ', normalize-space(@class), ' '), ' chapterList ')]//a[@style='color:red;']/@href",
                       "asUrl": true
                     },
-                    "category": ".article_info_td a[title=\"BL\"]@text",
+                    "category": "//*[contains(concat(' ', normalize-space(@class), ' '), ' article_info_td ')]//a[@title='BL']//text()",
                     "latestSectionTitle": "//td[@class=\"article_info_td\"][1]/div[3]/a/text()"
                   },
                   "item": "$"
@@ -66736,11 +66736,11 @@
                   "fields": {
                     "title": "//h3/a/text()",
                     "detailUrl": {
-                      "rule": "h3>a@href",
+                      "rule": "//h3/a/@href",
                       "asUrl": true
                     },
                     "author": "//p[1]/strong/text()",
-                    "summary": ".abstract>a@text"
+                    "summary": "//*[contains(concat(' ', normalize-space(@class), ' '), ' abstract ')]/a//text()"
                   },
                   "list": "//*[@class=\"common-bookele\"]",
                   "requiredFields": [
@@ -66761,14 +66761,14 @@
                   "format": "html",
                   "engine": "xpath",
                   "fields": {
-                    "title": ".h_nav_items li:nth-of-type(2)@text",
-                    "author": ".article_info_td h2@text",
-                    "summary": "#novelMain pre@text",
+                    "title": "//*[contains(concat(' ', normalize-space(@class), ' '), ' h_nav_items ')]//li[2]//text()",
+                    "author": "//*[contains(concat(' ', normalize-space(@class), ' '), ' article_info_td ')]//h2//text()",
+                    "summary": "//*[@id='novelMain']//pre//text()",
                     "chaptersUrl": {
-                      "rule": ".chapterList a[style=\"color:red;\"]@href",
+                      "rule": "//*[contains(concat(' ', normalize-space(@class), ' '), ' chapterList ')]//a[@style='color:red;']/@href",
                       "asUrl": true
                     },
-                    "category": ".article_info_td a[title=\"BL\"]@text",
+                    "category": "//*[contains(concat(' ', normalize-space(@class), ' '), ' article_info_td ')]//a[@title='BL']//text()",
                     "latestSectionTitle": "//td[@class=\"article_info_td\"][1]/div[3]/a/text()"
                   },
                   "item": "$"
