@@ -20068,6 +20068,143 @@
               }
             }
           }
+        },
+        {
+          "name": "最大资源",
+          "baseUrl": "https://api.zuidapi.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://api.zuidapi.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://api.zuidapi.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -24540,6 +24677,111 @@
                   "kind": "media",
                   "field": "url",
                   "mimeType": "application/vnd.apple.mpegurl"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NASA · Image and Video Library",
+          "baseUrl": "https://images-api.nasa.gov",
+          "request": {
+            "timeoutMs": 12000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "q": "{{keyword}}",
+                    "media_type": "video",
+                    "page_size": "1"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$.collection.items[*]",
+                  "fields": {
+                    "title": "$.data[0].title",
+                    "detailUrl": {
+                      "rule": "$.data[0].nasa_id",
+                      "regex": "^([A-Za-z0-9_-]+)$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/search?nasa_id=$1&media_type=video&page_size=1"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "item": "$.collection.items[0]",
+                  "fields": {
+                    "title": "$.data[0].title",
+                    "assetsUrl": {
+                      "rule": "$.href",
+                      "asUrl": true
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "url": "{{ui.detail.info.assetsUrl}}"
+                },
+                "response": {
+                  "format": "json",
+                  "list": "$[*]",
+                  "fields": {
+                    "title": {
+                      "rule": "$",
+                      "regex": "^https?://images-assets\\.nasa\\.gov/[^?#]+~mobile\\.mp4$",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "video/mp4"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "rule": "$",
+                      "regex": "^https?://images-assets\\.nasa\\.gov/[^?#]+~mobile\\.mp4$",
+                      "replacements": [
+                        {
+                          "pattern": "^http://",
+                          "replacement": "https://"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
                 }
               }
             }
@@ -30010,6 +30252,1918 @@
             }
           },
           "groupName": "成人"
+        },
+        {
+          "name": "森林资源",
+          "baseUrl": "https://beiyong.slapibf.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://beiyong.slapibf.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://beiyong.slapibf.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "黄色仓库",
+          "baseUrl": "https://hsckzy.xyz",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://hsckzy.xyz/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://hsckzy.xyz/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "黄色仓库",
+          "baseUrl": "https://hsckzy.vip",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://hsckzy.vip/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://hsckzy.vip/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "杏吧资源站",
+          "baseUrl": "https://xingba111.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://xingba111.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://xingba111.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "越南资源",
+          "baseUrl": "https://vnzyz.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://vnzyz.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://vnzyz.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "麻豆视频",
+          "baseUrl": "https://md91.cc",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://md91.cc/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://md91.cc/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "url": {
+                      "rule": "$.vod_play_url",
+                      "regex": "^(https://[^$#?\\s]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "玉兔资源",
+          "baseUrl": "https://yutuzy3.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://yutuzy3.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://yutuzy3.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "api.11bat.com",
+          "baseUrl": "http://api.11bat.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "http://api.11bat.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "http://api.11bat.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "麻豆视频",
+          "baseUrl": "http://bt4.cc",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "http://bt4.cc/api.php/provide/vod/from/mdm3u8/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "http://bt4.cc/api.php/provide/vod/from/mdm3u8/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "url": {
+                      "rule": "$.vod_play_url",
+                      "regex": "^(https://[^$#?\\s]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "麻豆视频",
+          "baseUrl": "https://19q.cc",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://19q.cc/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://19q.cc/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "url": {
+                      "rule": "$.vod_play_url",
+                      "regex": "^(https://[^$#?\\s]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "麻豆视频",
+          "baseUrl": "https://91md.me",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://91md.me/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://91md.me/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "url": {
+                      "rule": "$.vod_play_url",
+                      "regex": "^(https://[^$#?\\s]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "麻豆视频",
+          "baseUrl": "http://www.madouse.la",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "http://www.madouse.la/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "http://www.madouse.la/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "url": {
+                      "rule": "$.vod_play_url",
+                      "regex": "^(https://[^$#?\\s]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "杏吧资源站 · 备用",
+          "baseUrl": "https://api.xgbbk8.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://api.xgbbk8.com/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://api.xgbbk8.com/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "embeddedPlaylist",
+                  "item": "$.list[0]",
+                  "lineField": "$.vod_play_from",
+                  "itemsField": "$.vod_play_url",
+                  "lineSplit": "$$$",
+                  "itemSplit": "#",
+                  "pairSplit": "$",
+                  "resolvePlaylistUrls": true,
+                  "preferDirectPlaylistGroups": true,
+                  "fields": {
+                    "group": "group",
+                    "title": "title",
+                    "url": "url"
+                  },
+                  "requireDirectPlaylistUrls": true
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "麻豆视频 · 备用",
+          "baseUrl": "https://www.tianmei.pw",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  },
+                  "detailPrefix": {
+                    "init": "https://www.tianmei.pw/api.php/provide/vod/?ac=detail&ids="
+                  }
+                },
+                "request": {
+                  "url": "https://www.tianmei.pw/api.php/provide/vod/",
+                  "method": "GET",
+                  "query": {
+                    "ac": "detail",
+                    "wd": "{{keyword}}",
+                    "pg": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks",
+                    "id": {
+                      "rule": "$.vod_id",
+                      "valueType": "stringOrNumber"
+                    },
+                    "detailUrl": {
+                      "join": [
+                        "{{detailPrefix}}",
+                        {
+                          "rule": "$.vod_id",
+                          "urlEncode": true
+                        }
+                      ],
+                      "requireAll": true
+                    }
+                  },
+                  "requiredFields": [
+                    "id",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "pageCountRule": "$.pagecount"
+                },
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$.list[0]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "cover": {
+                      "rule": "$.vod_pic",
+                      "asUrl": true
+                    },
+                    "summary": "$.vod_content",
+                    "category": "$.type_name",
+                    "subtitle": "$.vod_remarks"
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.list[*]",
+                  "fields": {
+                    "title": "$.vod_name",
+                    "url": {
+                      "rule": "$.vod_play_url",
+                      "regex": "^(https://[^$#?\\s]+\\.m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url",
+                  "openHtmlInWebView": false
+                }
+              }
+            }
+          }
         }
       ]
     },

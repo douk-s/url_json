@@ -15845,6 +15845,356 @@
               }
             }
           }
+        },
+        {
+          "name": "漫画网-幕惜",
+          "baseUrl": "https://www.patternrecognition.cn",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                },
+                "request": {
+                  "url": "https://www.patternrecognition.cn/search/{{urlKeyword}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "h2@text",
+                    "detailUrl": {
+                      "rule": "legacy:a.0@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-original",
+                      "asUrl": true
+                    },
+                    "author": ".book-list-info-bottom-item@text",
+                    "summary": ".book-list-info-desc@text",
+                    "category": ".book-list-info-bottom-right-font@text"
+                  },
+                  "list": "legacy:.book-list@li",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": ".detail-main-info-title@text",
+                    "author": ".detail-main-info-author@text",
+                    "cover": {
+                      "rule": "img@data-original",
+                      "asUrl": true
+                    },
+                    "summary": ".detail-main-info-description@text",
+                    "category": {
+                      "join": [
+                        "legacy:.detail-main-info-class@span@text",
+                        "legacy:#detail-list-title@span@text"
+                      ],
+                      "separator": "\n"
+                    },
+                    "latestSectionTitle": "legacy:#detail-list-select@li.0@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "a@text",
+                    "url": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:#detail-list-select@li[-1:0]",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:#cp_img@img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Linux; U; Android 14; zh-cn; en-us; M2102K1AC Build/UKQ1.231207.002) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.118 Mobile Safari/537.36 MQQBrowser/10.1.0"
+            }
+          }
+        },
+        {
+          "name": "友漫画",
+          "baseUrl": "https://www.seyoumanhua.top",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "/index.php/search/{{urlKeyword}}/{{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "legacy:a.1@text",
+                    "detailUrl": {
+                      "rule": "legacy:a.0@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "legacy:.comic_cover@data-original",
+                      "asUrl": true
+                    },
+                    "latestSectionTitle": ".comic_cover_desc@text"
+                  },
+                  "list": ".comic_cover_container",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "legacy:.comic_name@h1@text",
+                        "meta[property='og:novel:book_name']@content"
+                      ]
+                    },
+                    "author": ".author_name@text",
+                    "cover": {
+                      "rule": "legacy:.comic_cover@data-original",
+                      "asUrl": true
+                    },
+                    "category": {
+                      "join": [
+                        {
+                          "rule": ".menu_order@text",
+                          "replacements": [
+                            {
+                              "pattern": "更新时间：",
+                              "replacement": ""
+                            }
+                          ]
+                        },
+                        {
+                          "rule": ".looking_chapter@text",
+                          "replacements": [
+                            {
+                              "pattern": "更新时间：",
+                              "replacement": ""
+                            }
+                          ]
+                        }
+                      ],
+                      "separator": "\n"
+                    }
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:.row_catalog_list@a",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:.comic_chapter_content@img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-Hans-CN; PFJM10 Build/TP1A.220905.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/135.0.4896.58 Quark/6.13.6.581 Mobile Safari/537.36",
+              "Accept-Language": "zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7"
+            }
+          }
+        },
+        {
+          "name": "Wondermark · transcript search",
+          "baseUrl": "https://wondermark.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search-transcripts/",
+                  "query": {
+                    "tsearch": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "list": "ul.transcript-search-results > li",
+                  "fields": {
+                    "title": "a@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "head > title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "link[rel=canonical]",
+                  "fields": {
+                    "title": "{{ui.detail.info.title}}",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": ".webcomic-media .widget_mgsisk_webcomic_collection_widget_webcomicmedia img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
