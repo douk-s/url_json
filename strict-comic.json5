@@ -28397,6 +28397,387 @@
               }
             }
           }
+        },
+        {
+          "name": "4KHD 美图",
+          "baseUrl": "https://www.4khd.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "https://www.4khd.com/search/{{urlKeyword}}/page/{{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": ".fr-mobile-hide .wp-block-post-title a@text",
+                    "detailUrl": {
+                      "rule": ".fr-mobile-hide .wp-block-post-title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": ".wp-block-post-featured-image img@src@Header:{\"Referer\":\"https://www.4khd.com/\"}",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "li.wp-block-post",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": ".wp-block-post-title@text",
+                    "cover": {
+                      "rule": "meta[name=\"twitter:image\"]@content@Header:{\"Referer\":\"https://www.4khd.com/\"}",
+                      "asUrl": true
+                    },
+                    "summary": "meta[property=\"og:description\"]@content",
+                    "category": "meta[property=\"og:type\"]@content"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "rule": "text",
+                      "script": "/^\\d+$/.test(result) ? result : '1'"
+                    },
+                    "url": {
+                      "rule": "a@href",
+                      "script": "result ? result : baseUrl",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".wp-block-post-title, ul.page-links li.numpages a",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".entry-content img"
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "https://www.4khd.com/"
+                  }
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "😍轻写真",
+          "baseUrl": "http://www.635k.com/",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "/search/{{page}}_2.html",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "legacy:h2@a@text",
+                    "detailUrl": {
+                      "rule": "legacy:h2@a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    },
+                    "author": ".item-meta@text"
+                  },
+                  "list": "legacy:#post_list_box@li",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "chaptersUrl": {
+                      "rule": "legacy:.all-page@a@href",
+                      "asUrl": true
+                    },
+                    "category": "span@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "url": "{{ui.detail.info.chaptersUrl}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:ul@li",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "img[src]"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Linux; Android 13; 2211133C Build/TKQ1.220905.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36"
+            }
+          }
+        },
+        {
+          "name": "CosplayTele",
+          "baseUrl": "https://cosplaytele.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  },
+                  "page": {
+                    "init": 1
+                  }
+                },
+                "request": {
+                  "url": "https://cosplaytele.com/?s={{urlKeyword}}&paged={{page}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "rule": ".post-title a@text",
+                      "script": "/video/i.test(result) ? '' : result"
+                    },
+                    "detailUrl": {
+                      "rule": ".post-title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": ".box-image img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "div.col.post-item",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "update": {
+                  "page": {
+                    "add": [
+                      "page",
+                      1
+                    ]
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": ".entry-content div.gallery img@src",
+                      "asUrl": true
+                    },
+                    "summary": ".entry-content blockquote@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "{{legacyChapterTitle}}",
+                    "url": {
+                      "script": "baseUrl",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "h1",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "vars": {
+                  "legacyChapterTitle": {
+                    "init": "1"
+                  }
+                }
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "list": ".entry-content div.gallery img"
+                }
+              }
+            }
+          },
+          "request": {
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          }
         }
       ]
     }
