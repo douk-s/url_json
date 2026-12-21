@@ -67193,6 +67193,117 @@
               }
             }
           }
+        },
+        {
+          "name": "杀重围吧（发现）",
+          "baseUrl": "https://ruarourou.top/",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  }
+                },
+                "request": {
+                  "url": "https://ruarourou.top/",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:class.menu-item",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "chaptersUrl": {
+                      "rule": "legacy:text.more@href",
+                      "asUrl": true
+                    }
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "url": "{{ui.detail.info.chaptersUrl}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "h2@text",
+                    "url": {
+                      "rule": "legacy:h2@a@href",
+                      "asUrl": true
+                    },
+                    "updateTime": "legacy:class.entry-date@text"
+                  },
+                  "list": "legacy:class.entry-list",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "reverse",
+                "pagination": {
+                  "totalRule": "@text##(?s)^.*?第 1 页，共 (\\d+) 页.*$##$1",
+                  "pagePathSegment": "page",
+                  "maxPages": 30
+                }
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "body": "legacy:class.entry-content@html"
+                  },
+                  "item": "$"
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
