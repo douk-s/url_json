@@ -29401,6 +29401,114 @@
               }
             }
           }
+        },
+        {
+          "name": "GoldenComics · 成人漫画",
+          "baseUrl": "https://goldencomics.art",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article.card",
+                  "fields": {
+                    "title": "h2.card-title a@text",
+                    "detailUrl": {
+                      "rule": "h2.card-title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img.wp-post-image@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": ".custom-post-thumbnail img@src",
+                      "asUrl": true
+                    },
+                    "summary": "meta[name=description]@content"
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#comic-gallery-content .gallery-item img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }

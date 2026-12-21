@@ -70964,6 +70964,291 @@
               }
             }
           }
+        },
+        {
+          "name": "HentaiPlay · 成人视频",
+          "baseUrl": "https://hentaiplay.net",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.item.cf.item-post",
+                  "fields": {
+                    "title": "a.clip-link@title",
+                    "detailUrl": {
+                      "rule": "a.clip-link@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "MuchoHentai · 成人视频",
+          "baseUrl": "https://muchohentai.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.item.cf.item-video",
+                  "fields": {
+                    "title": "a.clip-link@title",
+                    "detailUrl": {
+                      "rule": "a.clip-link@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "https://downloads\\.muchohentai\\.com/[^\\\"'\\s<>]+?\\.mp4[^\\\"'\\s<>]*",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
         }
       ]
     }
