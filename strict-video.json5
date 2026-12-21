@@ -69679,6 +69679,1291 @@
               }
             }
           }
+        },
+        {
+          "name": "XNXX · 成人视频",
+          "baseUrl": "https://www.xnxx.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/{{keyword}}/{{page}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.thumb-block",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "a[title]@title"
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "a[href^='/video-']@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img[data-src]@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Porn300 · 成人视频",
+          "baseUrl": "https://www.porn300.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "query": {
+                    "q": "{{keyword}}",
+                    "page": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "li.grid__item--video-thumb",
+                  "fields": {
+                    "title": "h3@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "img[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "img@src",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "https://cdn[^\\\"'\\s<>]+?\\.porn300\\.com/videos/[^\\\"'\\s<>]+?\\.mp4[^\\\"'\\s<>]*",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "AnySex · 成人视频",
+          "baseUrl": "https://anysex.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "query": {
+                    "q": "{{keyword}}",
+                    "page": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.item",
+                  "fields": {
+                    "title": "strong.title@text",
+                    "detailUrl": {
+                      "rule": "a.popfire@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "img@data-jpg",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "img@src",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PornID · 成人视频",
+          "baseUrl": "https://www.pornid.xxx",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/{{keyword}}/{{page}}/"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.thumb",
+                  "fields": {
+                    "title": "a.info-top@title",
+                    "detailUrl": {
+                      "rule": "a.info-top@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PornHat · 成人视频",
+          "baseUrl": "https://www.pornhat.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/{{keyword}}/{{page}}/"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.item.thumb-bl-video",
+                  "fields": {
+                    "title": "div.thumb > a@title",
+                    "detailUrl": {
+                      "rule": "div.thumb > a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "div.thumb img@data-original",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SmutIndia · 成人视频",
+          "baseUrl": "https://www.smutindia.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "submit": "Search"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.row.thumbs > div",
+                  "fields": {
+                    "title": "div.caption a@text",
+                    "detailUrl": {
+                      "rule": "div.caption a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PornOne · 成人视频",
+          "baseUrl": "https://pornone.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "q": "{{keyword}}",
+                    "page": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a.videocard",
+                  "fields": {
+                    "title": ".videotitle@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img.thumbimg@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Empflix · 成人视频",
+          "baseUrl": "https://www.empflix.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "what": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.video-list > div",
+                  "fields": {
+                    "title": "a.video-title@text",
+                    "detailUrl": {
+                      "rule": "a.video-title@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sexu · 成人视频",
+          "baseUrl": "https://sexu.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "q": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "li.grid__item",
+                  "fields": {
+                    "title": "a.item__title@text",
+                    "detailUrl": {
+                      "rule": "a.item__title@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "meta[property=og:title]@content",
+                        "title@text",
+                        "h1@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "https://v\\.sexu\\.com/[^\\\"'\\s<>]+?\\.mp4[^\\\"'\\s<>]*",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
         }
       ]
     }

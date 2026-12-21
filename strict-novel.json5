@@ -67304,6 +67304,238 @@
               }
             }
           }
+        },
+        {
+          "name": "👔 御书屋⑥",
+          "baseUrl": "https://m.rourouwu16.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  }
+                },
+                "request": {
+                  "url": "/s.php",
+                  "method": "POST",
+                  "charset": "gbk",
+                  "body": {
+                    "s": "{{keyword}}",
+                    "type": "articlename"
+                  },
+                  "bodyType": "form"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "rule": "legacy:tag.a.0@text",
+                      "replacements": [
+                        {
+                          "pattern": "\\_.*",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "legacy:tag.a.0@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "legacy:class.content_link@tag.p.1@a@href",
+                          "asUrl": true,
+                          "replacements": [
+                            {
+                              "pattern": ".*/(\\d+)/(\\d+)/",
+                              "replacement": "https://img.rourouwu16.com/image/$1/$2/$2s.jpg"
+                            }
+                          ]
+                        },
+                        {
+                          "rule": "legacy:tag.a.0@href",
+                          "asUrl": true,
+                          "replacements": [
+                            {
+                              "pattern": ".*/(\\d+)/(\\d+)/",
+                              "replacement": "https://img.rourouwu16.com/image/$1/$2/$2s.jpg"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "author": "legacy:tag.a.2@text",
+                    "category": "legacy:tag.a.1@text"
+                  },
+                  "list": ".search_list",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        {
+                          "rule": "legacy:tag.h1.0@text",
+                          "replacements": [
+                            {
+                              "pattern": "\\_.*",
+                              "replacement": ""
+                            }
+                          ]
+                        },
+                        "meta[property='og:novel:book_name']@content"
+                      ]
+                    },
+                    "author": {
+                      "first": [
+                        {
+                          "rule": "legacy:.tab@tag.p.0@text",
+                          "replacements": [
+                            {
+                              "pattern": ".*：",
+                              "replacement": ""
+                            }
+                          ]
+                        },
+                        "meta[property='og:novel:author']@content"
+                      ]
+                    },
+                    "cover": {
+                      "rule": "legacy:.tu@img@src",
+                      "asUrl": true
+                    },
+                    "summary": "legacy:.jj@p@html",
+                    "category": {
+                      "join": [
+                        {
+                          "rule": "legacy:.tab1@tag.p.0@text",
+                          "replacements": [
+                            {
+                              "pattern": "小说",
+                              "replacement": ""
+                            }
+                          ]
+                        },
+                        {
+                          "rule": "legacy:.tab1@tag.p.1@text",
+                          "replacements": [
+                            {
+                              "pattern": "小说",
+                              "replacement": ""
+                            }
+                          ]
+                        }
+                      ],
+                      "separator": "\n"
+                    },
+                    "latestSectionTitle": "legacy:.tab@a@text"
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "legacy:tag.a@text",
+                    "url": {
+                      "rule": "legacy:tag.a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "li",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "pagination": {
+                  "maxPages": 30,
+                  "nextRule": "option@value"
+                }
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "body": {
+                      "rule": "#novelcontent@textNodes",
+                      "replacements": [
+                        {
+                          "pattern": "分卷阅读.*|.*作者.*",
+                          "replacement": ""
+                        }
+                      ]
+                    }
+                  },
+                  "item": "$"
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          },
+          "_compatibility": {
+            "format": "legado-declarative",
+            "originalSourceUrl": "https://m.rourouwu16.com",
+            "originalName": "👔 御书屋⑥",
+            "lastUpdateTime": "1724318550723",
+            "sourcePage": "",
+            "publisher": "",
+            "ignoredMetadataFields": [
+              "bookSourceComment",
+              "bookSourceGroup",
+              "customOrder",
+              "enabled",
+              "respondTime (historical source measurement)",
+              "weight"
+            ],
+            "omittedOptionalFields": [
+              "enabledCookieJar",
+              "enabledExplore",
+              "exploreUrl",
+              "ruleBookInfo.wordCount",
+              "ruleExplore"
+            ],
+            "fieldAudit": "nonempty-unmapped-fields-rejected",
+            "unsupportedCapabilities": [
+              "javascript",
+              "login",
+              "explore",
+              "advancedRequestOptions"
+            ]
+          }
         }
       ]
     },
@@ -70477,6 +70709,208 @@
                 "pagination": {
                   "maxPages": 25,
                   "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SexStories.com · 成人小说",
+          "baseUrl": "https://www.sexstories.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "method": "POST",
+                  "bodyType": "form",
+                  "body": {
+                    "search": "{{keyword}}",
+                    "type": "stories",
+                    "search_result": "Search"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "ul.stories_list > li",
+                  "fields": {
+                    "title": "h4 a[href^='/story/']@text",
+                    "detailUrl": {
+                      "rule": "h4 a[href^='/story/']@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "rule": "div.story_info h2@text",
+                      "replacements": [
+                        {
+                          "pattern": " by .*$",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "summary": "div.story_info@text"
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "div.story_info h2@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "body": "div.block_panel@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SexStories69 · 成人小说",
+          "baseUrl": "https://www.sexstories69.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "search": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "main article",
+                  "fields": {
+                    "title": "h2 a@title",
+                    "detailUrl": {
+                      "rule": "h2 a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "summary": "meta[name=description]@content",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "body": "article@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
                 }
               }
             }

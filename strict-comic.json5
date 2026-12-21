@@ -28778,6 +28778,629 @@
               "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             }
           }
+        },
+        {
+          "name": "nhentai · 成人漫画",
+          "baseUrl": "https://nhentai.net",
+          "request": {
+            "timeoutMs": 20000,
+            "headers": {
+              "User-Agent": "GiYU/1.0 (https://github.com/douk-s/url_json)"
+            }
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://nhentai.net/api/v2/search",
+                  "query": {
+                    "query": "{{keyword}}",
+                    "page": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.result[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.english_title",
+                        "$.japanese_title"
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "$.id",
+                      "regex": "^([0-9]+)$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "https://nhentai.net/api/v2/galleries/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnail",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "https://t1.nhentai.net/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 25
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.title.pretty",
+                    "cover": {
+                      "rule": "$.thumbnail.path",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "https://t1.nhentai.net/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "summary": "$.scanlator"
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "chapterLabel": {
+                    "init": "全篇"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{chapterLabel}}",
+                    "url": {
+                      "rule": "$.id",
+                      "regex": "^([0-9]+)$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "https://nhentai.net/api/v2/galleries/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.pages[*]",
+                  "fields": {
+                    "url": {
+                      "rule": "$.path",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "https://i1.nhentai.net/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "https://nhentai.net/"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "HentaiFox · 成人漫画",
+          "baseUrl": "https://hentaifox.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "query": {
+                    "q": "{{keyword}}",
+                    "page": "{{page}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.lc_galleries > div.thumb",
+                  "fields": {
+                    "title": "h2.g_title a@text",
+                    "detailUrl": {
+                      "rule": "h2.g_title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": ".gallery_thumb img@data-src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".gallery_thumb a[href^='/g/']",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "regex": "/g/[0-9]+/([0-9]+)/"
+                    },
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img#gimg",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manga18fx · 成人漫画",
+          "baseUrl": "https://manga18fx.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "q": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.bsx-item",
+                  "fields": {
+                    "title": "h3.tt a@text",
+                    "detailUrl": {
+                      "rule": "h3.tt a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "h1@text",
+                        "meta[property=og:title]@content"
+                      ]
+                    },
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": "meta[property=og:description]@content"
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#chapterlist li.a-h",
+                  "fields": {
+                    "title": "a@text",
+                    "url": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "reverse"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".read-content .page-break img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hentai2Read · 成人漫画",
+          "baseUrl": "https://hentai2read.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "q": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article[data-book]",
+                  "fields": {
+                    "title": "img@alt",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "h1@text",
+                        "meta[property=og:title]@content"
+                      ]
+                    },
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": "meta[property=og:description]@content"
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "#preview a[href*='/page-']",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img[src^='https://hentaicdn.com/hentai/']",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hentai20 · 成人漫画",
+          "baseUrl": "https://hentai20.io",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.bsx",
+                  "fields": {
+                    "title": "a@title",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "h1@text",
+                        "meta[property=og:title]@content"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "img.wp-post-image@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": ".thumb img@src",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": "meta[property=og:description]@content"
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "ul.clstyle li a",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "reverse"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img[src*='img.hentai1.io']",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }
