@@ -1231,6 +1231,114 @@
               }
             }
           }
+        },
+        {
+          "name": "腾讯漫画（正版）",
+          "baseUrl": "https://m.ac.qq.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                },
+                "request": {
+                  "url": "https://m.ac.qq.com/search/result?word={{urlKeyword}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "legacy:class.comic-title@text",
+                    "detailUrl": {
+                      "rule": "legacy:class.comic-link@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "legacy:class.comic-cover@tag.img@src",
+                      "asUrl": true
+                    },
+                    "category": "legacy:class.comic-tag@text",
+                    "latestSectionTitle": "legacy:class.chapter@text|class.comic-update@text"
+                  },
+                  "list": "legacy:id.lst_searchResult@tag.li|id.list_update@tag.li|id.list_hot@tag.li",
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "summary": "legacy:class.detail-summary@tag.p@text",
+                    "chaptersUrl": {
+                      "rule": "legacy:id.btn_expandChapterList@href",
+                      "asUrl": true
+                    }
+                  },
+                  "item": "$"
+                }
+              },
+              "chapters": {
+                "request": {
+                  "url": "{{ui.detail.info.chaptersUrl}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "title": "legacy:tag.a@text",
+                    "url": {
+                      "rule": "legacy:tag.a@href",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "legacy:class.chapter-list-box@class.reverse@tag.li",
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "method": "GET"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "fields": {
+                    "url": {
+                      "rule": "$",
+                      "asUrl": true
+                    }
+                  },
+                  "list": "$function splice(str,from,length){\n    return str.substring(0, parseInt(from)) + str.substring(parseInt(from) + length, str.length);\n}\n\nfunction getImgList(){\n    var p1 = \"<script>window.*?=(.*?)<\\/script>\";\n    var p = \"data:\\\\s*'(.*)?',\";\n    var p2 = \"\\\\d+[a-zA-Z]+\";\n\n    var str = html.match(p)[1];\n\n    var nonce = eval(html.match(p1)[1]);\n    var matches = nonce.match(new RegExp(p2,'g'));\n\n    var len = matches.length;\n    while ((len--) != 0) {\n        var from = matches[len].match(\"^\\\\d+\") & 255;\n        var le = matches[len].replace(new RegExp(\"\\\\d+\",\"gm\"),\"\").length\n\n        str = splice(str,from,le);\n    }\n\n    var json = eval(\"(\"+window.atob(str)+\")\").picture;\n\n    var piclist = new Array([json.length]);\n    for (var i = 0; i < json.length; i++) {\n        piclist[i] = json[i].url;\n    }\n\n    return piclist;\n};"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -17849,6 +17957,336 @@
                   }
                 }
               }
+            }
+          }
+        },
+        {
+          "name": "Gunnerkrigg Court · publisher chapter archive",
+          "baseUrl": "https://www.gunnerkrigg.com",
+          "request": {
+            "timeoutMs": 16000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/archives/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": ".chapters > a.chapter_button",
+                  "fields": {
+                    "title": "strong@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "/archives/"
+                },
+                "response": {
+                  "list": ".chapters > a.chapter_button",
+                  "fields": {
+                    "title": "strong@text",
+                    "entryUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "where": {
+                    "entryUrl": {
+                      "fromInput": "url"
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "xpath",
+                  "list": "//div[contains(concat(' ',normalize-space(@class),' '),' chapters ')]/select[@name='page'][option[1]/@value=substring-after($url,'?p=')]/option",
+                  "fields": {
+                    "title": "text()",
+                    "url": {
+                      "rule": "@value",
+                      "regex": "^([0-9]+)$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/?p=$1"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img.comic_image",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "_verification": {
+            "kind": "comic",
+            "keyword": "The Shadow and the Robot",
+            "selectUrlSuffix": "/",
+            "selectQuery": {
+              "p": "1"
+            },
+            "minimumChapters": 15,
+            "expectedChapters": 15,
+            "minimumImages": 1,
+            "expectedImages": 1,
+            "chapterQuery": {
+              "p": "1"
+            },
+            "imageUrlIncludes": [
+              "00000001.jpg"
+            ],
+            "lastPage": {
+              "chapterQuery": {
+                "p": "15"
+              },
+              "imageUrlIncludes": [
+                "00000015.jpg"
+              ]
+            },
+            "searchMode": "publisher chapter archive"
+          }
+        },
+        {
+          "name": "Schlock Mercenary · Interlude: Interrogation",
+          "baseUrl": "https://www.schlockmercenary.com",
+          "request": {
+            "timeoutMs": 10000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/archives/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "ul.chapters a[href='/2001-04-02']",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": ".strip-images .strip-image-wrapper",
+                  "fields": {
+                    "title": "{{ui.detail.info.title}}",
+                    "url": "{{url}}"
+                  }
+                },
+                "pagination": {
+                  "nextRule": "a.next-strip[href]:not([href='/2001-04-09'])@href",
+                  "maxPages": 7
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": ".strip-images .strip-image-wrapper img[src^='/strip/']",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The Oatmeal · comics catalog",
+          "baseUrl": "https://theoatmeal.com",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/comics/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20,
+                  "nextRule": "a.next[href^='/comics_pg/']@href",
+                  "maxPages": 2
+                },
+                "response": {
+                  "list": "a[href^='/comics/']:has(> img.dropshadow[alt])",
+                  "fields": {
+                    "title": "img.dropshadow@alt",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "meta[property=og:title]@content"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "meta[property=og:title]",
+                  "fields": {
+                    "title": "{{ui.detail.info.title}}",
+                    "url": "{{url}}"
+                  }
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "img[src*='/theoatmeal-img/comics/']",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          },
+          "_verification": {
+            "kind": "comic",
+            "keyword": "Scars",
+            "selectUrlSuffix": "/comics/oracle_scars",
+            "minimumChapters": 1,
+            "expectedChapters": 1,
+            "minimumImages": 1,
+            "expectedImages": 1,
+            "imageUrlIncludes": [
+              "/comics/oracle_scars/oracle_scars.png"
+            ],
+            "searchMode": "publisher comics catalog",
+            "secondCatalogPage": {
+              "keyword": "Sketchbook fun",
+              "selectUrlSuffix": "/comics/sketchbook_fun",
+              "minimumImages": 5,
+              "expectedImages": 5,
+              "imageUrlIncludes": [
+                "/comics/sketchbook_fun/podcast_rec.png"
+              ],
+              "lastImageIncludes": "/comics/sketchbook_fun/wild_river.png",
+              "decodeFirstAndLastOnly": true
+            },
+            "multiImage": {
+              "keyword": "We need to talk about naked mole rats",
+              "selectUrlSuffix": "/comics/naked_mole_rats",
+              "minimumImages": 47,
+              "expectedImages": 47,
+              "imageUrlIncludes": [
+                "/comics/naked_mole_rats/1.png",
+                "/comics/naked_mole_rats/2.png",
+                "/comics/naked_mole_rats/3.png"
+              ],
+              "lastImageIncludes": "/comics/naked_mole_rats/47.png",
+              "decodeFirstAndLastOnly": true
             }
           }
         }
