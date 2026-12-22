@@ -73726,6 +73726,284 @@
               }
             }
           }
+        },
+        {
+          "name": "Porn00 · 成人视频",
+          "baseUrl": "https://www.porn00.org",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "q": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.list-videos div.item",
+                  "fields": {
+                    "title": "a@title",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-original",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "https?://www\\.porn00\\.org/get_file/[^\"\\'\\s<>]+?/\\d+_\\d+p\\.mp4[^\"\\'\\s<>]*",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "YesPornPleaseXXX · 成人视频",
+          "baseUrl": "https://yespornpleasexxx.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.post-preview",
+                  "fields": {
+                    "title": "h2 a@text",
+                    "detailUrl": {
+                      "rule": "h2 a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "meta[name=twitter:image]@content",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[property=og:description]@content",
+                        "meta[name=description]@content"
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "mediaLabel": {
+                    "init": "MP4/HLS"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "{{mediaLabel}}",
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "video source[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[src]@src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video source[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "video[data-src]@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+?\\.(?:mp4|m3u8)[^\"]*)\"",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@html",
+                          "regex": "https://st3\\.pornsexnvideos\\.com/wp-content/uploads/[^\"\\s<>&]+?\\.mp4\\?_=\\d+",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
         }
       ]
     }
