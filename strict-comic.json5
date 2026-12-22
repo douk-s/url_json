@@ -29509,6 +29509,465 @@
               }
             }
           }
+        },
+        {
+          "name": "HentaiEnvy · 成人漫画",
+          "baseUrl": "https://hentaienvy.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "query": {
+                    "key": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article.hnv-gallery-card",
+                  "fields": {
+                    "title": "h2.hnv-gallery-card__title a@text",
+                    "detailUrl": {
+                      "rule": "a.hnv-gallery-card__cover@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "img[src*='cover']@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a[href^='/g/']",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "regex": "/g/[0-9]+/([0-9]+)/"
+                    },
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "section.hnv-reader__content img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Doujins.com · 成人漫画",
+          "baseUrl": "https://doujins.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/searches",
+                  "query": {
+                    "words": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.thumbnail-doujin",
+                  "fields": {
+                    "title": "div.title div.text@text",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "img[data-src]@data-src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img.swiper-lazy[data-src]",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "XToonHub · 成人漫画",
+          "baseUrl": "https://xtoonhub1.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search",
+                  "query": {
+                    "keyword": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.item-manga",
+                  "fields": {
+                    "title": "a.title-manga@text",
+                    "detailUrl": {
+                      "rule": "a.title-manga[href*='/comic/']@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property='og:image']@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a[href*='/chapter-']",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.page-chapter img",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "HentaiComicsFree · 成人漫画",
+          "baseUrl": "https://hentaicomicsfree.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "ul.videos > li",
+                  "fields": {
+                    "title": "a@title",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.fotos img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }
