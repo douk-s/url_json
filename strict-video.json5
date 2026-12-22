@@ -51938,6 +51938,1623 @@
               }
             }
           }
+        },
+        {
+          "name": "DevWithZachary · 公开视频",
+          "baseUrl": "https://tube.devwithzachary.com",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RAP Antipub · 公开视频",
+          "baseUrl": "https://raptube.antipub.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lykle de Vries · 公开视频",
+          "baseUrl": "https://video.lykledevries.nl",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GEN Europe · 公开视频",
+          "baseUrl": "https://tube.gen-europe.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DevTeams · 公开视频",
+          "baseUrl": "https://videos.devteams.at",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Write.as · 公开视频",
+          "baseUrl": "https://video.writeas.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Teckids · 公开视频",
+          "baseUrl": "https://tube.teckids.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FUTO · 公开视频",
+          "baseUrl": "https://peertube.futo.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RLP Media · 公开视频",
+          "baseUrl": "https://stream.rlp-media.de",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GRAINE Pays de la Loire · 公开视频",
+          "baseUrl": "https://video.graine-pdl.org",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Solidev · 公开视频",
+          "baseUrl": "https://peertube.solidev.net",
+          "request": {
+            "timeoutMs": 15000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "vars": {
+                  "offset": {
+                    "pageOffset": {
+                      "size": 12,
+                      "base": 0
+                    }
+                  }
+                },
+                "request": {
+                  "url": "/api/v1/search/videos",
+                  "query": {
+                    "search": "{{keyword}}",
+                    "count": "12",
+                    "isLocal": "true",
+                    "nsfw": "false",
+                    "start": "{{offset}}"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.data[*]",
+                  "fields": {
+                    "title": "$.name",
+                    "detailUrl": {
+                      "rule": "$.uuid",
+                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "replacements": [
+                        {
+                          "pattern": "^(.+)$",
+                          "replacement": "/api/v1/videos/$1"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "pagination": {
+                  "totalRule": "$.total",
+                  "pageSize": 12
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "item": "$",
+                  "fields": {
+                    "title": "$.name",
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
+                    },
+                    "summary": "$.description",
+                    "author": "$.channel.displayName",
+                    "category": "$.category.label",
+                    "year": {
+                      "rule": "$.publishedAt",
+                      "regex": "^([0-9]{4})"
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "vars": {
+                  "playlistLabel": {
+                    "init": "video/m3u8"
+                  }
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
+                    "url": {
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://[^\\s?#]+\\.mp4(?:[?#][^\\s]*)?)$",
+                          "asUrl": true
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
         }
       ]
     },
