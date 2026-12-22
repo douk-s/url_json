@@ -18289,6 +18289,111 @@
               "decodeFirstAndLastOnly": true
             }
           }
+        },
+        {
+          "name": "Namesake · Isabelle Melançon & Megan Lavey-Heaton",
+          "baseUrl": "https://www.namesakecomic.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a[href='/comic/archive']:matchesOwn(^Archive$)",
+                  "fields": {
+                    "title": {
+                      "rule": "@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Archive$",
+                          "replacement": "Namesake"
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".cc-storyline-header a[href]:matchesOwn(^(Prologue|Chapter [0-9]+|Intermission)$)",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img#cc-comic[src]",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "pagination": {
+                  "maxPages": 90,
+                  "nextRule": "a.cc-next[rel=next]@href"
+                }
+              }
+            }
+          }
         }
       ]
     },
