@@ -49331,6 +49331,174 @@
               }
             }
           }
+        },
+        {
+          "name": "ReadCentral · Arthur Conan Doyle",
+          "baseUrl": "https://www.readcentral.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/author/Arthur-Conan-Doyle"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 10
+                },
+                "response": {
+                  "list": "a.style39[href^='/book/Arthur-Conan-Doyle/'][href*='Sherlock-Holmes']",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href^='/chapters/Arthur-Conan-Doyle/']:has(font)",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    },
+                    "number": {
+                      "rule": "@href",
+                      "regex": "/([0-9]+)$"
+                    }
+                  }
+                },
+                "open": "ui.novel.read",
+                "order": "number"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#ctl00_contents_book_chapter_content_area@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Eldritch Press · Nathaniel Hawthorne",
+          "baseUrl": "https://www.ibiblio.org",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/eldritch/nh/hawthorne.html"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 10
+                },
+                "response": {
+                  "list": "a[name=sltoc]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "{{bookPath}}",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail",
+                "vars": {
+                  "bookPath": {
+                    "init": "/eldritch/nh/sl.html"
+                  }
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h1.red@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "li a[href~=^sl[0-9]{2}[.]html$]:matchesOwn(^Chapter [IVX]+)",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "div.chapter@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
