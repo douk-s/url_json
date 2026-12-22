@@ -31547,6 +31547,454 @@
               }
             }
           }
+        },
+        {
+          "name": "XYZComics · 成人漫画",
+          "baseUrl": "https://xyzcomics.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article",
+                  "fields": {
+                    "title": "h2.post-title a@text",
+                    "detailUrl": {
+                      "rule": "h2.post-title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.entry-content div.pswp-gallery a",
+                  "fields": {
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "BestPornComix · 成人漫画",
+          "baseUrl": "https://bestporncomix.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article",
+                  "fields": {
+                    "title": "h2.post-title a@text",
+                    "detailUrl": {
+                      "rule": "h2.post-title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.entry-content div.pswp-gallery a",
+                  "fields": {
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "BossComix · 成人漫画",
+          "baseUrl": "https://bosscomix.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article.comic-col",
+                  "fields": {
+                    "title": "a.Comix-gallery-link@title",
+                    "detailUrl": {
+                      "rule": "a.Comix-gallery-link@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.comic-reader-mosaic a",
+                  "fields": {
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "KingComix · 成人漫画",
+          "baseUrl": "https://kingcomix.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "article.thumb-block",
+                  "fields": {
+                    "title": "a@title",
+                    "detailUrl": {
+                      "rule": "a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.entry-content figure.wp-block-image img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }
