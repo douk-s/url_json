@@ -49582,6 +49582,94 @@
               }
             }
           }
+        },
+        {
+          "name": "Classic Bookshelf · Charles Dickens",
+          "baseUrl": "https://www.classicbookshelf.com",
+          "request": {
+            "timeoutMs": 12000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/library/charles_dickens/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "a[href~=^https://www[.]classicbookshelf[.]com/library/charles_dickens/[^/]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "author": "h2@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href~=/[0-9]+/$]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "h2 + p@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
