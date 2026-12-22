@@ -18394,6 +18394,216 @@
               }
             }
           }
+        },
+        {
+          "name": "Kiwi Blitz · Mary Cagle",
+          "baseUrl": "https://www.kiwiblitz.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a#archive[href$='/comic/archive']",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+/comic/archive$",
+                          "replacement": "Kiwi Blitz"
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".cc-storyline-header a[href]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img#cc-comic[src]",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "pagination": {
+                  "maxPages": 100,
+                  "nextRule": "a.cc-next[rel=next]@href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Kochab · Sarah Webb",
+          "baseUrl": "https://www.kochab-comic.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a[href$='/comic/archive']:matchesOwn(^ARCHIVE$)",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+/comic/archive$",
+                          "replacement": "Kochab"
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".cc-storyline-header a[href]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img#cc-comic[src]",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "pagination": {
+                  "maxPages": 100,
+                  "nextRule": "a.cc-next[rel=next]@href"
+                }
+              }
+            }
+          }
         }
       ]
     },
