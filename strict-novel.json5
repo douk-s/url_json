@@ -72958,6 +72958,127 @@
               }
             }
           }
+        },
+        {
+          "name": "SexStoriesHub · 成人小说",
+          "baseUrl": "https://sexstorieshub.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/search/",
+                  "query": {
+                    "search_input": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.story-card",
+                  "fields": {
+                    "title": "a.story-title-link@text",
+                    "detailUrl": {
+                      "rule": "a.story-title-link@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "first": [
+                        "h1@text",
+                        "h2.post-title@text",
+                        "meta[property=og:title]@content",
+                        "title@text"
+                      ]
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "meta[property=og:image]@content",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "img@src",
+                          "asUrl": true
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "body": "div.story-text@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     }
