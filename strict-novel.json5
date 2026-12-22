@@ -47361,6 +47361,89 @@
               }
             }
           }
+        },
+        {
+          "name": "梦远书城 · 四大名著",
+          "baseUrl": "https://www.guxuo.com",
+          "request": {
+            "timeoutMs": 25000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 10
+                },
+                "response": {
+                  "list": "td:not([class]) > a[href~=^gdwx/(sgyy|xyj|hlm)/index[.]htm$],td.t4 > a[href='gdwx/shz/index.htm']",
+                  "fields": {
+                    "title": "@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "td.tdw@text"
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "td.b1 > a[href~=^[0-9]{3}[.]htm$]:matchesOwn(^·(第|引首)):not([href='275.htm']:contains(甄士隐)):not([href='276.htm']:contains(甄士隐))",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  }
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "table.tb td:not([class]):has(br)@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "pagination": {
+                  "maxPages": 10,
+                  "nextRule": "td.jz a:matchesOwn(^下一页$)@href"
+                }
+              }
+            }
+          }
         }
       ]
     },
