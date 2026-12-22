@@ -33222,6 +33222,246 @@
               }
             }
           }
+        },
+        {
+          "name": "FSIComics · 成人漫画",
+          "baseUrl": "https://fsicomics.com",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.p-featured",
+                  "fields": {
+                    "title": "a.p-flink@title",
+                    "detailUrl": {
+                      "rule": "a.p-flink@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "body",
+                  "fields": {
+                    "title": "h1@text",
+                    "url": "{{url}}"
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "figure.wp-block-image img",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ComicPornXXX · 成人漫画",
+          "baseUrl": "https://comicporn.xxx",
+          "request": {
+            "timeoutMs": 20000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/",
+                  "query": {
+                    "s": "{{keyword}}"
+                  },
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.thumb",
+                  "fields": {
+                    "title": "h2.gallery_title a@text",
+                    "detailUrl": {
+                      "rule": "h2.gallery_title a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "cover": {
+                      "rule": "meta[property=og:image]@content",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "first": [
+                        "meta[name=description]@content",
+                        "meta[property=og:description]@content"
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title"
+                  ]
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "div.thumbs_section a[href^='/view/']",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "regex": "/(\\d+)/$"
+                    },
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+                  }
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img#gimg",
+                  "fields": {
+                    "url": {
+                      "rule": "@data-src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "assets": {
+                  "headers": {
+                    "Referer": "{{chapterUrl}}"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }
