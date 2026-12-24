@@ -5549,6 +5549,20 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^/comic/archive$",
+                          "replacement": "https://www.sakana-comic.com/comicsthumbs/1476991734-SAKANA%20VOLUME%201%20COVER--FINAL.jpg"
+                        },
+                        {
+                          "pattern": "^/extra-comics/archive$",
+                          "replacement": "https://www.sakana-comic.com/comicsthumbs/1475612264-mini%201-2.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18316,6 +18330,16 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.namesakecomic.com/comicsthumbs/storybegins.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18342,7 +18366,17 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "title": "title@text"
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.namesakecomic.com/comicsthumbs/storybegins.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   }
                 }
               },
@@ -18421,6 +18455,16 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.kiwiblitz.com/comicsthumbs/1606630526-track01.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18447,7 +18491,17 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "title": "title@text"
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.kiwiblitz.com/comicsthumbs/1606630526-track01.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   }
                 }
               },
@@ -18526,6 +18580,16 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.kochab-comic.com/comicsthumbs/1530855324-pg_00.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18552,7 +18616,17 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "title": "title@text"
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.kochab-comic.com/comicsthumbs/1530855324-pg_00.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   }
                 }
               },
@@ -18631,6 +18705,16 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.aliceandthenightmare.com/comicsthumbs/1575316381-ch1%20cover.png"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18657,7 +18741,17 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "title": "title@text"
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.aliceandthenightmare.com/comicsthumbs/1575316381-ch1%20cover.png"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   }
                 }
               },
@@ -18736,6 +18830,16 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.white-noise-comic.com/comicsthumbs/1513480953-1-0.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18762,7 +18866,17 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "title": "title@text"
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://www.white-noise-comic.com/comicsthumbs/1513480953-1-0.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   }
                 }
               },
@@ -18813,6 +18927,150 @@
                 }
               }
             }
+          }
+        },
+        {
+          "name": "Grise Bouille · Cases noisette",
+          "baseUrl": "https://grisebouille.net",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/series/"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "a.series-link[href=\"https://grisebouille.net/serie/cases-noisette\"]",
+                  "fields": {
+                    "title": "img@alt",
+                    "author": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Gee · CC BY-SA 4.0"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "$",
+                          "replacement": "/"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": "title@text",
+                    "cover": {
+                      "rule": "img[src$=\"logo-cases-noisette.png\"]@src",
+                      "asUrl": true
+                    },
+                    "author": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Gee"
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Gee · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · https://grisebouille.net/serie/cases-noisette/"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": ".episodes a[href=\"https://grisebouille.net/pinocchiogpt\"], .episodes a[href=\"https://grisebouille.net/manoir-hante\"]",
+                  "fields": {
+                    "title": ".episode-name@text",
+                    "url": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "$",
+                          "replacement": "/"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "reverse"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img[src^=\"https://grisebouille.net/pinocchiogpt/cn_019_\"], img[src^=\"https://grisebouille.net/manoir-hante/cn_018_\"]",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          },
+          "request": {
+            "timeoutMs": 30000
           }
         }
       ]

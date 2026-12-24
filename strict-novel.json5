@@ -49670,6 +49670,280 @@
               }
             }
           }
+        },
+        {
+          "name": "After Certainty · Boundary Conditions",
+          "baseUrl": "https://www.after-certainty.com",
+          "request": {
+            "timeoutMs": 30000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/explore/books"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "a[href=\"/explore/books/boundary-conditions\"]:has(h3)",
+                  "fields": {
+                    "title": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Boundary Conditions"
+                        }
+                      ]
+                    },
+                    "author": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Kevin Steffensen · CC BY-SA 4.0"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img[src*=thumbnail.webp]@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "author": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Kevin Steffensen"
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Kevin Steffensen · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · https://www.after-certainty.com/explore/books/boundary-conditions"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img[src*=detail.webp]@src",
+                      "asUrl": true
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a[href^=\"/explore/books/boundary-conditions/chapters/\"]:contains(Chapter)",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "#chapter-content .chapter-manuscript@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DBNL · 荷兰语公版小说",
+          "baseUrl": "https://www.dbnl.org",
+          "request": {
+            "timeoutMs": 30000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/zoeken/zoekeninteksten/index.php",
+                  "query": {
+                    "zoek": "{{keyword}}"
+                  }
+                },
+                "response": {
+                  "list": "a[href=\"/titels/titel.php?id=bosb002majo01\"]:not(:has(img)), a[href=\"/titels/titel.php?id=cons001lote01\"]:not(:has(img))",
+                  "fields": {
+                    "title": "@text",
+                    "author": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.+=bosb002majo01$",
+                          "replacement": "A.L.G. Bosboom-Toussaint"
+                        },
+                        {
+                          "pattern": "^.+=cons001lote01$",
+                          "replacement": "Hendrik Conscience"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^/titels/titel[.]php[?]id=bosb002majo01$",
+                          "replacement": "https://www.dbnl.org/tekst/bosb002majo01_01/bosb002majo01_01_tpg.gif"
+                        },
+                        {
+                          "pattern": "^/titels/titel[.]php[?]id=cons001lote01$",
+                          "replacement": "https://www.dbnl.org/tekst/cons001lote01_01/cons001lote01_01_tpg.gif"
+                        }
+                      ],
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^/titels/titel[.]php[?]id=bosb002majo01$",
+                          "replacement": "https://www.dbnl.org/tekst/bosb002majo01_01/"
+                        },
+                        {
+                          "pattern": "^/titels/titel[.]php[?]id=cons001lote01$",
+                          "replacement": "https://www.dbnl.org/tekst/cons001lote01_01/"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "#contentanchor@text",
+                    "cover": {
+                      "rule": "figure img[src$=\"_tpg.gif\"]@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "Publiek domein · geraadpleegd via DBNL (KB, nationale bibliotheek) · https://www.dbnl.org/letterkunde/pd/"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "a.head3[href^=\"bosb002majo01_01_\"], a.head3[href^=\"cons001lote01_01_\"]:not([href$=\"0001.php\"])",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "#.*$",
+                          "replacement": ""
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": "td#text .contentholder@html"
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
