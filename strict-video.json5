@@ -4361,7 +4361,7 @@
                       "replacements": [
                         {
                           "pattern": "^(.+)$",
-                          "replacement": "/api/v1/video-playlists/$1/videos?count=50"
+                          "replacement": "/api/v1/video-playlists/$1/videos?count=100"
                         }
                       ],
                       "asUrl": true
