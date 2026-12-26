@@ -1106,11 +1106,11 @@
             "ui.search": {
               "list": {
                 "request": {
-                  "url": "/api/v1/search/video-playlists",
+                  "url": "/api/v1/search/videos",
                   "query": {
                     "search": "{{keyword}}",
                     "count": "15",
-                    "filter": "local"
+                    "isLocal": "true"
                   }
                 },
                 "response": {
@@ -1118,16 +1118,23 @@
                   "engine": "jsonpath",
                   "list": "$.data[*]",
                   "fields": {
-                    "title": "$.displayName",
+                    "title": {
+                      "rule": "$.name",
+                      "regex": "^\"?(Caminandes) [0-9]+: .+$"
+                    },
                     "detailUrl": {
-                      "rule": "$.uuid",
-                      "regex": "^([0-9a-fA-F-]{36})$",
+                      "rule": "$.channel.name",
+                      "regex": "^(blender_open_movies)$",
                       "replacements": [
                         {
-                          "pattern": "^(.+)$",
-                          "replacement": "/api/v1/video-playlists/$1/videos?count=50"
+                          "pattern": "^blender_open_movies$",
+                          "replacement": "/api/v1/video-playlists/d75ffe5c-d9a4-4aa8-b77a-7b2f17ba0972/videos?count=50"
                         }
                       ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
                       "asUrl": true
                     }
                   },
@@ -1147,9 +1154,12 @@
                 "response": {
                   "format": "json",
                   "engine": "jsonpath",
-                  "item": "$.data[0]",
+                  "item": "$",
                   "fields": {
-                    "title": "$.video.name"
+                    "title": {
+                      "rule": "$.data[*].video.name",
+                      "regex": "(Caminandes) [0-9]+:"
+                    }
                   }
                 }
               },
