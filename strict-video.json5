@@ -20260,6 +20260,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
