@@ -49161,7 +49161,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "ol.ebooks-list > li"
+                  "list": "ol.ebooks-list > li:not(.not-pd:has(.placeholder-cover))"
                 },
                 "open": "ui.detail"
               }
