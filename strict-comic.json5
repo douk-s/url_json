@@ -1564,6 +1564,10 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -1601,7 +1605,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": ".p-media__body a[title][href~=^https://hugkum[.]sho[.]jp/[0-9]+$]",
+                  "list": "#category_wrap ul.wp-loop .p-media__body a[title][href~=^https://hugkum[.]sho[.]jp/[0-9]+$]",
                   "fields": {
                     "title": "@title",
                     "url": {
