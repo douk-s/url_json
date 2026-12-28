@@ -5745,6 +5745,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -5810,9 +5814,33 @@
                   "item": "$",
                   "fields": {
                     "url": {
-                      "rule": "$.streamingPlaylists[0].playlistUrl",
-                      "regex": "^(https://peertube\\.netzbegruenung\\.de/[^?#]+\\.m3u8)$",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "$.streamingPlaylists[0].playlistUrl",
+                          "regex": "^(https://peertube[.]netzbegruenung[.]de/[^?#]+/[^/?#]+-master[.]m3u8)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.files[0].fileUrl",
+                          "regex": "^(https://peertube[.]netzbegruenung[.]de/static/web-videos/[a-fA-F0-9-]{36}-720[.]mp4)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.files[1].fileUrl",
+                          "regex": "^(https://peertube[.]netzbegruenung[.]de/static/web-videos/[a-fA-F0-9-]{36}-720[.]mp4)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.files[2].fileUrl",
+                          "regex": "^(https://peertube[.]netzbegruenung[.]de/static/web-videos/[a-fA-F0-9-]{36}-720[.]mp4)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.streamingPlaylists[0].playlistUrl",
+                          "regex": "^(https://peertube\\.netzbegruenung\\.de/[^?#]+\\.m3u8)$",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -5821,8 +5849,7 @@
                 },
                 "output": {
                   "kind": "media",
-                  "field": "url",
-                  "mimeType": "application/x-mpegURL"
+                  "field": "url"
                 }
               }
             }
