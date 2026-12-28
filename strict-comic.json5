@@ -2087,11 +2087,15 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "h3 a[href$=/series/todai/],h3 a[href$=/series/aboutmyfather/]",
+                  "list": "ul.list-tile > li:has(h3 a[href$=/series/todai/]),ul.list-tile > li:has(h3 a[href$=/series/aboutmyfather/])",
                   "fields": {
-                    "title": "@text",
+                    "title": "h3 a@text",
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": "h3 a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "figure a img@src",
                       "asUrl": true
                     }
                   },
@@ -2130,7 +2134,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "h3 a[href*=/series/todai/],h3 a[href*=/series/aboutmyfather/]",
+                  "list": "ul.list > li h3 a[href*=/series/todai/],ul.list > li h3 a[href*=/series/aboutmyfather/]",
                   "fields": {
                     "title": "@text",
                     "url": {
