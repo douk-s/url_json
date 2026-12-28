@@ -46201,7 +46201,29 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "body": "#read > p@allHtml"
+                    "body": {
+                      "join": [
+                        {
+                          "rule": "#read@ownText",
+                          "replacements": [
+                            {
+                              "pattern": "^_\\s+",
+                              "replacement": ""
+                            }
+                          ]
+                        },
+                        {
+                          "rule": "#read > p@allHtml",
+                          "replacements": [
+                            {
+                              "pattern": "(?is)(?:\\s+_\\s*)?(?:<br>\\s*)+<b>Read (?:next|previous):</b>\\s*<a href=\"/read/.*$",
+                              "replacement": "</p>"
+                            }
+                          ]
+                        }
+                      ],
+                      "separator": "<br><br>"
+                    }
                   }
                 },
                 "output": {
@@ -46672,7 +46694,7 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "body": ".content > p:not(.illustration)@allHtml"
+                    "body": ".content > p:not(.illustration):not(.continue):not(.footer):not(:has(script):matches(^$)),.content > pre@allHtml"
                   }
                 },
                 "output": {
@@ -48348,7 +48370,19 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "body": "h2 + p@html"
+                    "body": {
+                      "rule": "h2 + p@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)^(?:<br>\\s*)*previous:\\s*<a href=\"[.][.]/[0-9]+/\">[^<]*</a>(?:\\s*<br>)*\\s*",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?is)(?:<br>\\s*)+Turn to the next chapter:\\s*(?:<a href=\"[.][.]/[0-9]+/\">[^<]*</a>)?(?:\\s*<br>)*\\s*$",
+                          "replacement": ""
+                        }
+                      ]
+                    }
                   }
                 },
                 "output": {
