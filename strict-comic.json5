@@ -1885,12 +1885,24 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": ".m-comic-row__info:has(a[href^=/list/comic/])",
+                  "list": ".m-comic-row__content:has(.m-comic-row__info:has(a[href^=/list/comic/]))",
                   "fields": {
                     "title": "h2.m-comic-row__ttl@text",
                     "detailUrl": {
                       "rule": "a.c-btn__item@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "img@data-src",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "img@src",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
