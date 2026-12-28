@@ -47531,6 +47531,10 @@
                     "detailUrl": {
                       "rule": "{{bookPath}}",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
                     }
                   }
                 },
@@ -47555,16 +47559,30 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": ".toc__chapter .toc__title a[href*='woman-in-white-by-wilkie-collins-']:matchesOwn(^The Woman in White$)",
+                  "list": ".toc__chapter .toc__title a[href*='woman-in-white-by-wilkie-collins']:matchesOwn(^The Woman in White)",
                   "fields": {
                     "title": "@text",
                     "url": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "number": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^.*/[^/]+-wilkie-collins/$",
+                          "replacement": "1"
+                        },
+                        {
+                          "pattern": "^.*/[^/]+-wilkie-collins-([0-9]+)/$",
+                          "replacement": "$1"
+                        }
+                      ]
                     }
                   }
                 },
-                "open": "ui.novel.read"
+                "open": "ui.novel.read",
+                "order": "number"
               }
             },
             "ui.novel.read": {
