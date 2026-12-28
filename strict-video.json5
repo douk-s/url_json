@@ -3235,6 +3235,18 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -4030,6 +4042,18 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -5402,6 +5426,18 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -14028,6 +14064,18 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -17328,6 +17376,18 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -35452,7 +35512,7 @@
                 "response": {
                   "format": "json",
                   "engine": "jsonpath",
-                  "list": "$.files[*]",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
                   "fields": {
                     "title": {
                       "first": [
