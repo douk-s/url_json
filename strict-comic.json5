@@ -3247,6 +3247,20 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": ".series@text",
+                      "replacements": [
+                        {
+                          "pattern": "^オタ活1年生$",
+                          "replacement": "https://img.gentosha.jp/_p_uploads_/item/20522_128494929_l.jpg?p=p-art-book"
+                        },
+                        {
+                          "pattern": "^解剖医・今宮准教授の推理$",
+                          "replacement": "https://img.gentosha.jp/_p_uploads_/item/20522_126167925_l.jpg?p=p-art-book"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -3296,7 +3310,8 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "order": "reverse"
               }
             },
             "ui.comic.read": {
@@ -12157,6 +12172,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": ".home-tile-img img@src",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18997,10 +19016,6 @@
                         }
                       ]
                     },
-                    "cover": {
-                      "rule": "img@src",
-                      "asUrl": true
-                    },
                     "detailUrl": {
                       "rule": "@href",
                       "replacements": [
@@ -19037,10 +19052,6 @@
                   "item": "$",
                   "fields": {
                     "title": "title@text",
-                    "cover": {
-                      "rule": "img[src$=\"logo-cases-noisette.png\"]@src",
-                      "asUrl": true
-                    },
                     "author": {
                       "rule": "title@text",
                       "replacements": [
@@ -19069,7 +19080,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": ".episodes a[href=\"https://grisebouille.net/pinocchiogpt\"], .episodes a[href=\"https://grisebouille.net/manoir-hante\"]",
+                  "list": ".episodes a[href^=\"https://grisebouille.net/\"]:has(.episode-name)",
                   "fields": {
                     "title": ".episode-name@text",
                     "url": {
@@ -19099,7 +19110,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "img[src^=\"https://grisebouille.net/pinocchiogpt/cn_019_\"], img[src^=\"https://grisebouille.net/manoir-hante/cn_018_\"]",
+                  "list": "img[src^=\"https://grisebouille.net/\"][src*=\"/cn_\"]",
                   "fields": {
                     "url": {
                       "rule": "@src",
@@ -27376,13 +27387,17 @@
                   "pageSize": 20
                 },
                 "response": {
-                  "list": "head > title",
+                  "list": "html:has(head > title)",
                   "fields": {
-                    "title": "@text",
+                    "title": "head > title@text",
                     "detailUrl": {
                       "join": [
                         "{{archiveUrl}}"
                       ]
+                    },
+                    "cover": {
+                      "rule": "a[href$=/comic/cover] img[src*=/comicsthumbs/]@src",
+                      "asUrl": true
                     }
                   }
                 },
