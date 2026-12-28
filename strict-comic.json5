@@ -1154,7 +1154,7 @@
                     },
                     "latestSectionTitle": "legacy:tag.span.0@text"
                   },
-                  "list": "legacy:class.comic-sort@tag.li",
+                  "list": ".comic-sort li",
                   "requiredFields": [
                     "title",
                     "detailUrl"
@@ -1226,7 +1226,7 @@
                   "matchImageUrls": true,
                   "imageUrlPattern": "countedMiddle",
                   "imageUrlCount": "endVar",
-                  "imageUrlBase": "http://mhpic.zymkcdn.com/comic/"
+                  "imageUrlBase": "https://mhpic.yyhao.com/comic/"
                 }
               }
             }
