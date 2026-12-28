@@ -5077,11 +5077,15 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "a[href$=/series/kiet/]:has(h3),a[href$=/series/vincent/]:has(h3)",
+                  "list": "span.series-thumbnail-wrapper:has(a[href$=/series/kiet/]),span.series-thumbnail-wrapper:has(a[href$=/series/vincent/])",
                   "fields": {
                     "title": "h3@text",
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": "a.series-link@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "a.series-thumbnail img@src",
                       "asUrl": true
                     }
                   },
