@@ -6956,6 +6956,10 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@data-src",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
