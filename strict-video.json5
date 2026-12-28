@@ -67009,6 +67009,35 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "first": [
+                        {
+                          "rule": "$.links[3].href",
+                          "regex": "^(https://images-assets[.]nasa[.]gov/video/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+~thumb[.]jpg)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.links[0].href",
+                          "regex": "^(https://images-assets[.]nasa[.]gov/video/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+~thumb[.]jpg)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.links[1].href",
+                          "regex": "^(https://images-assets[.]nasa[.]gov/video/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+~thumb[.]jpg)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.links[2].href",
+                          "regex": "^(https://images-assets[.]nasa[.]gov/video/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+~thumb[.]jpg)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.links[4].href",
+                          "regex": "^(https://images-assets[.]nasa[.]gov/video/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+~thumb[.]jpg)$",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   }
                 },
