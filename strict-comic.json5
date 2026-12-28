@@ -2610,6 +2610,10 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
