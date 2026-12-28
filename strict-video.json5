@@ -68006,6 +68006,10 @@
                       "rule": "enclosure[@type='video/mp4' or @type='video/x-m4v' or @type='video/quicktime']/@url",
                       "regex": "^(https://[^/@\\s?#]+(?:[/?#][^\\s]*)?)$",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "*[local-name()='image' or name()='itunes:image']/@href",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
