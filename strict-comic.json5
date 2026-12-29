@@ -2749,7 +2749,9 @@
                   "searchFields": [
                     "title"
                   ],
-                  "pageSize": 20
+                  "pageSize": 20,
+                  "nextRule": "a.c-archivePager_list_node-next[rel=next]@href",
+                  "maxPages": 3
                 }
               }
             },
@@ -2786,7 +2788,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "link[rel=next]@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
@@ -2982,7 +2988,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "a.next.page-numbers@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
