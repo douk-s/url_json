@@ -46751,7 +46751,8 @@
                 },
                 "output": {
                   "kind": "text",
-                  "field": "body"
+                  "field": "body",
+                  "omitRubyAnnotations": true
                 }
               }
             }
