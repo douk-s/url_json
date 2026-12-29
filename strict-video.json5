@@ -48955,8 +48955,16 @@
                       "asUrl": true
                     },
                     "cover": {
-                      "rule": "$.thumbnailPath",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     },
                     "summary": "$.description",
                     "author": "$.channel.displayName",
@@ -48986,8 +48994,16 @@
                   "fields": {
                     "title": "$.name",
                     "cover": {
-                      "rule": "$.thumbnailPath",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "$.thumbnailPath",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.thumbnails[0].fileUrl",
+                          "asUrl": true
+                        }
+                      ]
                     },
                     "summary": "$.description",
                     "author": "$.channel.displayName",
