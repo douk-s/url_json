@@ -5541,12 +5541,84 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": ".cc-storyline-header a[href]:not(:containsOwn(El Goonish Shive)):not(:containsOwn(EGS:NP))",
+                  "list": ".cc-storyline-header a[href]:not(:containsOwn(El Goonish Shive)):not(:containsOwn(EGS:NP)),.cc-storyline-header:has(> a[href$=\"/comic/2014-03-31\"]),.cc-storyline-header:has(> a[href$=\"/comic/party-080\"]),.cc-storyline-header:has(> a[href$=\"/egsnp/parable-001\"]),.cc-storyline-header:has(> a[href$=\"/egsnp/wie-062\"]),.cc-storyline-text:has(> .cc-storyline-header > a[href$=\"/egsnp/parable-001\"])",
                   "fields": {
-                    "title": "@text",
+                    "title": {
+                      "first": [
+                        {
+                          "rule": "> .cc-storyline-header > a@text"
+                        },
+                        {
+                          "rule": "> a@text",
+                          "replacements": [
+                            {
+                              "pattern": "^Parable$",
+                              "replacement": "Parable · 2/3"
+                            }
+                          ]
+                        },
+                        {
+                          "rule": "@text",
+                          "replacements": [
+                            {
+                              "pattern": "^SP - Part 2$",
+                              "replacement": "SP - Part 2 · 2/2"
+                            },
+                            {
+                              "pattern": "^Title Pending 3 - Untitled Party$",
+                              "replacement": "Title Pending 3 - Untitled Party · 2/2"
+                            },
+                            {
+                              "pattern": "^Parable$",
+                              "replacement": "Parable · 3/3"
+                            },
+                            {
+                              "pattern": "^Who Is Ellen Part 4$",
+                              "replacement": "Who Is Ellen Part 4 · 2/2"
+                            }
+                          ]
+                        }
+                      ]
+                    },
                     "url": {
-                      "rule": "@href",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "> .cc-storyline-header > a@href",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "> a@href",
+                          "replacements": [
+                            {
+                              "pattern": "^https://www[.]egscomics[.]com/egsnp/parable-001$",
+                              "replacement": "https://www.egscomics.com/egsnp/parable-073"
+                            }
+                          ],
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "@href",
+                          "replacements": [
+                            {
+                              "pattern": "^https://www[.]egscomics[.]com/comic/2014-03-31$",
+                              "replacement": "https://www.egscomics.com/comic/2014-07-08"
+                            },
+                            {
+                              "pattern": "^https://www[.]egscomics[.]com/comic/party-080$",
+                              "replacement": "https://www.egscomics.com/comic/party-137"
+                            },
+                            {
+                              "pattern": "^https://www[.]egscomics[.]com/egsnp/parable-001$",
+                              "replacement": "https://www.egscomics.com/egsnp/parable-146"
+                            },
+                            {
+                              "pattern": "^https://www[.]egscomics[.]com/egsnp/wie-062$",
+                              "replacement": "https://www.egscomics.com/egsnp/wie-114"
+                            }
+                          ],
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -5582,7 +5654,7 @@
                 },
                 "pagination": {
                   "maxPages": 90,
-                  "nextRule": "a.cc-next[rel=next]:not([href$=/egsnp/2004-03-30]):not([href$=/egsnp/2004-04-13])@href"
+                  "nextRule": "a.cc-next[rel=next]:not([href$=/egsnp/2004-03-30]):not([href$=/egsnp/2004-04-13]):not([href$=/comic/2004-07-19]):not([href$=/comic/2006-10-02]):not([href$=/comic/2014-03-10]):not([href$=/comic/2004-08-02]):not([href$=/comic/2006-10-23]):not([href$=/egsnp/2004-05-04])@href"
                 }
               }
             }
