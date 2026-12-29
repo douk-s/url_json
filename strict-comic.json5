@@ -5621,13 +5621,10 @@
                         {
                           "pattern": "^/comic/archive$",
                           "replacement": "https://www.sakana-comic.com/comicsthumbs/1476991734-SAKANA%20VOLUME%201%20COVER--FINAL.jpg"
-                        },
-                        {
-                          "pattern": "^/extra-comics/archive$",
-                          "replacement": "https://www.sakana-comic.com/comicsthumbs/1475612264-mini%201-2.jpg"
                         }
                       ],
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^/comic/archive$"
                     }
                   },
                   "requiredFields": [
@@ -6308,7 +6305,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "link[rel=next]@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
