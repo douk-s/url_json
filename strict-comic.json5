@@ -1728,7 +1728,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "link[rel=next]@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
