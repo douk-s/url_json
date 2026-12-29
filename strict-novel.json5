@@ -7252,7 +7252,8 @@
                     },
                     "cover": {
                       "rule": "img@data-src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "(?i)^(?!.*(?:^|/)nocover[.]jpg(?:[?#].*)?$).+$"
                     },
                     "author": {
                       "rule": ".author@text",
@@ -7305,7 +7306,8 @@
                     },
                     "cover": {
                       "rule": "img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "(?i)^(?!.*(?:^|/)nocover[.]jpg(?:[?#].*)?$).+$"
                     },
                     "summary": ".intro_line2@text",
                     "category": ".booktags@text",
@@ -37125,7 +37127,7 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "body": "p@textNodes"
+                    "body": ".xsDetail.article p@textNodes"
                   },
                   "item": "$"
                 },
@@ -41011,11 +41013,16 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "div.litab_content h3 > a",
+                  "list": "div.litab_1:has(>div.litab_content h3 > a)",
                   "fields": {
-                    "title": "@text",
+                    "title": "div.litab_content h3 > a@text",
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": "div.litab_content h3 > a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": ".litab_img img@src",
+                      "regex": "^https?://(?:res[.]cjzww[.]com/image|www[.]cjzww[.]com/res/image)/book/cover/[0-9]+/[0-9]+/[1-9][0-9]*[.]jpg$",
                       "asUrl": true
                     }
                   },
