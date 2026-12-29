@@ -7084,7 +7084,8 @@
                   "query": {
                     "search": "{{keyword}}",
                     "count": "15",
-                    "filter": "local"
+                    "filter": "local",
+                    "searchTarget": "local"
                   }
                 },
                 "response": {
@@ -7102,6 +7103,10 @@
                           "replacement": "/api/v1/video-playlists/$1/videos?count=50"
                         }
                       ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnails[0].fileUrl",
                       "asUrl": true
                     }
                   },
