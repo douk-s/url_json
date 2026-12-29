@@ -20466,6 +20466,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -24154,6 +24158,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -25303,6 +25311,10 @@
                           "replacement": "/api/v1/video-playlists/$1/videos?count=50"
                         }
                       ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
                       "asUrl": true
                     }
                   },
