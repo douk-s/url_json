@@ -47774,6 +47774,16 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "a[href='moon/index.htm'],a[href='mutiny/index.htm']@href",
+                      "replacements": [
+                        {
+                          "pattern": "^(moon|mutiny)/index[.]htm$",
+                          "replacement": "https://www.marxists.org/archive/london/$1/cover.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -47825,7 +47835,15 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "body": "body@html"
+                    "body": {
+                      "rule": "body@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)<p class=\"footer\">.*?</p>\\s*$",
+                          "replacement": ""
+                        }
+                      ]
+                    }
                   }
                 },
                 "output": {
