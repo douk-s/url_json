@@ -42260,7 +42260,7 @@
                   }
                 },
                 "request": {
-                  "url": "http://www.lsds.cn/booksearch/result-{{urlKeyword}}-{{page}}.html",
+                  "url": "https://www.lsds.cn/booksearch/result-{{urlKeyword}}-{{page}}.html",
                   "method": "GET"
                 },
                 "response": {
@@ -42278,8 +42278,8 @@
                       "asUrl": true,
                       "replacements": [
                         {
-                          "pattern": "/reader/(\\d+)-(\\d+).html",
-                          "replacement": "/catalog/$1.html"
+                          "pattern": "/reader/(\\d+)-\\d+[.]html",
+                          "replacement": "/bookinfo/$1.html"
                         }
                       ]
                     },
@@ -42324,7 +42324,7 @@
                       ]
                     },
                     "chaptersUrl": {
-                      "rule": "legacy:text.目录@href",
+                      "rule": "a[href*=/catalog/]@href",
                       "asUrl": true
                     }
                   },
