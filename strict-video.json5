@@ -30173,7 +30173,8 @@
                     "search": "{{keyword}}",
                     "count": "12",
                     "isLocal": "true",
-                    "nsfw": "false"
+                    "nsfw": "false",
+                    "searchTarget": "local"
                   }
                 },
                 "response": {
