@@ -38121,7 +38121,7 @@
                 "response": {
                   "format": "json",
                   "engine": "jsonpath",
-                  "list": "$.files[*]",
+                  "list": "$.files[*]||$.streamingPlaylists[*]",
                   "fields": {
                     "title": {
                       "first": [
