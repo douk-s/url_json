@@ -29299,7 +29299,7 @@
                     },
                     "author": {
                       "first": [
-                        "legacy:class.colorQianHui.1@text",
+                        "meta[name='og:novel:author']@content",
                         "meta[property='og:novel:author']@content"
                       ]
                     },
@@ -29307,15 +29307,7 @@
                       "rule": "legacy:class.T-L-T-Img@tag.img.0@src",
                       "asUrl": true
                     },
-                    "summary": {
-                      "rule": "legacy:class.T-L-T-C-Box1@text",
-                      "replacements": [
-                        {
-                          "pattern": "^(?=【)|\\s+",
-                          "replacement": "<br/>"
-                        }
-                      ]
-                    },
+                    "summary": "legacy:class.T-L-T-C-Box1@text",
                     "category": "clasd.T-R-T-B2-Box1@text",
                     "latestSectionTitle": {
                       "rule": "legacy:class.T-L-Th-Box1@text",
@@ -29344,7 +29336,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:class.DivTd@tag.a",
+                  "list": "#mulu .DivTd3 a, #mulu .DivTd a",
                   "requiredFields": [
                     "title",
                     "url"
