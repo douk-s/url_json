@@ -10436,6 +10436,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -17025,6 +17029,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -17940,6 +17948,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -18005,9 +18017,18 @@
                   "item": "$",
                   "fields": {
                     "url": {
-                      "rule": "$.streamingPlaylists[0].playlistUrl",
-                      "regex": "^(https://cuddly\\.tube/[^?#]+\\.m3u8)$",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "$.streamingPlaylists[0].playlistUrl",
+                          "regex": "^(https://cuddly\\.tube/[^?#]+\\.m3u8)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.files[0].fileUrl",
+                          "regex": "^(https://cuddly\\.tube/[^?#]+\\.mp4)$",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -18016,8 +18037,7 @@
                 },
                 "output": {
                   "kind": "media",
-                  "field": "url",
-                  "mimeType": "application/x-mpegURL"
+                  "field": "url"
                 }
               }
             }
