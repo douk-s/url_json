@@ -10683,7 +10683,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "li > a.aspcomic[href^=\"/2013/07/\"]",
+                  "list": "ul.aspgrid > li > a.aspcomic:has(img[src~=^/comics-square/[0-9]{4}-[0-9]{2}-[0-9]{2}-])",
                   "fields": {
                     "title": "@text",
                     "url": {
