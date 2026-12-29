@@ -1224,7 +1224,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:class.ni_list@tag.td",
+                  "list": ".ni_list td.td_0",
                   "requiredFields": [
                     "title",
                     "url"
@@ -43107,150 +43107,6 @@
           }
         },
         {
-          "name": "天意文学网",
-          "baseUrl": "https://m.tywx.com",
-          "pages": {
-            "ui.search": {
-              "list": {
-                "vars": {
-                  "keyword": {
-                    "fromInput": "keyword"
-                  },
-                  "urlKeyword": {
-                    "urlEncode": "keyword",
-                    "charset": "UTF-8"
-                  }
-                },
-                "request": {
-                  "url": "https://bqg123.net/search?form=biqusoso&keyword={{urlKeyword}}",
-                  "method": "GET",
-                  "charset": "UTF-8",
-                  "webView": {
-                    "enabled": true
-                  }
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "title": {
-                      "rule": "a@text",
-                      "replacements": [
-                        {
-                          "pattern": "《(.*)》",
-                          "replacement": "$1",
-                          "mode": "matchFirst"
-                        }
-                      ]
-                    },
-                    "detailUrl": {
-                      "rule": "a@href",
-                      "asUrl": true
-                    },
-                    "author": {
-                      "rule": "a@text",
-                      "replacements": [
-                        {
-                          "pattern": "(.*)：",
-                          "replacement": "$1",
-                          "mode": "matchFirst"
-                        }
-                      ]
-                    }
-                  },
-                  "list": "div.s_list:nth-of-type(n+3)",
-                  "requiredFields": [
-                    "title",
-                    "detailUrl"
-                  ]
-                },
-                "open": "ui.detail"
-              }
-            },
-            "ui.detail": {
-              "info": {
-                "request": {
-                  "url": "{{url}}",
-                  "method": "GET"
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "title": {
-                      "first": [
-                        "legacy:id.add_info@h1@text",
-                        "meta[property='og:novel:book_name']@content"
-                      ]
-                    },
-                    "author": {
-                      "first": [
-                        "legacy:id.add_info@p.0@text",
-                        "meta[property='og:novel:author']@content"
-                      ]
-                    },
-                    "latestSectionTitle": "legacy:class.chapter.0@text"
-                  },
-                  "item": "$"
-                }
-              },
-              "chapters": {
-                "request": {
-                  "reuse": "info"
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "title": "@text",
-                    "url": {
-                      "rule": "@href",
-                      "asUrl": true
-                    }
-                  },
-                  "list": "legacy:id.add_chapter_list_link@li@a",
-                  "requiredFields": [
-                    "title",
-                    "url"
-                  ]
-                },
-                "open": "ui.novel.read"
-              }
-            },
-            "ui.novel.read": {
-              "content": {
-                "request": {
-                  "url": "{{url}}",
-                  "method": "GET",
-                  "webView": {
-                    "enabled": true
-                  }
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "body": {
-                      "rule": "legacy:id.nr1@p@allText",
-                      "replacements": [
-                        {
-                          "pattern": "你正在阅读 《.*》 章节：.*",
-                          "replacement": ""
-                        }
-                      ]
-                    }
-                  },
-                  "item": "$"
-                },
-                "output": {
-                  "kind": "text",
-                  "field": "body"
-                }
-              }
-            }
-          }
-        },
-        {
           "name": "猫九小说maojiuxs",
           "baseUrl": "http://www.maojiuxs.com",
           "pages": {
@@ -45310,6 +45166,17 @@
                     "title": "@title",
                     "detailUrl": {
                       "rule": "@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "mode": "matchFirst",
+                          "pattern": "^(?:https?://yc[.]ifeng[.]com)?/book/([1-9][0-9]*)/$",
+                          "replacement": "https://res.read.ifeng.com/images/book/$1.jpg"
+                        }
+                      ],
                       "asUrl": true
                     }
                   },
