@@ -18096,7 +18096,7 @@
                 "response": {
                   "format": "html",
                   "engine": "xpath",
-                  "list": "//div[contains(concat(' ',normalize-space(@class),' '),' chapters ')]/select[@name='page'][option[1]/@value=substring-after($url,'?p=')]/option",
+                  "list": "//div[contains(concat(' ',normalize-space(@class),' '),' chapters ')]/a[substring-after(@href,'?p=')=substring-after($url,'?p=')]/following-sibling::select[@name='page'][1]/option",
                   "fields": {
                     "title": "text()",
                     "url": {

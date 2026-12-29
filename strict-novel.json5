@@ -45759,7 +45759,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "a[href^=gdwx/][href$=index.htm]",
+                  "list": "a[href^=gdwx/][href$=index.htm]:not([href=gdwx/index.htm]):not([href=gdwx/mx/index.htm])",
                   "fields": {
                     "title": "@text",
                     "detailUrl": {
@@ -45797,7 +45797,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "table.tbw3 a[href~=^[0-9]{3}[.]htm$]:contains(第)",
+                  "list": "table.tbw3 a[href~=^[0-9]{3}[.]htm$]:matchesOwn(^[·・](第|引首)):not([href=275.htm]:contains(甄士隐详说太虚情)):not([href=276.htm]:contains(甄士隐详说太虚情))||table.tbw3 a[href~=^[0-9]{3}[.]htm$]||table:not([class]) a[href~=^(?!0+[.]htm$)[0-9]{2,3}[.]htm$]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -45824,7 +45824,7 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "body": "table.tb td:not([class])@allHtml"
+                    "body": "table.tb td:not([class])@allHtml||table:not([class]) td:not([class]):has(br):not(:has(a))@allHtml"
                   }
                 },
                 "output": {
@@ -45832,7 +45832,7 @@
                   "field": "body"
                 },
                 "pagination": {
-                  "nextRule": "a:containsOwn(下一页)@href",
+                  "nextRule": "a[href~=^[0-9]+[.]htm$]:matchesOwn(^下一页$)@href",
                   "maxPages": 30
                 }
               }
