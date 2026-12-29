@@ -62900,7 +62900,7 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "h1@text"
+                    "title": "h1:not(.logo)@text"
                   }
                 }
               },
