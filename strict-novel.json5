@@ -41173,7 +41173,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "//body",
+                  "list": "//html",
                   "requiredFields": [
                     "title",
                     "url"
@@ -41190,9 +41190,9 @@
                 },
                 "response": {
                   "format": "html",
-                  "engine": "xpath",
+                  "engine": "css",
                   "fields": {
-                    "body": "//div[contains(@class,'et_pb_post_content')]//p"
+                    "body": "div.et_pb_post_content p@allHtml"
                   },
                   "item": "$"
                 },
