@@ -79264,13 +79264,27 @@
                 },
                 "response": {
                   "format": "json",
-                  "list": "$.streamingPlaylists[*]",
+                  "list": "$.streamingPlaylists[*]||$.files[*]",
                   "fields": {
-                    "title": "{{playlistLabel}}",
+                    "title": {
+                      "first": [
+                        "$.resolution.label",
+                        "{{playlistLabel}}"
+                      ]
+                    },
                     "url": {
-                      "rule": "$.playlistUrl",
-                      "regex": "^(https://peertube\\.eqver\\.se/[^?#]+\\.m3u8)$",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "$.playlistUrl",
+                          "regex": "^(https://peertube\\.eqver\\.se/[^?#]+\\.m3u8)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.fileUrl",
+                          "regex": "^(https://peertube\\.eqver\\.se/[^?#]+\\.mp4)$",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -79290,8 +79304,7 @@
                 },
                 "output": {
                   "kind": "media",
-                  "field": "url",
-                  "mimeType": "application/vnd.apple.mpegurl"
+                  "field": "url"
                 }
               }
             }
@@ -80722,7 +80735,8 @@
                     "search": "{{keyword}}",
                     "count": "12",
                     "isLocal": "true",
-                    "nsfw": "false"
+                    "nsfw": "false",
+                    "searchTarget": "local"
                   }
                 },
                 "response": {
