@@ -4943,7 +4943,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": ".cc-storyline-header a[href]:contains(Chapter)",
+                  "list": ".cc-storyline-header a[href]:matchesOwn((?i)^(Prologue|Chapter\\b))",
                   "fields": {
                     "title": "@text",
                     "url": {
