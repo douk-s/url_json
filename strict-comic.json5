@@ -2565,7 +2565,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "a.m-article-row__title[href^=/articles/-/]",
+                  "list": ".m-list__content article.m-article-row:not(:contains(会員限定)) a.m-article-row__title[href^=/articles/-/]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -2577,7 +2577,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": ".c-pagination__item.next a@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
