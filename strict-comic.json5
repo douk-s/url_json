@@ -4120,6 +4120,10 @@
                   "headers": {
                     "Referer": "{{chapterUrl}}"
                   }
+                },
+                "pagination": {
+                  "nextRule": "a.cc-next[rel=next][href*=/tempts-fate/]@href",
+                  "maxPages": 90
                 }
               }
             }
@@ -7363,7 +7367,7 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "h2 a[href*=/comics/]:matchesOwn(Olive Branch #|Quaservo #)",
+                  "list": "h2 a[href*=/comics/]:matchesOwn(Olive Branch (?:#|.+ Special$)|Quaservo (?:#|Prologue$))",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -7375,7 +7379,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "a.next.page-numbers@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
