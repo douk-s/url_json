@@ -6127,6 +6127,10 @@
                     "detailUrl": {
                       "rule": "a.cover_wrapper@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "a.cover_wrapper img.cover[toload_queue]@toload_queue",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
