@@ -67572,7 +67572,13 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
-                    }
+                    },
+                    "cover": {
+                      "rule": "script@html",
+                      "regex": "var\\s+vpic\\s*=\\s*\"(\\./gbzp/aikww/[^\"\\s?#]+\\.jpg)\"",
+                      "asUrl": true
+                    },
+                    "author": "{{publisher}}"
                   },
                   "requiredFields": [
                     "title",
@@ -67585,7 +67591,12 @@
                   ],
                   "pageSize": 20
                 },
-                "open": "ui.detail"
+                "open": "ui.detail",
+                "vars": {
+                  "publisher": {
+                    "init": "中国国家博物馆网站"
+                  }
+                }
               }
             },
             "ui.detail": {
@@ -67596,18 +67607,30 @@
                 },
                 "response": {
                   "format": "html",
-                  "engine": "xpath",
+                  "engine": "css",
                   "item": "$",
                   "fields": {
-                    "title": "normalize-space(.//h1)",
+                    "title": "div.title@text",
                     "cover": {
-                      "rule": ".//img/@src",
+                      "rule": "@html",
+                      "regex": "var\\s+posterValue\\s*=\\s*'(\\./[^'\\s?#]+\\.jpg)'",
                       "asUrl": true
                     },
-                    "summary": "normalize-space(.)",
+                    "summary": "div.time@text",
+                    "author": {
+                      "rule": "title@text",
+                      "regex": "_(中国国家博物馆)官方网站$"
+                    },
                     "playUrl": {
-                      "rule": ".//a[contains(@href, 'play')]/@href||.//a[contains(@href, 'kaoputvpy')]/@href",
-                      "asUrl": true
+                      "rule": "video source@src",
+                      "regex": "(?i)^(https?://www\\.chnmuseum\\.cn/[^?#\\s]+\\.mp4)$",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "(?i)^http://www\\.chnmuseum\\.cn(?=/)",
+                          "replacement": "https://www.chnmuseum.cn"
+                        }
+                      ]
                     }
                   }
                 }
