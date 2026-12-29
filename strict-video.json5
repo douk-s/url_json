@@ -29920,7 +29920,8 @@
                     "search": "{{keyword}}",
                     "count": "12",
                     "isLocal": "true",
-                    "nsfw": "false"
+                    "nsfw": "false",
+                    "searchTarget": "local"
                   }
                 },
                 "response": {
@@ -41068,7 +41069,8 @@
                     "count": "12",
                     "isLocal": "true",
                     "nsfw": "false",
-                    "start": "{{offset}}"
+                    "start": "{{offset}}",
+                    "searchTarget": "local"
                   }
                 },
                 "response": {
@@ -64002,7 +64004,8 @@
                     "search": "{{keyword}}",
                     "count": "12",
                     "isLocal": "true",
-                    "nsfw": "false"
+                    "nsfw": "false",
+                    "searchTarget": "local"
                   }
                 },
                 "response": {
