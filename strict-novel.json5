@@ -32173,15 +32173,12 @@
                       "asUrl": true
                     },
                     "cover": {
-                      "concat": [
+                      "rule": "$.iconUrlSmall",
+                      "regex": "^/book/[1-9][0-9]*[.]jpg@!bns[?][0-9]+$",
+                      "replacements": [
                         {
-                          "literal": "https://b.heiyanimg.com/book/"
-                        },
-                        {
-                          "rule": "$.id"
-                        },
-                        {
-                          "literal": ".jpg"
+                          "pattern": "^/book/",
+                          "replacement": "https://b-new.heiyanimg.com/book/"
                         }
                       ],
                       "asUrl": true
@@ -32242,13 +32239,7 @@
                     "title": "a@text",
                     "url": {
                       "rule": "a@href",
-                      "asUrl": true,
-                      "replacements": [
-                        {
-                          "pattern": "\\d+$",
-                          "replacement": "https://a.heiyan.com/ajax/chapter/content/$0##"
-                        }
-                      ]
+                      "asUrl": true
                     }
                   },
                   "list": "li[id^=chapter]",
@@ -32267,10 +32258,10 @@
                   "method": "GET"
                 },
                 "response": {
-                  "format": "json",
-                  "engine": "jsonpath",
+                  "format": "html",
+                  "engine": "css",
                   "fields": {
-                    "body": "$.chapter.htmlContent"
+                    "body": ".page-content@html"
                   },
                   "item": "$"
                 },
@@ -45968,7 +45959,7 @@
                 },
                 "pagination": {
                   "maxPages": 10,
-                  "nextRule": "td.jz a:matchesOwn(^下一页$)@href"
+                  "nextRule": "td.jz a[href~=^[0-9]+[.]htm$]:matchesOwn(^下一页$)@href"
                 }
               }
             }
