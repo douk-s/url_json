@@ -7702,14 +7702,14 @@
                 },
                 "response": {
                   "format": "html",
-                  "engine": "css",
+                  "engine": "xpath",
                   "fields": {
                     "title": {
                       "rule": "@href",
-                      "regex": "part-([12])/?$",
+                      "regex": "part-([0-9]+)/?$",
                       "replacements": [
                         {
-                          "pattern": "^([12])$",
+                          "pattern": "^([0-9]+)$",
                           "replacement": "Part $1"
                         }
                       ]
@@ -7719,9 +7719,13 @@
                       "asUrl": true
                     }
                   },
-                  "list": "link[rel=canonical], a.comic-nav-next[href$=-part-2/]"
+                  "list": "//*[local-name()='link'][@rel='canonical']"
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "//*[local-name()='a'][contains(concat(' ', normalize-space(@class), ' '), ' comic-nav-next ')][contains(@href,'-part-')][substring-before(@href,'-part-')=substring-before(//*[local-name()='link'][@rel='canonical']/@href,'-part-')]/@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
