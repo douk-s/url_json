@@ -12824,7 +12824,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "td > a[href^=\"http://www.thedoghousediaries.com/\"]",
+                  "list": "td > a[href^=\"http://www.thedoghousediaries.com/\"],td > a[href^=\"http://thedoghousediaries.com/\"]",
                   "fields": {
                     "title": "@text",
                     "url": {
