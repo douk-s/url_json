@@ -73019,6 +73019,154 @@
               }
             }
           }
+        },
+        {
+          "name": "Tara Cox · Shared Burdens · 18+ EN · 仅限非商业",
+          "baseUrl": "https://taracoxwriter.wordpress.com",
+          "request": {
+            "timeoutMs": 40000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/books/sergeant-mikes-miracle-tour/shared-burdens/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "html",
+                  "fields": {
+                    "title": {
+                      "rule": "h1.entry-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "[\\s\\u00a0]+",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "author": {
+                      "rule": "h1.entry-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^.+$",
+                          "replacement": "Tara Cox"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "div.entry-content img[src*=\"shared-burdens.jpg\"]@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": "link[rel=\"canonical\"]@href"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "rule": "h1.entry-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "[\\s\\u00a0]+",
+                          "replacement": " "
+                        }
+                      ]
+                    },
+                    "author": {
+                      "rule": "h1.entry-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^.+$",
+                          "replacement": "Tara Cox"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "div.entry-content img[src*=\"shared-burdens.jpg\"]@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "h1.entry-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^.+$",
+                          "replacement": "Tara Cox · Shared Burdens · Sergeant Mike’s Miracle Tour 3 · Literary Erotica · 18+ 英文原作，共十章。含战争创伤、丧亲和家庭暴力等情节。仅供成年人个人非商业阅读，不得出售或改编。CC BY-NC-ND 4.0 · https://creativecommons.org/licenses/by-nc-nd/4.0/ · https://taracoxwriter.wordpress.com/books/sergeant-mikes-miracle-tour/shared-burdens/ · https://taracoxwriter.wordpress.com/wp-content/uploads/2021/01/shared-burdens-.pdf"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "div.entry-content a[href^=\"https://taracoxwriter.wordpress.com/books/sergeant-mikes-miracle-tour/shared-burdens/chapter-\"], div.entry-content a[href^=\"https://taracoxwriter.wordpress.com/books/sergeant-mikes-miracle-tour/shared-burdens/dawns-early-light/\"], div.entry-content a[href^=\"https://taracoxwriter.wordpress.com/books/sergeant-mikes-miracle-tour/shared-burdens/heaven-and-hades/\"], div.entry-content a[href^=\"https://taracoxwriter.com/books/sergeant-mikes-miracle-tour/shared-burdens/chapter-\"], div.entry-content a[href^=\"https://taracoxwriter.com/books/sergeant-mikes-miracle-tour/shared-burdens/dawns-early-light/\"], div.entry-content a[href^=\"https://taracoxwriter.com/books/sergeant-mikes-miracle-tour/shared-burdens/heaven-and-hades/\"], div.entry-content a[href^=\"http://taracoxwriter.com/books/sergeant-mikes-miracle-tour/shared-burdens/chapter-\"], div.entry-content a[href^=\"http://taracoxwriter.com/books/sergeant-mikes-miracle-tour/shared-burdens/dawns-early-light/\"], div.entry-content a[href^=\"http://taracoxwriter.com/books/sergeant-mikes-miracle-tour/shared-burdens/heaven-and-hades/\"]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "replacements": [
+                        {
+                          "pattern": "^https?://taracoxwriter\\.com/",
+                          "replacement": "https://taracoxwriter.wordpress.com/"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "document"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "div.entry-content > p.wp-block-paragraph@allHtml"
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
