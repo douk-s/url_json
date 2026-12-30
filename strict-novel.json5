@@ -43919,7 +43919,7 @@
                 "request": {
                   "url": "e/search/index.php",
                   "method": "POST",
-                  "charset": "gb2312",
+                  "charset": "utf-8",
                   "body": {
                     "keyboard": "{{keyword}}",
                     "show": "title",
@@ -43932,7 +43932,7 @@
                   "engine": "css",
                   "fields": {
                     "title": {
-                      "rule": ".title@text",
+                      "rule": ".title b@text",
                       "replacements": [
                         {
                           "pattern": "\\[(.*)\\]",
@@ -43947,13 +43947,8 @@
                     "author": "legacy:.bookWriter@span.0@text",
                     "summary": ".desc@html",
                     "category": {
-                      "rule": ".title@text",
-                      "replacements": [
-                        {
-                          "pattern": "\\[|\\](.*)",
-                          "replacement": ""
-                        }
-                      ]
+                      "rule": ".title b@text",
+                      "regex": "^\\[([^\\]]+)\\]"
                     },
                     "latestSectionTitle": ".pubdate@text"
                   },
@@ -43975,19 +43970,15 @@
                 "response": {
                   "format": "html",
                   "engine": "css",
+                  "item": "$",
                   "fields": {
-                    "chaptersUrl": {
-                      "rule": ".readnow@href",
-                      "asUrl": true
-                    }
-                  },
-                  "list": ".nav_wapper"
+                    "title": "h1@text"
+                  }
                 }
               },
               "chapters": {
                 "request": {
-                  "url": "{{ui.detail.info.chaptersUrl}}",
-                  "method": "GET"
+                  "reuse": "info"
                 },
                 "response": {
                   "format": "html",
