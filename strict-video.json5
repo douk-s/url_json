@@ -10130,6 +10130,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnails[0].fileUrl",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
