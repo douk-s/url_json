@@ -46228,7 +46228,15 @@
                   "engine": "css",
                   "item": "$",
                   "fields": {
-                    "body": "#i_apologize_for_the_soup@html"
+                    "body": {
+                      "rule": "#i_apologize_for_the_soup@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)<audio\\b[^>]*>.*?</audio\\s*>",
+                          "replacement": ""
+                        }
+                      ]
+                    }
                   }
                 },
                 "output": {
