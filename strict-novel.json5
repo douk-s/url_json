@@ -33415,7 +33415,7 @@
                   }
                 },
                 "request": {
-                  "url": "http://www.itxtbook.net/search.php?q={{urlKeyword}}",
+                  "url": "https://www.itxtbook.net/search.php?q={{urlKeyword}}",
                   "method": "GET"
                 },
                 "response": {
@@ -33437,13 +33437,7 @@
                     },
                     "cover": {
                       "rule": "dt>a>img@src",
-                      "asUrl": true,
-                      "replacements": [
-                        {
-                          "pattern": "^/",
-                          "replacement": "http://www.itxtbook.net/"
-                        }
-                      ]
+                      "asUrl": true
                     },
                     "author": "dd.book_other>span@text",
                     "summary": "dd.book_other.2@text",
@@ -33476,21 +33470,11 @@
                       "replacements": [
                         {
                           "pattern": "^//",
-                          "replacement": "http://"
+                          "replacement": "https://"
                         }
                       ]
                     },
                     "summary": "meta[property='og:description']@content",
-                    "chaptersUrl": {
-                      "rule": "a:contains('点击阅读')@href",
-                      "asUrl": true,
-                      "replacements": [
-                        {
-                          "pattern": "^//",
-                          "replacement": "http://"
-                        }
-                      ]
-                    },
                     "category": "meta[property='og:novel:category']@content",
                     "latestSectionTitle": "meta[property='og:novel:latest_chapter_name']@content"
                   },
@@ -33499,8 +33483,7 @@
               },
               "chapters": {
                 "request": {
-                  "url": "{{ui.detail.info.chaptersUrl}}",
-                  "method": "GET"
+                  "reuse": "info"
                 },
                 "response": {
                   "format": "html",
@@ -33509,16 +33492,10 @@
                     "title": "@text",
                     "url": {
                       "rule": "@href",
-                      "asUrl": true,
-                      "replacements": [
-                        {
-                          "pattern": "^/",
-                          "replacement": "http://www.itxtbook.net/"
-                        }
-                      ]
+                      "asUrl": true
                     }
                   },
-                  "list": ".book_list2 ul.row>li>a[href*='.html']||.book_list ul.row>li>a[href*='.html']",
+                  "list": ".book_list2 ul.row li a[href]",
                   "requiredFields": [
                     "title",
                     "url"
@@ -33527,7 +33504,7 @@
                 "open": "ui.novel.read",
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "ul.pagination li.page-item:not(.active):not(.disabled) a.page-link@href##^/##http://www.itxtbook.net/"
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
                 }
               }
             },
@@ -33542,7 +33519,7 @@
                   "engine": "css",
                   "fields": {
                     "body": {
-                      "rule": "article@text",
+                      "rule": ".font_max@html",
                       "replacements": [
                         {
                           "pattern": "第\\([^)]+\\)页",
@@ -33559,7 +33536,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "#next1@href||#next@href##^/##http://www.itxtbook.net/"
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
