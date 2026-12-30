@@ -54762,6 +54762,154 @@
               }
             }
           }
+        },
+        {
+          "name": "Laura Gibbs · Tiny Tales of the Ramayana · EN · 仅非商业",
+          "baseUrl": "https://microfables.blogspot.com",
+          "request": {
+            "timeoutMs": 48000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "https://microfables.blogspot.com/2020/11/tiny-tales-of-ramayana.html"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "html:has(.post-body img[src$=\"/ramayana.jpg\"])",
+                  "fields": {
+                    "title": "h3.post-title@text",
+                    "cover": {
+                      "rule": ".post-body img[src$=\"/ramayana.jpg\"]@src",
+                      "asUrl": true
+                    },
+                    "author": {
+                      "rule": "h3.post-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Tiny Tales of the Ramayana$",
+                          "replacement": "Laura Gibbs"
+                        }
+                      ]
+                    },
+                    "detailUrl": {
+                      "rule": "h3.post-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Tiny Tales of the Ramayana$",
+                          "replacement": "https://microfables.blogspot.com/2020/11/tiny-tales-of-ramayana.html"
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h3.post-title@text",
+                    "cover": {
+                      "rule": ".post-body img[src$=\"/ramayana.jpg\"]@src",
+                      "asUrl": true
+                    },
+                    "author": {
+                      "rule": "h3.post-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Tiny Tales of the Ramayana$",
+                          "replacement": "Laura Gibbs"
+                        }
+                      ]
+                    },
+                    "summary": {
+                      "rule": "h3.post-title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Tiny Tales of the Ramayana$",
+                          "replacement": "Tiny Tales from the Ramayana · Laura Gibbs · 2020-12-23 · https://microfables.blogspot.com/2020/11/tiny-tales-of-ramayana.html · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/ · 仅限个人非商业阅读。使用原书封面和 200 篇故事正文，省略音频、注释与篇内插图。分享时保留署名及相同许可。"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": ".post-body a[href^=\"https://microfables.blogspot.com/2020/\"]:not([href*=\"audiobook-\"])",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "document"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "div.post-body@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)^.*?<hr\\b[^>]*>(?=.*?<hr\\b)",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?is)<hr\\b[^>]*>.*$",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?is)<img\\b[^>]*>.*$",
+                          "replacement": ""
+                        }
+                      ]
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
