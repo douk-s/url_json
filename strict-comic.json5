@@ -31685,6 +31685,169 @@
           "request": {
             "timeoutMs": 45000
           }
+        },
+        {
+          "name": "ComicBook Experience · 北斋漫画选页 · 九编和十二编 · 各 40 页",
+          "baseUrl": "https://comicbookexperience.com",
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/read/hokusai-manga-vol-9"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "html:has(h1:matches(^Hokusai Manga #Vol[.] 9$))",
+                  "fields": {
+                    "title": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Hokusai Manga #Vol[.] 9$",
+                          "replacement": "Hokusai Manga · 北斋漫画选页"
+                        }
+                      ]
+                    },
+                    "author": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Hokusai Manga #Vol[.] 9$",
+                          "replacement": "葛饰北斋 · Katsushika Hokusai"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img[src^=\"https://img.comicbookexperience.com/reading/\"]@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Hokusai Manga #Vol[.] 9$",
+                          "replacement": "https://comicbookexperience.com/read/hokusai-manga-vol-9"
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail",
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                }
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "item": "$",
+                  "fields": {
+                    "title": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Hokusai Manga #Vol[.] 9$",
+                          "replacement": "Hokusai Manga · 北斋漫画选页"
+                        }
+                      ]
+                    },
+                    "author": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Hokusai Manga #Vol[.] 9$",
+                          "replacement": "葛饰北斋 · Katsushika Hokusai"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img[src^=\"https://img.comicbookexperience.com/reading/\"]@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Hokusai Manga #Vol[.] 9$",
+                          "replacement": "葛饰北斋（1760–1849）《北斋漫画》木版画集。站内选页，九编（1878 年版）与十二编（1868 年版）各 40 页，非全本。Public domain · Harold B. Lee Library · https://archive.org/details/hokusaimanga09kats · https://archive.org/details/hokusaimangathes12kats · ComicBook Experience · https://comicbookexperience.com/about · Grand Comics Database 书目署名 https://www.comics.org/ · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "url": "/search-comic.json"
+                },
+                "response": {
+                  "format": "json",
+                  "engine": "jsonpath",
+                  "list": "$[*]",
+                  "fields": {
+                    "title": "$.title",
+                    "url": {
+                      "rule": "$.path",
+                      "regex": "^(read/hokusai-manga-vol-(?:9|12))$",
+                      "replacements": [
+                        {
+                          "pattern": "^read/",
+                          "replacement": "https://comicbookexperience.com/read/"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url",
+                    "title"
+                  ]
+                },
+                "open": "ui.comic.read",
+                "order": "document"
+              }
+            },
+            "ui.comic.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "img[src^=\"https://img.comicbookexperience.com/reading/\"]",
+                  "fields": {
+                    "url": {
+                      "rule": "@src",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "url"
+                  ]
+                }
+              }
+            }
+          },
+          "request": {
+            "timeoutMs": 48000
+          }
         }
       ]
     },
