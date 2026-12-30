@@ -35455,16 +35455,21 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "title": "legacy:td.0@text",
+                    "title": "a.fonttext@text",
                     "detailUrl": {
-                      "rule": "a@href",
+                      "rule": "a.fonttext@href",
                       "asUrl": true
                     },
-                    "author": "legacy:td.1@text",
-                    "category": "legacy:td.3@text",
-                    "latestSectionTitle": "legacy:td.2@text"
+                    "author": ".margin0h5 a:eq(1)@text",
+                    "category": ".biaoqian a@text",
+                    "latestSectionTitle": ".right_wid a:has(> span)@ownText",
+                    "summary": ".neirongh5@text",
+                    "cover": {
+                      "rule": ".imgwidth img@src",
+                      "asUrl": true
+                    }
                   },
-                  "list": "legacy:table@tbody@tag.tr!0",
+                  "list": "div:has(> .right_wid > .margin0h5)",
                   "requiredFields": [
                     "title",
                     "detailUrl"
@@ -35483,19 +35488,14 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "title": "h1@text",
-                    "author": {
-                      "first": [
-                        "legacy:.nbs_1.0@a@text",
-                        "meta[property='og:novel:author']@content"
-                      ]
-                    },
-                    "summary": "legacy:div.-239@text",
+                    "title": "meta[property=og:novel:book_name]@content",
+                    "author": "meta[property=og:novel:author]@content",
+                    "summary": "meta[property=og:description]@content",
                     "chaptersUrl": {
-                      "rule": "legacy:.nbs_1.2@a@href",
+                      "rule": "a[href*=/auchapter/]@href",
                       "asUrl": true
                     },
-                    "category": "legacy:.nbs_1.1@a@text"
+                    "category": "meta[property=og:novel:category]@content"
                   },
                   "item": "$"
                 }
@@ -35509,19 +35509,24 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "title": "a@text",
+                    "title": "@text",
                     "url": {
-                      "rule": "a@href",
+                      "rule": "@href",
                       "asUrl": true
+                    },
+                    "number": {
+                      "rule": "@href",
+                      "regex": "_([0-9]+)\\.html$"
                     }
                   },
-                  "list": "legacy:tbody@tr@td",
+                  "list": "span[style*=width] > a[href~=^((https?:)?//www\\.auwxw\\.com)?/auread/[0-9]+_[0-9]+\\.html$]",
                   "requiredFields": [
                     "title",
                     "url"
                   ]
                 },
-                "open": "ui.novel.read"
+                "open": "ui.novel.read",
+                "order": "number"
               }
             },
             "ui.novel.read": {
@@ -35534,7 +35539,7 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "body": ".ReadContents@textNodes"
+                    "body": "#Lab_Contents@html"
                   },
                   "item": "$"
                 },
