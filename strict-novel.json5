@@ -54568,6 +54568,148 @@
               }
             }
           }
+        },
+        {
+          "name": "Emend Press · 凡尔纳科幻冒险三部 · AI 当代英语改写 · 美国公版",
+          "baseUrl": "https://emend.press",
+          "request": {
+            "timeoutMs": 48000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "li.card:has(a.plate[href=\"journey-center-earth.html\"]), li.card:has(a.plate[href=\"twenty-thousand-leagues.html\"]), li.card:has(a.plate[href=\"mysterious-island.html\"])",
+                  "fields": {
+                    "title": "h4 a@text",
+                    "author": {
+                      "rule": "p.author@text",
+                      "replacements": [
+                        {
+                          "pattern": "\\s+\\(.+$",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "a.plate img@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "a.plate@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h1@text",
+                    "author": {
+                      "rule": "p.byline@text",
+                      "replacements": [
+                        {
+                          "pattern": "^by +",
+                          "replacement": ""
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "p.cover img[src^=\"covers/thumb/\"]@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^A Journey to the Center of the Earth$",
+                          "replacement": "A Journey to the Center of the Earth · Jules Verne · Emend Press · Modern Classics · AI 当代英语改写，非原版。美国公版原作及插画，编校及改写贡献采用 CC0 1.0，限原作公版及授权适用范围阅读。封面取自 Édouard Riou 的 1867 年 Hetzel 版插画。 https://emend.press/about.html · https://creativecommons.org/publicdomain/zero/1.0/ · https://emend.press/journey-center-earth.html · https://emend.press/ebooks/jules-verne_a-journey-to-the-center-of-the-earth.epub"
+                        },
+                        {
+                          "pattern": "^Twenty Thousand Leagues Under the Sea$",
+                          "replacement": "Twenty Thousand Leagues Under the Sea · Jules Verne · Emend Press · Modern Classics · AI 当代英语改写，非原版。美国公版原作及插画，编校及改写贡献采用 CC0 1.0，限原作公版及授权适用范围阅读。封面取自 Alphonse de Neuville 的 1871 年 Hetzel 版插画。 https://emend.press/about.html · https://creativecommons.org/publicdomain/zero/1.0/ · https://emend.press/twenty-thousand-leagues.html · https://emend.press/ebooks/jules-verne_twenty-thousand-leagues-under-the-sea.epub"
+                        },
+                        {
+                          "pattern": "^The Mysterious Island$",
+                          "replacement": "The Mysterious Island · Jules Verne · Emend Press · Modern Classics · AI 当代英语改写，非原版。美国公版原作及插画，编校及改写贡献采用 CC0 1.0，限原作公版及授权适用范围阅读。封面取自 Jules Férat 的 1875 年 Hetzel 版插画。 https://emend.press/about.html · https://creativecommons.org/publicdomain/zero/1.0/ · https://emend.press/mysterious-island.html · https://emend.press/ebooks/jules-verne_the-mysterious-island.epub"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "nav.contents a[href^=\"#\"]:not([href=\"#read-next\"])",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "document"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "section[aria-labelledby=\"{{chapterId}}\"]@html"
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "vars": {
+                  "chapterId": {
+                    "urlFragment": "url"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
