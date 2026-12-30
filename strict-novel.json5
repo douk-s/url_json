@@ -66524,6 +66524,155 @@
               "advancedRequestOptions"
             ]
           }
+        },
+        {
+          "name": "Patricia Marín · Cuentos íntimos · 西语成人小说 · 仅非商业",
+          "baseUrl": "https://cuentosin.blogspot.com",
+          "request": {
+            "timeoutMs": 48000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/?m=0"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "html:has(img#Header1_headerimg)",
+                  "fields": {
+                    "title": "img#Header1_headerimg@alt",
+                    "author": {
+                      "rule": "img#Header1_headerimg@alt",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^.+$",
+                          "replacement": "Patricia Marín"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img#Header1_headerimg@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "link[rel=canonical]@href",
+                      "asUrl": true,
+                      "replacements": [
+                        {
+                          "pattern": "^http:",
+                          "replacement": "https:"
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "/?m=0"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "img#Header1_headerimg@alt",
+                    "author": {
+                      "rule": "img#Header1_headerimg@alt",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^.+$",
+                          "replacement": "Patricia Marín"
+                        }
+                      ]
+                    },
+                    "cover": {
+                      "rule": "img#Header1_headerimg@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "img#Header1_headerimg@alt",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^.+$",
+                          "replacement": "Cuentos íntimos · El jardinero fiel 1–4 · Paty C. Marín / Patricia Marín · https://cuentosin.blogspot.com/ · CC BY-NC-ND 3.0 http://creativecommons.org/licenses/by-nc-nd/3.0/ · 四篇原作按首发顺序收录，仅供成年读者个人非商业阅读。保留原文、原题、作者署名与原始章节链接。不载入文中配图或篇末其他作品广告。"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "url": "https://cuentosin.blogspot.com/feeds/posts/default?max-results=25"
+                },
+                "response": {
+                  "list": "entry:has(category[term=\"Relato\"]):has(link[rel=alternate][href=\"https://cuentosin.blogspot.com/2017/07/el-jardinero-fiel-intimidaddelosviernes.html\"]),entry:has(category[term=\"Relato\"]):has(link[rel=alternate][href=\"https://cuentosin.blogspot.com/2017/07/el-jardinero-fiel-2-intimidaddelosviern.html\"]),entry:has(category[term=\"Relato\"]):has(link[rel=alternate][href=\"https://cuentosin.blogspot.com/2017/12/el-jardinero-fiel-3-intimidaddelosviern.html\"]),entry:has(category[term=\"Relato\"]):has(link[rel=alternate][href=\"https://cuentosin.blogspot.com/2018/03/el-jardinero-fiel-4-intimidaddelosviern.html\"])",
+                  "fields": {
+                    "title": "title@text",
+                    "url": {
+                      "rule": "link[rel=alternate]@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "reverse"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "div.post-body:not(:has(iframe,object,embed,script,style,form,audio,video))@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)<blockquote\\b[^>]*class=\"tr_bq\"[^>]*>.*?</blockquote>",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?i)<img\\b[^>]*>",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?i)</?a\\b[^>]*>",
+                          "replacement": ""
+                        }
+                      ]
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
