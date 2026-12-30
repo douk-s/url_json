@@ -30042,7 +30042,7 @@
                   }
                 },
                 "request": {
-                  "url": "/search.php?q={{urlKeyword}}&p={{page}}",
+                  "url": "https://www.pinshu8.com/search.php?q={{urlKeyword}}&p={{page}}",
                   "method": "GET"
                 },
                 "response": {
@@ -30147,7 +30147,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": ".book_list2 li a",
+                  "list": ".book_list2 ul.row li a[href]",
                   "requiredFields": [
                     "title",
                     "url"
@@ -30155,10 +30155,8 @@
                 },
                 "open": "ui.novel.read",
                 "pagination": {
-                  "totalRule": ".page-link@text##(?s)^.*?(?<![0-9])1/(\\d+)(?![0-9]).*$##$1",
-                  "pagePathSeedRule": "legacy:.page-link@a@href",
-                  "pagePathSuffix": "_",
-                  "maxPages": 30
+                  "maxPages": 30,
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
                 }
               }
             },
@@ -30166,7 +30164,8 @@
               "content": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -30175,10 +30174,6 @@
                     "body": {
                       "rule": "legacy:class.font_max@html",
                       "replacements": [
-                        {
-                          "pattern": "(?i)<br\\s*/?>",
-                          "replacement": "\n"
-                        },
                         {
                           "pattern": "本章未完[^\\r\\n<>]*|第[^\\r\\n<>]{0,16}[(1/2)]页|(?:[^\\u4E00-\\u9FA5\\s！？。”」]|[一二三四五六七八九零壹贰叁肆伍陆柒捌玖点丶]){4,}(?<![\\.．点丶。])[\\.．点丶。]{1,2}(?![\\.．点丶。])(?:[^A-Z\\u4E00-\\u9FA5\\s！？“「]|[一二三四五六七八九零壹贰叁肆伍陆柒捌玖点丶])(?:[^\\u4E00-\\u9FA5\\s！？“「]|[一二三四五六七八九零壹贰叁肆伍陆柒捌玖点丶])+|(?:[^\\u4E00-\\u9FA5\\n！？。”」]|[一二三四五六七八九零壹贰叁肆伍陆柒捌玖点丶]){4,}[\\.．点丶。](?:[^\\n\\u4E00-\\u9FA5A-z]*[cC][^\\n\\u4E00-\\u9FA5A-z]*[oO][^\\n\\u4E00-\\u9FA5A-z]*[mM]|[^\\n\\u4E00-\\u9FA5A-z]*[cC][^\\n\\u4E00-\\u9FA5A-z]*[nN]|[^\\n\\u4E00-\\u9FA5A-z]*[nN][^\\n\\u4E00-\\u9FA5A-z]*[eE][^\\n\\u4E00-\\u9FA5A-z]*[tT])(?![A-z])",
                           "replacement": ""
@@ -30194,7 +30189,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一@href"
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
