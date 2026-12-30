@@ -7304,7 +7304,11 @@
                     "url"
                   ]
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "pagination": {
+                  "nextRule": "a.next.page-numbers@href",
+                  "maxPages": 20
+                }
               }
             },
             "ui.comic.read": {
