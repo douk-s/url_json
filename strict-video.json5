@@ -5044,6 +5044,134 @@
               }
             }
           }
+        },
+        {
+          "name": "The Indie Film Network · 影视及动画 · EN",
+          "baseUrl": "https://www.theindiefilmnetwork.com",
+          "request": {
+            "timeoutMs": 35000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/open-cinema"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "a.card[href=\"/movies/payload\"], a.card[href=\"/movies/096\"], a.card[href=\"/movies/breakfast-at-the-bodega\"], a.card[href=\"/movies/the-minos-paradox\"], a.card[href=\"/movies/other-lily\"]",
+                  "fields": {
+                    "title": "h3.card-title@text",
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img@src",
+                      "asUrl": true
+                    },
+                    "summary": ".card-meta@text"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "detailUrl",
+                    "cover"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h1.film-title@text",
+                    "cover": {
+                      "rule": "video@poster",
+                      "asUrl": true
+                    },
+                    "author": ".film-rights a:first-child@text",
+                    "summary": {
+                      "concat": [
+                        {
+                          "rule": "p.film-rights@text"
+                        },
+                        {
+                          "literal": " · "
+                        },
+                        {
+                          "rule": "p.film-rights a[rel~=license]@href"
+                        },
+                        {
+                          "literal": " · 封面由 IFN 在影片画面上加片名，采用同一许可"
+                        },
+                        {
+                          "literal": " · "
+                        },
+                        {
+                          "rule": "link[rel=canonical]@href"
+                        },
+                        {
+                          "literal": " · "
+                        },
+                        {
+                          "rule": "p.film-synopsis@text"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "episodes": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "html:has(p.film-rights a[href^=\"https://creativecommons.org/licenses/by/3.0/\"]) video[data-film-player], html:has(p.film-rights a[href^=\"https://creativecommons.org/licenses/by-sa/3.0/\"]) video[data-film-player]",
+                  "fields": {
+                    "title": "@aria-label",
+                    "url": {
+                      "rule": "@data-src",
+                      "regex": "^(https://[a-z0-9-]+[.]b-cdn[.]net/[0-9a-f-]+/playlist[.]m3u8)$",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.video.play"
+              }
+            },
+            "ui.video.play": {
+              "content": {
+                "response": {
+                  "format": "text",
+                  "fields": {
+                    "url": "{{url}}"
+                  }
+                },
+                "output": {
+                  "kind": "media",
+                  "field": "url"
+                }
+              }
+            }
+          }
         }
       ]
     },
