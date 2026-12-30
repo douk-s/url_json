@@ -54910,6 +54910,119 @@
               }
             }
           }
+        },
+        {
+          "name": "Folio · Dracula · EN · 美区公版",
+          "baseUrl": "https://phantomzero-x.github.io",
+          "request": {
+            "timeoutMs": 45000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/folio/subject/science-fiction-and-fantasy/"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "a.card[data-book=\"345\"]",
+                  "fields": {
+                    "title": ".card-title@text",
+                    "author": ".card-author@text",
+                    "cover": {
+                      "rule": "img.cover@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "main h1@text",
+                    "author": "main p.by a@text",
+                    "cover": {
+                      "rule": "main img.cover-lg@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "main h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Dracula$",
+                          "replacement": "Dracula · Bram Stoker (1897) · English original and yellow cloth cover design, public domain in the USA. Folio reading edition · https://phantomzero-x.github.io/folio/book/345/ · Source and credits · https://www.gutenberg.org/ebooks/345 · 英文原著及初版封面设计限美区公版范围，其他地区请先核对当地权利状态。"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "list": "ol.toc a[data-n]:not([href=\"/folio/read/345/1/\"])",
+                  "fields": {
+                    "title": ".t@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "document"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "main#text > p:not(.kicker), main#text > div:not(:contains(More to Follow!)), main#text > blockquote, main#text > pre, main#text > ul, main#text > ol, main#text > h3, main#text > h5@allHtml"
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
