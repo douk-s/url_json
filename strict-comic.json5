@@ -16158,7 +16158,7 @@
                   "method": "GET"
                 },
                 "response": {
-                  "list": "h1 a[href], h2 a[href], h3 a[href], a[rel=bookmark][href]",
+                  "list": "h1 a[href^=https://hijinksensue.com/comic/], h2 a[href^=https://hijinksensue.com/comic/], h3 a[href^=https://hijinksensue.com/comic/], a[rel=bookmark][href^=https://hijinksensue.com/comic/], h1 a[href^=/comic/], h2 a[href^=/comic/], h3 a[href^=/comic/], a[rel=bookmark][href^=/comic/]",
                   "fields": {
                     "title": "@text",
                     "detailUrl": {
