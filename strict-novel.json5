@@ -14089,6 +14089,17 @@
                           "rule": "td:eq(4)@text"
                         }
                       ]
+                    },
+                    "cover": {
+                      "rule": "td:eq(0) > a@href",
+                      "regex": "^(?:http://www\\.aixiashu\\.la)?(/\\d+/\\d+/)$",
+                      "replacements": [
+                        {
+                          "pattern": "^/(\\d+)/(\\d+)/$",
+                          "replacement": "http://www.aixiashu.la/files/article/image/$1/$2/$2s.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "list": "tbody > tr:gt(0)",
