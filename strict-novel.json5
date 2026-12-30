@@ -73257,6 +73257,167 @@
               }
             }
           }
+        },
+        {
+          "name": "Bibebook · Point de lendemain · FR · 成人文学 · 四节阅读版",
+          "baseUrl": "https://www.bibebook.com",
+          "request": {
+            "timeoutMs": 47000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/denon_vivant_-_point_de_lendemain/index.html"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "format": "html",
+                  "engine": "css",
+                  "list": "html",
+                  "fields": {
+                    "title": "p.booktitle@text",
+                    "author": "p.author@text",
+                    "cover": {
+                      "rule": "img[alt=\"Couverture du livre\"]@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": {
+                      "rule": "p.booktitle@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Point de lendemain$",
+                          "replacement": "https://www.bibebook.com/denon_vivant_-_point_de_lendemain/index.html"
+                        }
+                      ]
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ]
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "p.booktitle@text",
+                    "author": "p.author@text",
+                    "cover": {
+                      "rule": "img[alt=\"Couverture du livre\"]@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "p.booktitle@text",
+                      "replacements": [
+                        {
+                          "pattern": "^Point de lendemain$",
+                          "replacement": "Point de lendemain · Vivant Denon (1777) · 法语成人文学，20 岁叙述者与年长的已婚女士。原作不分章，集羽按场景编排四个阅读分节，保留正文顺序及原书封面。原著公版，Bibebook 排印版及本阅读编排均按 CC BY-SA 3.0 FR 分享 https://creativecommons.org/licenses/by-sa/3.0/fr/ · ISBN 978-2-8247-1343-4 · Gallimard · Bibliothèque Électronique du Québec · Association de Promotion de l’Ecriture et de la Lecture · Bibebook · https://www.bibebook.com/denon_vivant_-_point_de_lendemain/index.html"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": "div#calibre_link-4 > p:nth-of-type(1), div#calibre_link-4 > p:nth-of-type(20), div#calibre_link-4 > p:nth-of-type(69), div#calibre_link-4 > p:nth-of-type(81)",
+                  "fields": {
+                    "title": {
+                      "rule": "@text",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^J.*$",
+                          "replacement": "I · Le départ"
+                        },
+                        {
+                          "pattern": "(?s)^Nous nous regardâmes.*$",
+                          "replacement": "II · La promenade"
+                        },
+                        {
+                          "pattern": "(?s)^Nous étions rentrés.*$",
+                          "replacement": "III · Le retour"
+                        },
+                        {
+                          "pattern": "(?s)^La fraîcheur.*$",
+                          "replacement": "IV · Le matin"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "rule": "@text",
+                      "replacements": [
+                        {
+                          "pattern": "(?s)^J.*$",
+                          "replacement": "#1"
+                        },
+                        {
+                          "pattern": "(?s)^Nous nous regardâmes.*$",
+                          "replacement": "#2"
+                        },
+                        {
+                          "pattern": "(?s)^Nous étions rentrés.*$",
+                          "replacement": "#3"
+                        },
+                        {
+                          "pattern": "(?s)^La fraîcheur.*$",
+                          "replacement": "#4"
+                        }
+                      ],
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "document"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "body:has(div#calibre_link-1[id=\"calibre_link-{{chapterId}}\"]) > div#calibre_link-4 > p:nth-of-type(n+1):not(:nth-of-type(n+20)), body:has(div#calibre_link-2[id=\"calibre_link-{{chapterId}}\"]) > div#calibre_link-4 > p:nth-of-type(n+20):not(:nth-of-type(n+69)), body:has(div#calibre_link-3[id=\"calibre_link-{{chapterId}}\"]) > div#calibre_link-4 > p:nth-of-type(n+69):not(:nth-of-type(n+81)), body:has(div#calibre_link-4[id=\"calibre_link-{{chapterId}}\"]) > div#calibre_link-4 > p:nth-of-type(n+81):not(:nth-of-type(n+116))@allHtml"
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                },
+                "vars": {
+                  "chapterId": {
+                    "urlFragment": "url"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
