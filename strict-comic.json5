@@ -14864,7 +14864,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
+                  "list": "#archive-chapters a[href~=^/comics/(pl/)?[0-9]+/?$]:not(:has(img))",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -14893,6 +14893,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select.comicnavlink optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
@@ -15157,6 +15161,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select.comicnavlink optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
@@ -15421,6 +15429,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select.comicnavlink optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
