@@ -23011,22 +23011,31 @@
             "ui.search": {
               "list": {
                 "request": {
-                  "url": "https://www.piaotian.cc/",
-                  "charset": "GBK"
-                },
-                "catalog": {
-                  "pageSize": 30,
-                  "searchFields": [
-                    "title"
-                  ]
+                  "url": "/modules/article/search.php?searchkey={{urlKeyword}}",
+                  "charset": "GBK",
+                  "timeoutMs": 32000
                 },
                 "response": {
-                  "list": "a[href~=^((https?:)?//www\\.piaotian\\.cc)?/[0-9]+/$]",
+                  "list": "li.search-item:has(.search-info a.b[href])",
                   "fields": {
-                    "title": "@text",
+                    "title": ".search-info a.b@text",
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": ".search-info a.b@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img.search-cover[alt]@src",
+                      "asUrl": true,
+                      "regex": "^((?:(?:https:)?//www[.]piaotian[.]cc)?/files/article/image/[0-9]+/([0-9]+)/\\2s[.]jpg)$"
+                    },
+                    "author": {
+                      "rule": ".search-info li:nth-of-type(3)@text",
+                      "replacements": [
+                        {
+                          "pattern": "^\\s*作者\\s*[:：]\\s*",
+                          "replacement": ""
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -23034,19 +23043,35 @@
                     "detailUrl"
                   ]
                 },
-                "open": "ui.detail"
+                "open": "ui.detail",
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "GBK"
+                  }
+                }
               }
             },
             "ui.detail": {
               "info": {
                 "request": {
                   "url": "{{url}}",
-                  "charset": "GBK"
+                  "charset": "GBK",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head title@text"
+                    "title": "[property=\"og:novel:book_name\"]@content",
+                    "author": "[property=\"og:novel:author\"]@content",
+                    "cover": {
+                      "rule": "[property=\"og:image\"]@content",
+                      "asUrl": true,
+                      "regex": "^((?:(?:https:)?//www[.]piaotian[.]cc)?/files/article/image/[0-9]+/([0-9]+)/\\2s[.]jpg)$"
+                    }
                   }
                 }
               },
@@ -23055,7 +23080,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "dd a[href~=^((https?:)?//www\\.piaotian\\.cc)?/[0-9]+/[0-9]+\\.html$]",
+                  "list": "#list-chapterAll dd a[href~=^((https?:)?//www\\.piaotian\\.cc)?/[0-9]+/[0-9]+\\.html$]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -23075,12 +23100,13 @@
               "content": {
                 "request": {
                   "url": "{{url}}",
-                  "charset": "GBK"
+                  "charset": "GBK",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "item": "$",
                   "fields": {
-                    "body": "#content@html"
+                    "body": "#htmlContent@html"
                   }
                 },
                 "output": {
@@ -23089,7 +23115,7 @@
                 },
                 "pagination": {
                   "maxPages": 25,
-                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
+                  "nextRule": "a:matchesOwn(^\\s*下一[頁页]\\s*$)@href"
                 }
               }
             }
