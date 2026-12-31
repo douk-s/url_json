@@ -5567,7 +5567,7 @@
                   }
                 },
                 "request": {
-                  "url": "http://www.rulianshi.org/s.php?ie=utf-8&q={{urlKeyword}}",
+                  "url": "http://www.rulianshi.cc/s.php?ie=utf-8&q={{urlKeyword}}",
                   "method": "GET"
                 },
                 "response": {
@@ -5581,7 +5581,8 @@
                     },
                     "cover": {
                       "rule": "img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/(?:137977s|76641s|126539s)[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "author": "legacy:class.author@text",
                     "latestSectionTitle": "legacy:class.update@a@text"
@@ -5619,7 +5620,8 @@
                     },
                     "cover": {
                       "rule": "legacy:class.cover@img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/(?:137977s|76641s|126539s)[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "summary": "legacy:class.info@ownText",
                     "category": {
@@ -5673,7 +5675,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:class.listmain@dd",
+                  "list": ".listmain dt:last-of-type ~ dd",
                   "requiredFields": [
                     "title",
                     "url"
@@ -5696,7 +5698,7 @@
                       "rule": "legacy:id.content@html",
                       "replacements": [
                         {
-                          "pattern": "http.*html|请记住本书首发.*org",
+                          "pattern": "(?is)(?:https?://www[.]rulianshi[.](?:cc|org)/[a-z0-9_./-]+[.]html.{0,90}?)?请记住本书首发.{0,240}$",
                           "replacement": ""
                         }
                       ]
@@ -26664,7 +26666,8 @@
                     },
                     "cover": {
                       "rule": "img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/(?:137977s|76641s|126539s)[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "author": {
                       "rule": "legacy:p.3@text",
@@ -26709,7 +26712,8 @@
                     "author": "[property=\"og:novel:author\"]@content",
                     "cover": {
                       "rule": "[property=\"og:image\"]@content",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/(?:137977s|76641s|126539s)[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "summary": "[property=\"og:description\"]@content",
                     "chaptersUrl": {
@@ -26724,8 +26728,7 @@
               },
               "chapters": {
                 "request": {
-                  "url": "{{ui.detail.info.chaptersUrl}}",
-                  "method": "GET"
+                  "reuse": "info"
                 },
                 "response": {
                   "format": "html",
@@ -26746,7 +26749,7 @@
                 "open": "ui.novel.read",
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一页@href"
+                  "nextRule": "a[href*=index_]:matchesOwn(^下一页$)@href"
                 }
               }
             },
@@ -26760,7 +26763,19 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "body": "legacy:class.nr_nr@tag.div.1@textNodes"
+                    "body": {
+                      "rule": "#nr1@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)<div\\b[^>]*\\bcenter_tip\\b[^>]*>.*?</div\\s*>",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?is)(?:<br\\s*/?>|&nbsp;|\\s)*[（(]本章未完[，,]请点击下一页继续阅读[）)]\\s*$",
+                          "replacement": ""
+                        }
+                      ]
+                    }
                   },
                   "item": "$"
                 },
@@ -26770,7 +26785,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一页@href"
+                  "nextRule": "#pb_next[href~=_\\d+[.]html$]:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
@@ -39993,7 +40008,8 @@
                     },
                     "cover": {
                       "rule": "img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/(?:s214433|s153199)[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "author": {
                       "rule": "legacy:class.author@text",
@@ -40056,7 +40072,8 @@
                     },
                     "cover": {
                       "rule": "legacy:class.info@class.cover@img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/(?:s214433|s153199)[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "summary": {
                       "rule": "legacy:class.info@class.intro@text",
@@ -40083,7 +40100,6 @@
                     "title": "legacy:tag.a@text",
                     "url": {
                       "rule": "legacy:tag.a@href",
-                      "script": "result+',{webView:“true”}'",
                       "asUrl": true
                     }
                   },
@@ -40110,7 +40126,7 @@
                       "rule": "legacy:id.content@html",
                       "replacements": [
                         {
-                          "pattern": "请记住本书首发.*com",
+                          "pattern": "(?is)请记住本书首发.{0,240}$",
                           "replacement": ""
                         }
                       ]
