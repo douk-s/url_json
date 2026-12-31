@@ -12737,183 +12737,6 @@
           }
         },
         {
-          "name": "顶点小说（23us.tw）",
-          "baseUrl": "http://www.23us.tw",
-          "pages": {
-            "ui.search": {
-              "list": {
-                "vars": {
-                  "keyword": {
-                    "fromInput": "keyword"
-                  },
-                  "urlKeyword": {
-                    "urlEncode": "keyword",
-                    "charset": "UTF-8"
-                  }
-                },
-                "request": {
-                  "url": "http://www.23us.tw/modules/article/search.php?q={{urlKeyword}}",
-                  "method": "GET"
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "title": {
-                      "rule": "legacy:tag.td.0@tag.a@text",
-                      "replacements": [
-                        {
-                          "pattern": "\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
-                          "replacement": ""
-                        }
-                      ]
-                    },
-                    "detailUrl": {
-                      "rule": "legacy:tag.td.0@tag.a@href",
-                      "asUrl": true
-                    },
-                    "cover": {
-                      "rule": "legacy:tag.td.0@tag.a@href",
-                      "asUrl": true,
-                      "regex": "(?<![0-9])([0-9]{1,12})/?$",
-                      "replacements": [
-                        {
-                          "pattern": "^(0*([1-9][0-9]*)[0-9]{3})$",
-                          "replacement": "http://www.23us.tw/files/article/image/$2/$1/$1s.jpg"
-                        },
-                        {
-                          "pattern": "^(0*[0-9]{1,3})$",
-                          "replacement": "http://www.23us.tw/files/article/image/0/$1/$1s.jpg"
-                        }
-                      ]
-                    },
-                    "author": "legacy:tag.td.2@text",
-                    "latestSectionTitle": "legacy:tag.td.1@tag.a@text"
-                  },
-                  "list": "legacy:class.grid@tag.tr!0",
-                  "requiredFields": [
-                    "title",
-                    "detailUrl"
-                  ]
-                },
-                "open": "ui.detail"
-              }
-            },
-            "ui.detail": {
-              "info": {
-                "request": {
-                  "url": "{{url}}",
-                  "method": "GET"
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "title": {
-                      "first": [
-                        {
-                          "rule": "legacy:id.info@tag.h1.0@text",
-                          "replacements": [
-                            {
-                              "pattern": "\\（.*|\\(.*|免费阅读|全文.*阅读|最新章节|笔趣阁|小说",
-                              "replacement": ""
-                            }
-                          ]
-                        },
-                        "meta[property='og:novel:book_name']@content"
-                      ]
-                    },
-                    "author": {
-                      "first": [
-                        {
-                          "rule": "legacy:id.info@tag.p.0@text",
-                          "replacements": [
-                            {
-                              "pattern": "作    者：",
-                              "replacement": ""
-                            }
-                          ]
-                        },
-                        "meta[property='og:novel:author']@content"
-                      ]
-                    },
-                    "cover": {
-                      "rule": "legacy:id.fmimg@tag.img@src",
-                      "asUrl": true
-                    },
-                    "summary": "legacy:id.intro@text",
-                    "category": {
-                      "rule": "legacy:id.info@tag.p.2@text",
-                      "replacements": [
-                        {
-                          "pattern": "\\更新时间：|\\[|\\]",
-                          "replacement": ""
-                        }
-                      ]
-                    },
-                    "latestSectionTitle": "legacy:id.info@tag.p.3@a@text"
-                  },
-                  "item": "$"
-                }
-              },
-              "chapters": {
-                "request": {
-                  "reuse": "info"
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "title": "legacy:tag.a@text",
-                    "url": {
-                      "rule": "legacy:tag.a@href",
-                      "asUrl": true
-                    }
-                  },
-                  "list": "legacy:id.list@tag.dd",
-                  "requiredFields": [
-                    "title",
-                    "url"
-                  ]
-                },
-                "open": "ui.novel.read"
-              }
-            },
-            "ui.novel.read": {
-              "content": {
-                "request": {
-                  "url": "{{url}}",
-                  "method": "GET"
-                },
-                "response": {
-                  "format": "html",
-                  "engine": "css",
-                  "fields": {
-                    "body": {
-                      "rule": "legacy:id.content@html",
-                      "replacements": [
-                        {
-                          "pattern": "您可以在百度里.*查找最新章节！|顶点小说.*us",
-                          "replacement": ""
-                        },
-                        {
-                          "pattern": "最新网址：.*",
-                          "replacement": ""
-                        }
-                      ]
-                    }
-                  },
-                  "item": "$"
-                },
-                "output": {
-                  "kind": "text",
-                  "field": "body"
-                }
-              }
-            }
-          }
-        },
-        {
           "name": "若雨中文（3yt.la）",
           "baseUrl": "http://www.3yt.la",
           "pages": {
@@ -21502,7 +21325,18 @@
                     },
                     "author": "legacy:a.1@text",
                     "category": "legacy:p.-1@text",
-                    "latestSectionTitle": "legacy:p.-2@text"
+                    "latestSectionTitle": "legacy:p.-2@text",
+                    "cover": {
+                      "rule": "legacy:a.0@href",
+                      "regex": "/book/(47837|70874|81468)[.]html$",
+                      "replacements": [
+                        {
+                          "pattern": "^([0-9]+)([0-9]{3})$",
+                          "replacement": "http://www.xianqihaotianmi.org/files/article/image/$1/$1$2/$1$2s.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   },
                   "list": "legacy:#bookcon@tag.tr",
                   "requiredFields": [
@@ -21527,7 +21361,8 @@
                     "author": "[property=\"og:novel:author\"]@content",
                     "cover": {
                       "rule": "legacy:.info1@img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/84390s[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "summary": "[property=\"og:description\"]@content",
                     "category": "[property=\"og:novel:category\"]@content",
@@ -24060,18 +23895,14 @@
                     },
                     "cover": {
                       "rule": "legacy:tag.td.0@tag.a@href",
-                      "asUrl": true,
-                      "regex": "(?<![0-9])([0-9]{1,12})/?$",
+                      "regex": "/(?:[0-9]+_)(110541|121319|87905)/?$",
                       "replacements": [
                         {
-                          "pattern": "^(0*([1-9][0-9]*)[0-9]{3})$",
-                          "replacement": "https://www.x23us.us/files/article/image/$2/$1/$1s.jpg"
-                        },
-                        {
-                          "pattern": "^(0*[0-9]{1,3})$",
-                          "replacement": "https://www.x23us.us/files/article/image/0/$1/$1s.jpg"
+                          "pattern": "^([0-9]+)([0-9]{3})$",
+                          "replacement": "http://www.23uswx.la/files/article/image/$1/$1$2/$1$2s.jpg"
                         }
-                      ]
+                      ],
+                      "asUrl": true
                     },
                     "author": "legacy:tag.td.2@text",
                     "latestSectionTitle": "legacy:tag.td.1@tag.a@text"
@@ -24125,7 +23956,8 @@
                     },
                     "cover": {
                       "rule": "legacy:id.fmimg@tag.img@src",
-                      "asUrl": true
+                      "asUrl": true,
+                      "regex": "^(?![^?#]*/123906s[.]jpg(?:[?#]|$))(.+)$"
                     },
                     "summary": "legacy:id.intro@text",
                     "category": {
