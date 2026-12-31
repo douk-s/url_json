@@ -23249,20 +23249,32 @@
             "ui.search": {
               "list": {
                 "request": {
-                  "url": "https://www.17kxs.com/"
-                },
-                "catalog": {
-                  "pageSize": 30,
-                  "searchFields": [
-                    "title"
-                  ]
+                  "url": "/search.php?q={{urlKeyword}}",
+                  "method": "GET"
                 },
                 "response": {
-                  "list": "a[href~=^((https?:)?//www\\.17kxs\\.com)?/book/[0-9]+/[0-9]+/$]",
+                  "list": "dl:has(h3 a)",
                   "fields": {
-                    "title": "@text",
+                    "title": {
+                      "first": [
+                        "dt img@alt",
+                        {
+                          "rule": "h3 a@text",
+                          "replacements": [
+                            {
+                              "pattern": "^\\[[^\\]]+\\]\\s*",
+                              "replacement": ""
+                            }
+                          ]
+                        }
+                      ]
+                    },
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": "h3 a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "dt img@src",
                       "asUrl": true
                     }
                   },
@@ -23271,18 +23283,28 @@
                     "detailUrl"
                   ]
                 },
-                "open": "ui.detail"
+                "open": "ui.detail",
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                }
               }
             },
             "ui.detail": {
               "info": {
                 "request": {
-                  "url": "{{url}}"
+                  "url": "{{url}}",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head title@text"
+                    "title": "h1@text"
                   }
                 }
               },
@@ -23291,7 +23313,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "li a[href~=^((https?:)?//www\\.17kxs\\.com)?/book/[0-9]+/[0-9]+/[0-9]+\\.html$]",
+                  "list": ".book_list2 ul.row li a[href~=^((https?:)?//www\\.17kxs\\.com)?/book/[0-9]+/[0-9]+/[0-9]+\\.html$]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -23304,13 +23326,18 @@
                     "url"
                   ]
                 },
-                "open": "ui.novel.read"
+                "open": "ui.novel.read",
+                "pagination": {
+                  "maxPages": 30,
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
+                }
               }
             },
             "ui.novel.read": {
               "content": {
                 "request": {
-                  "url": "{{url}}"
+                  "url": "{{url}}",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "item": "$",
