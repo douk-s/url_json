@@ -27894,7 +27894,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:.chapter@li@a",
+                  "list": "ul.chapter:last-of-type li a[href]",
                   "requiredFields": [
                     "title",
                     "url"
@@ -27903,7 +27903,7 @@
                 "open": "ui.novel.read",
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "option@value"
+                  "nextRule": "select option[selected] + option@value"
                 }
               }
             },
@@ -27921,6 +27921,14 @@
                       "rule": "legacy:id.nr1@html",
                       "replacements": [
                         {
+                          "pattern": "(?i)^(\\s*(?:<div\\b[^>]*>)?\\s*)[^<>\\r\\n。！？]{1,60}无弹窗(?:&nbsp;|[\\s\\u00a0])+",
+                          "replacement": "$1"
+                        },
+                        {
+                          "pattern": "(?i)(?:<br\\s*/?>\\s*){1,4}[^<>\\r\\n]{1,160}--(?:&gt;|>){2}\\(第\\d+/\\d+页\\)，请点击下一页继续阅读。",
+                          "replacement": ""
+                        },
+                        {
                           "pattern": "....wang.*",
                           "replacement": ""
                         }
@@ -27935,7 +27943,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:id.pb_next@href"
+                  "nextRule": "#pb_next:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
