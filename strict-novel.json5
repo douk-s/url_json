@@ -7515,7 +7515,7 @@
                   }
                 },
                 "request": {
-                  "url": "http://www.biquluo.com/search.html?name={{urlKeyword}}",
+                  "url": "https://www.biquluo.la/search.html?name={{urlKeyword}}",
                   "method": "GET"
                 },
                 "response": {
@@ -7534,11 +7534,11 @@
                       "replacements": [
                         {
                           "pattern": "^(0*([1-9][0-9]*)[0-9]{3})$",
-                          "replacement": "http://www.biquluo.com/files/article/image/$2/$1/$1s.jpg"
+                          "replacement": "https://www.biquluo.la/files/article/image/$2/$1/$1s.jpg"
                         },
                         {
                           "pattern": "^(0*[0-9]{1,3})$",
-                          "replacement": "http://www.biquluo.com/files/article/image/0/$1/$1s.jpg"
+                          "replacement": "https://www.biquluo.la/files/article/image/0/$1/$1s.jpg"
                         }
                       ]
                     },
@@ -7640,7 +7640,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:id.list@tag.dd",
+                  "list": "#list dl dt:last-of-type ~ dd",
                   "requiredFields": [
                     "title",
                     "url"
@@ -7664,6 +7664,10 @@
                       "replacements": [
                         {
                           "pattern": "一秒记住.*无弹窗免费阅读！|笔趣阁.*最新章节！|一秒记住【笔趣阁　】|手机用户请浏.*阅读体验。|天才一秒记住本.*无广告！|章节错误.*请耐心等待。",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "最新网址[：:]\\s*www[.]biquluo[.]la",
                           "replacement": ""
                         }
                       ]
@@ -18878,6 +18882,10 @@
                     "body": {
                       "rule": "legacy:id.acontent@html",
                       "replacements": [
+                        {
+                          "pattern": "去读书推荐各位书友阅读[：:][^<\\r\\n（(]{1,180}(?=</h[1-6]>|<br\\s*/?>|[\\r\\n]|[(（]去读书)|[(（]去读书\\s+www[.]quduwx[.]net[)）]",
+                          "replacement": ""
+                        },
                         {
                           "pattern": "\\(去读书 www.qudushu.org\\)|去读书 www.qudushu.org.*|如果您中途.*",
                           "replacement": ""
