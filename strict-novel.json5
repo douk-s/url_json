@@ -29175,9 +29175,20 @@
                         }
                       ]
                     },
-                    "latestSectionTitle": ".s3@text"
+                    "latestSectionTitle": ".s3@text",
+                    "cover": {
+                      "rule": "legacy:a.0@href",
+                      "regex": "/post/(20820)[.]html$",
+                      "replacements": [
+                        {
+                          "pattern": "^([0-9]+)([0-9]{3})$",
+                          "replacement": "http://img.qodown.com/$1/$1$2/$1$2s.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   },
-                  "list": "legacy:.txt-list li.1",
+                  "list": ".txt-list li:has(.s2 a[href])",
                   "requiredFields": [
                     "title",
                     "detailUrl"
@@ -29238,7 +29249,7 @@
                 "open": "ui.novel.read",
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "option@value||legacy:text.下一页@href"
+                  "nextRule": "a[href*=.html]:matchesOwn(^下一页$)@href"
                 }
               }
             },
@@ -29262,7 +29273,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:id.next_url@href"
+                  "nextRule": "#next_url:matchesOwn(^下一页$)@href"
                 }
               }
             }
@@ -38212,9 +38223,6 @@
                 "request": {
                   "url": "/search/",
                   "method": "POST",
-                  "clearCookies": [
-                    "https://www.biquge78.cc"
-                  ],
                   "charset": "UTF-8",
                   "body": {
                     "searchkey": "{{keyword}}"
@@ -38230,9 +38238,20 @@
                       "rule": "a.del_but@href",
                       "asUrl": true
                     },
-                    "author": "div.author.0@text",
+                    "author": "legacy:class.author.0@text",
                     "summary": "div.update@text",
-                    "latestSectionTitle": "div.cat@text"
+                    "latestSectionTitle": "div.cat@text",
+                    "cover": {
+                      "rule": "a.del_but@href",
+                      "regex": "/go/(30744)/$",
+                      "replacements": [
+                        {
+                          "pattern": "^([0-9]+)([0-9]{3})$",
+                          "replacement": "https://www.yuanzunxs88.com/files/article/image/$1/$1$2/$1$2s.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   },
                   "list": "div.bookbox",
                   "requiredFields": [
@@ -38256,20 +38275,19 @@
                     "title": "h1.booktitle@text",
                     "author": "p.booktag@a@text",
                     "summary": "p.bookintro@text",
-                    "chaptersUrl": {
-                      "rule": "div.list-chapterAll@dd@a@href",
-                      "asUrl": true
-                    },
                     "category": "legacy:ol.breadcrumb@li.1@text",
-                    "latestSectionTitle": "a.bookchapter@text"
+                    "latestSectionTitle": "a.bookchapter@text",
+                    "cover": {
+                      "rule": "[property=\"og:image\"]@content",
+                      "asUrl": true
+                    }
                   },
                   "item": "$"
                 }
               },
               "chapters": {
                 "request": {
-                  "url": "{{ui.detail.info.chaptersUrl}}",
-                  "method": "GET"
+                  "reuse": "info"
                 },
                 "response": {
                   "format": "html",
@@ -38310,7 +38328,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:id.linkNext@href"
+                  "nextRule": "#linkNext:matchesOwn(^下一页$)@href"
                 }
               }
             }
