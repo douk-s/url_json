@@ -17356,6 +17356,10 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "$.thumbnailPath",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -17421,9 +17425,18 @@
                   "item": "$",
                   "fields": {
                     "url": {
-                      "rule": "$.streamingPlaylists[0].playlistUrl",
-                      "regex": "^(https://peertube\\.demonix\\.fr/[^?#]+\\.m3u8)$",
-                      "asUrl": true
+                      "first": [
+                        {
+                          "rule": "$.streamingPlaylists[0].playlistUrl",
+                          "regex": "^(https://peertube\\.demonix\\.fr/[^?#]+\\.m3u8)$",
+                          "asUrl": true
+                        },
+                        {
+                          "rule": "$.files[0].fileUrl",
+                          "regex": "^(https://peertube\\.demonix\\.fr/static/web-videos/[^/?#]+\\.mp4)$",
+                          "asUrl": true
+                        }
+                      ]
                     }
                   },
                   "requiredFields": [
@@ -17432,8 +17445,7 @@
                 },
                 "output": {
                   "kind": "media",
-                  "field": "url",
-                  "mimeType": "application/x-mpegURL"
+                  "field": "url"
                 }
               }
             }
