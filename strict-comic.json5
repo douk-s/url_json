@@ -8570,6 +8570,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
@@ -16021,6 +16025,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select.comicnavlink optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
@@ -40779,13 +40787,17 @@
                   "url": "{{url}}"
                 },
                 "response": {
-                  "list": "img#comicimage",
+                  "list": "img#comicimage, img.comicsegmentimage",
                   "fields": {
                     "url": {
                       "rule": "@src",
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select.comicnavlink optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
