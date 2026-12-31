@@ -17350,7 +17350,8 @@
               "info": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -17401,7 +17402,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:.row[-1]@a",
+                  "list": ".book_list2 ul.row li a[href]",
                   "requiredFields": [
                     "title",
                     "url"
@@ -17410,7 +17411,7 @@
                 "open": "ui.novel.read",
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:class.pages@tag.ul@tag.li.!0:1:-1@tag.a@href"
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
                 }
               }
             },
@@ -17418,7 +17419,8 @@
               "content": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -17446,7 +17448,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一章@href"
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
@@ -23364,20 +23366,32 @@
             "ui.search": {
               "list": {
                 "request": {
-                  "url": "https://www.xbshu.com/"
-                },
-                "catalog": {
-                  "pageSize": 30,
-                  "searchFields": [
-                    "title"
-                  ]
+                  "url": "/search.php?q={{urlKeyword}}",
+                  "method": "GET"
                 },
                 "response": {
-                  "list": "a[href~=^((https?:)?//www\\.xbshu\\.com)?/[0-9]+/[0-9]+/$]",
+                  "list": "dl:has(h3 a)",
                   "fields": {
-                    "title": "@text",
+                    "title": {
+                      "first": [
+                        "dt img@alt",
+                        {
+                          "rule": "h3 a@text",
+                          "replacements": [
+                            {
+                              "pattern": "^\\[[^\\]]+\\]\\s*",
+                              "replacement": ""
+                            }
+                          ]
+                        }
+                      ]
+                    },
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": "h3 a@href",
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "dt img@src",
                       "asUrl": true
                     }
                   },
@@ -23386,18 +23400,28 @@
                     "detailUrl"
                   ]
                 },
-                "open": "ui.detail"
+                "open": "ui.detail",
+                "vars": {
+                  "keyword": {
+                    "fromInput": "keyword"
+                  },
+                  "urlKeyword": {
+                    "urlEncode": "keyword",
+                    "charset": "UTF-8"
+                  }
+                }
               }
             },
             "ui.detail": {
               "info": {
                 "request": {
-                  "url": "{{url}}"
+                  "url": "{{url}}",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head title@text"
+                    "title": "h1@text"
                   }
                 }
               },
@@ -23406,7 +23430,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "li a[href~=^((https?:)?//www\\.xbshu\\.com)?/[0-9]+/[0-9]+/[0-9]+\\.html$]",
+                  "list": ".book_list2 ul.row li a[href~=^((https?:)?//www\\.xbshu\\.com)?/[0-9]+/[0-9]+/[0-9]+\\.html$]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -23419,13 +23443,18 @@
                     "url"
                   ]
                 },
-                "open": "ui.novel.read"
+                "open": "ui.novel.read",
+                "pagination": {
+                  "maxPages": 30,
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
+                }
               }
             },
             "ui.novel.read": {
               "content": {
                 "request": {
-                  "url": "{{url}}"
+                  "url": "{{url}}",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "item": "$",
@@ -33278,7 +33307,7 @@
                   }
                 },
                 "request": {
-                  "url": "/search.php?q={{urlKeyword}}&p={{page}}",
+                  "url": "https://www.kuuai.com/search.php?q={{urlKeyword}}&p={{page}}",
                   "method": "GET"
                 },
                 "response": {
@@ -33335,7 +33364,8 @@
               "info": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -33383,7 +33413,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": ".book_list2 li a",
+                  "list": ".book_list2 ul.row li a[href]",
                   "requiredFields": [
                     "title",
                     "url"
@@ -33391,10 +33421,8 @@
                 },
                 "open": "ui.novel.read",
                 "pagination": {
-                  "totalRule": ".page-link@text##(?s)^.*?(?<![0-9])1/(\\d+)(?![0-9]).*$##$1",
-                  "pagePathSeedRule": "legacy:.page-link@a@href",
-                  "pagePathSuffix": "_",
-                  "maxPages": 30
+                  "maxPages": 30,
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
                 }
               }
             },
@@ -33426,7 +33454,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一@href"
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
@@ -39609,7 +39637,7 @@
                   }
                 },
                 "request": {
-                  "url": "/search.html",
+                  "url": "https://www.txtduo.com/search.html",
                   "method": "POST",
                   "charset": "UTF-8",
                   "body": {
@@ -39737,7 +39765,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "legacy:id.list@dd@a",
+                  "list": "#list dl dt:last-of-type ~ dd a",
                   "requiredFields": [
                     "title",
                     "url"
