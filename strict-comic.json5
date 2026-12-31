@@ -10361,6 +10361,16 @@
                       "join": [
                         "{{archiveUrl}}"
                       ]
+                    },
+                    "cover": {
+                      "rule": "@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://img.comicfury.com/comics/395/56049a1750701761b84765f1149230035.jpg"
+                        }
+                      ],
+                      "regex": "^Ruin's Heir - Archive$"
                     }
                   }
                 },
@@ -10380,7 +10390,17 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head > title@text"
+                    "title": "head > title@text",
+                    "cover": {
+                      "rule": "head > title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://img.comicfury.com/comics/395/56049a1750701761b84765f1149230035.jpg"
+                        }
+                      ],
+                      "regex": "^Ruin's Heir - Archive$"
+                    }
                   }
                 }
               },
@@ -10418,6 +10438,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
@@ -14404,6 +14428,16 @@
                       "join": [
                         "{{archiveUrl}}"
                       ]
+                    },
+                    "cover": {
+                      "rule": "@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://img.comicfury.com/comics/334/63495a1714361635b106489f333266030.jpg"
+                        }
+                      ],
+                      "regex": "^Nervvy Nelly's New Gig - Archive$"
                     }
                   }
                 },
@@ -14423,7 +14457,17 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head > title@text"
+                    "title": "head > title@text",
+                    "cover": {
+                      "rule": "head > title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://img.comicfury.com/comics/334/63495a1714361635b106489f333266030.jpg"
+                        }
+                      ],
+                      "regex": "^Nervvy Nelly's New Gig - Archive$"
+                    }
                   }
                 }
               },
