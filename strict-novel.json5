@@ -46055,6 +46055,116 @@
               }
             }
           }
+        },
+        {
+          "name": "LiberShelf · 劉鶚《老殘遊記》正集 · 繁中",
+          "baseUrl": "https://libershelf.org",
+          "request": {
+            "timeoutMs": 45000
+          },
+          "pages": {
+            "ui.search": {
+              "list": {
+                "request": {
+                  "url": "/zh/shu/12956-p5wq8lw2"
+                },
+                "catalog": {
+                  "searchFields": [
+                    "title",
+                    "author"
+                  ],
+                  "pageSize": 20
+                },
+                "response": {
+                  "list": "html",
+                  "fields": {
+                    "title": "h1.t-h1@text",
+                    "author": "a.hl[href=\"/zh/zuozhe/q88744916\"]@text",
+                    "cover": {
+                      "rule": ".cover-xl img@src",
+                      "asUrl": true
+                    },
+                    "detailUrl": "link[rel=\"canonical\"]@href"
+                  },
+                  "requiredFields": [
+                    "title",
+                    "cover",
+                    "detailUrl"
+                  ],
+                  "format": "html",
+                  "engine": "css"
+                },
+                "open": "ui.detail"
+              }
+            },
+            "ui.detail": {
+              "info": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "title": "h1.t-h1@text",
+                    "author": "a.hl[href=\"/zh/zuozhe/q88744916\"]@text",
+                    "cover": {
+                      "rule": ".cover-xl img@src",
+                      "asUrl": true
+                    },
+                    "summary": {
+                      "rule": "h1.t-h1@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "劉鶚《老殘遊記》· 繁體中文，自敘及正集二十回。原著及封面清石濤《山水》（Wikimedia Commons）為公有領域。維基文庫編者整理 https://zh.wikisource.org/wiki/老殘遊記 · LiberShelf 分章排版，集羽擷取章節正文，保留原順序。文字及排版調整依 CC BY-SA 4.0 分享 https://creativecommons.org/licenses/by-sa/4.0/ · https://libershelf.org/zh/shu/12956-p5wq8lw2 · https://libershelf.org/zh/chuchu"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "chapters": {
+                "request": {
+                  "reuse": "info"
+                },
+                "response": {
+                  "list": ".toc a.t-chapter[href^=\"/zh/du/12956-p5wq8lw2/\"]",
+                  "fields": {
+                    "title": "@text",
+                    "url": {
+                      "rule": "@href",
+                      "asUrl": true
+                    }
+                  },
+                  "requiredFields": [
+                    "title",
+                    "url"
+                  ]
+                },
+                "open": "ui.novel.read",
+                "order": "document"
+              }
+            },
+            "ui.novel.read": {
+              "content": {
+                "request": {
+                  "url": "{{url}}"
+                },
+                "response": {
+                  "item": "$",
+                  "fields": {
+                    "body": {
+                      "rule": "article.r-col .r-text > h4, article.r-col .r-text > p@allHtml"
+                    }
+                  }
+                },
+                "output": {
+                  "kind": "text",
+                  "field": "body"
+                }
+              }
+            }
+          }
         }
       ]
     },
