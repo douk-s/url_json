@@ -9014,6 +9014,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
@@ -14861,6 +14865,10 @@
                       "asUrl": true
                     }
                   }
+                },
+                "pagination": {
+                  "nextRule": "select optgroup > option[selected] + option@value",
+                  "maxPages": 100
                 }
               }
             }
