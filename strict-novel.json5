@@ -28027,19 +28027,30 @@
                   }
                 },
                 "request": {
-                  "url": "http://m.qudushu.org/modules/article/search.php?q={{urlKeyword}}",
+                  "url": "http://m.quduwx.net/modules/article/search.php?q={{urlKeyword}}",
                   "method": "GET"
                 },
                 "response": {
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "title": "legacy:p@a.0@text",
+                    "title": "a[href*=/asc-]@text",
                     "detailUrl": {
-                      "rule": "legacy:p@a@href",
+                      "rule": "a[href*=/asc-]@href",
                       "asUrl": true
                     },
-                    "author": "legacy:.author@a@text"
+                    "author": "legacy:.author@a@text",
+                    "cover": {
+                      "rule": "a[href*=/asc-]@href",
+                      "regex": "^(?:http://m[.]quduwx[.]net)?/html/(580743|580744)/asc-[0-9]+/$",
+                      "replacements": [
+                        {
+                          "pattern": "^([0-9]+)([0-9]{3})$",
+                          "replacement": "http://www.quduwx.net/files/article/image/$1/$1$2/$1$2s.jpg"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   },
                   "list": ".sone",
                   "requiredFields": [
@@ -28054,7 +28065,8 @@
               "info": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -28131,7 +28143,23 @@
                   "format": "html",
                   "engine": "css",
                   "fields": {
-                    "body": "legacy:.novelcontent@p.0@html"
+                    "body": {
+                      "rule": "#novelcontent@html",
+                      "replacements": [
+                        {
+                          "pattern": "(?is)<script\\b[^>]*>.*?</script\\s*>",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?is)<ul\\b[^>]*\\bnovelbutton\\b.*$",
+                          "replacement": ""
+                        },
+                        {
+                          "pattern": "(?is)<br\\s*/?>\\s*(?:<br\\s*/?>\\s*)?[^<>]{0,30}本章未完[^<>]{0,80}下一页[^<>]{0,68}(?:\\s|<p>\\s*</p>)*$",
+                          "replacement": ""
+                        }
+                      ]
+                    }
                   },
                   "item": "$"
                 },
@@ -28141,7 +28169,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一章@href"
+                  "nextRule": "#novelcontent .novelbutton a[href~=_\\d+/$]:matchesOwn(^\\s*下一章\\s*$)@href"
                 }
               }
             }
