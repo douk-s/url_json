@@ -32813,7 +32813,7 @@
                   }
                 },
                 "request": {
-                  "url": "/search.php?q={{urlKeyword}}&p={{page}}",
+                  "url": "https://www.pinshulou.com/search.php?q={{urlKeyword}}&p={{page}}",
                   "method": "GET"
                 },
                 "response": {
@@ -32870,7 +32870,8 @@
               "info": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -32918,7 +32919,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": ".book_list2 li a",
+                  "list": ".book_list2 ul.row li a[href]",
                   "requiredFields": [
                     "title",
                     "url"
@@ -32926,10 +32927,8 @@
                 },
                 "open": "ui.novel.read",
                 "pagination": {
-                  "totalRule": ".page-link@text##(?s)^.*?(?<![0-9])1/(\\d+)(?![0-9]).*$##$1",
-                  "pagePathSeedRule": "legacy:.page-link@a@href",
-                  "pagePathSuffix": "_",
-                  "maxPages": 30
+                  "maxPages": 30,
+                  "nextRule": ".pages .pagination .active + li a[href]@href"
                 }
               }
             },
@@ -32937,7 +32936,8 @@
               "content": {
                 "request": {
                   "url": "{{url}}",
-                  "method": "GET"
+                  "method": "GET",
+                  "timeoutMs": 36000
                 },
                 "response": {
                   "format": "html",
@@ -32961,7 +32961,7 @@
                 },
                 "pagination": {
                   "maxPages": 30,
-                  "nextRule": "legacy:text.下一@href"
+                  "nextRule": "a:matchesOwn(^\\s*下一页\\s*$)@href"
                 }
               }
             }
