@@ -18818,6 +18818,11 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img.dropshadow@src",
+                      "regex": "^((?:https://)s3\\.amazonaws\\.com/theoatmeal-img/thumbnails/(?![Ll]ogo\\.|[Pp]laceholder\\.|[Nn]oimage\\.|[Dd]efault\\.|[Bb]lank\\.)[-a-zA-Z0-9_]+\\.(?:png|jpe?g|webp))$",
+                      "asUrl": true
                     }
                   }
                 },
