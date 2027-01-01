@@ -73426,8 +73426,7 @@
                     "nsfw": "false",
                     "start": "{{offset}}",
                     "searchTarget": "local",
-                    "licenceOneOf": "2",
-                    "uuids": "b815dddb-05e2-4bd2-a2af-8aa4da86e153"
+                    "licenceOneOf": "2"
                   }
                 },
                 "response": {
@@ -73438,7 +73437,7 @@
                     "title": "$.name",
                     "detailUrl": {
                       "rule": "$.uuid",
-                      "regex": "^(b815dddb-05e2-4bd2-a2af-8aa4da86e153)$",
+                      "regex": "^([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$",
                       "replacements": [
                         {
                           "pattern": "^(.+)$",
@@ -73453,12 +73452,16 @@
                     },
                     "summary": "$.description",
                     "author": "$.channel.displayName",
-                    "category": "$.category.label"
+                    "category": "$.category.label",
+                    "publisher": "$.account.name"
                   },
                   "requiredFields": [
                     "title",
                     "detailUrl"
-                  ]
+                  ],
+                  "where": {
+                    "publisher": "sideways"
+                  }
                 },
                 "pagination": {
                   "totalRule": "$.total",
@@ -73486,8 +73489,8 @@
                       "rule": "$.uuid",
                       "replacements": [
                         {
-                          "pattern": "^b815dddb-05e2-4bd2-a2af-8aa4da86e153$",
-                          "replacement": "CC BY-SA · https://videos.side-ways.net/w/b815dddb-05e2-4bd2-a2af-8aa4da86e153"
+                          "pattern": "^([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$",
+                          "replacement": "CC BY-SA · https://videos.side-ways.net/w/$1"
                         }
                       ]
                     },
@@ -73522,13 +73525,7 @@
                     },
                     "url": {
                       "rule": "$.playlistUrl",
-                      "regex": "^(https://videos\\.side\\-ways\\.net/static/streaming\\-playlists/hls/b815dddb\\-05e2\\-4bd2\\-a2af\\-8aa4da86e153/97035013\\-5767\\-490c\\-9560\\-662c58a07a6c\\-master\\.m3u8)$",
-                      "replacements": [
-                        {
-                          "pattern": "^.+$",
-                          "replacement": "https://videos.side-ways.net/static/streaming-playlists/hls/b815dddb-05e2-4bd2-a2af-8aa4da86e153/92d9e51c-99b1-4ea4-8dcc-4ad0de7a58f6-240.m3u8"
-                        }
-                      ]
+                      "regex": "^(https://videos\\.side-ways\\.net/static/streaming-playlists/hls/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}-master\\.m3u8)$"
                     }
                   },
                   "requiredFields": [
