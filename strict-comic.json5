@@ -5551,6 +5551,21 @@
                         }
                       ],
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "@href",
+                      "regex": "/manga_series/(love-not-found|erstwhile-fairytales)/?$",
+                      "replacements": [
+                        {
+                          "pattern": "^love-not-found$",
+                          "replacement": "/wp-content/uploads/2026/07/Series-Volume_Love-Not-Found_01.jpg"
+                        },
+                        {
+                          "pattern": "^erstwhile-fairytales$",
+                          "replacement": "/wp-content/uploads/2026/07/Series-Volume_Erstwhile_01-1.jpg"
+                        }
+                      ],
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
