@@ -43485,7 +43485,7 @@
                 "response": {
                   "format": "json",
                   "engine": "jsonpath",
-                  "list": "$.files[*]",
+                  "list": "$.files[*]||$.streamingPlaylists[*]",
                   "fields": {
                     "title": {
                       "first": [
@@ -43495,6 +43495,11 @@
                     },
                     "url": {
                       "first": [
+                        {
+                          "rule": "$.files[0]",
+                          "regex": "^(?=.*\"hasAudio\":true)(?=.*\"hasVideo\":true).*?\"playlistUrl\":\"(https://[^\"\\s?#]+\\.m3u8)\"",
+                          "asUrl": true
+                        },
                         {
                           "rule": "$.playlistUrl",
                           "regex": "^(https://[^\\s?#]+\\.m3u8(?:[?#][^\\s]*)?)$",
