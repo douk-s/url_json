@@ -1606,6 +1606,11 @@
                     "detailUrl": {
                       "rule": "@href",
                       "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img[src*=/upload/newsseries/files/]@src",
+                      "regex": "(?i)^(https://static\\.baby-calendar\\.jp/(?:resize/[0-9]+x[0-9]+/)?upload/newsseries/files/(?![^/]*(?:noimage|nocover|placeholder|default|logo))[a-z0-9_.%~-]+\\.(?:jpe?g|png|webp))$",
+                      "asUrl": true
                     }
                   },
                   "requiredFields": [
@@ -6516,25 +6521,28 @@
             "ui.search": {
               "list": {
                 "request": {
-                  "url": "/categories/comics"
+                  "url": "/categories/comics/all"
                 },
                 "response": {
                   "format": "html",
                   "engine": "css",
-                  "list": "a.featured-title[href*=/read/]",
+                  "list": "a[href^=/read/]:has(img)",
                   "fields": {
-                    "title": {
-                      "rule": "@text",
-                      "regex": "^(.+) for [A-Za-z]+ [0-9]+, [0-9]{4}$"
-                    },
+                    "title": "@text",
                     "detailUrl": {
                       "rule": "@href",
+                      "regex": "^(/read/[a-z0-9-]+/?)$",
                       "replacements": [
                         {
-                          "pattern": "^https://www[.]creators[.]com/read/([a-z0-9-]+)/.+$",
+                          "pattern": "^/read/([a-z0-9-]+)/?$",
                           "replacement": "https://www.creators.com/features/$1"
                         }
                       ],
+                      "asUrl": true
+                    },
+                    "cover": {
+                      "rule": "img[src*=/api/images/resize/]@src",
+                      "regex": "^(https://www\\.creators\\.com/api/images/resize/\\d+/\\d+/aHR0cHM6Ly9jZG4uY3JlYXRvcnMuY29tL2ZlYXR1cmVzL[A-Za-z0-9_=-]+)$",
                       "asUrl": true
                     }
                   },
