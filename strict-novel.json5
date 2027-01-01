@@ -22291,22 +22291,24 @@
             "ui.search": {
               "list": {
                 "request": {
-                  "url": "https://www.biquge345.com/"
-                },
-                "catalog": {
-                  "pageSize": 30,
-                  "searchFields": [
-                    "title"
-                  ]
+                  "url": "https://m.biquge345.com/waps.php",
+                  "method": "POST",
+                  "body": {
+                    "s": "{{keyword}}",
+                    "submit": ""
+                  },
+                  "bodyType": "form",
+                  "timeoutMs": 26000
                 },
                 "response": {
-                  "list": "a[href~=^((https?:)?//www\\.biquge345\\.com)?/book/[0-9]+/$]",
+                  "list": "ul.liebiao2 > li:has(.ming a[href~=^((https?:)?//m\\.biquge345\\.com)?/shu/[0-9]+/$])",
                   "fields": {
-                    "title": "@text",
+                    "title": ".ming a@text",
                     "detailUrl": {
-                      "rule": "@href",
+                      "rule": ".ming a@href",
                       "asUrl": true
-                    }
+                    },
+                    "author": ".zuo@text"
                   },
                   "requiredFields": [
                     "title",
@@ -22319,7 +22321,14 @@
             "ui.detail": {
               "info": {
                 "request": {
-                  "url": "{{url}}"
+                  "url": "{{url}}",
+                  "timeoutMs": 36000,
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "domready"
+                    }
+                  }
                 },
                 "response": {
                   "item": "$",
@@ -22333,7 +22342,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "li a[href~=^((https?:)?//www\\.biquge345\\.com)?/chapter/[0-9]+/[0-9]+\\.html$]",
+                  "list": ".mululist a[href~=^((https?:)?//m\\.biquge345\\.com)?/chapter/[0-9]+/[0-9]+\\.html$]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -22346,13 +22355,24 @@
                     "url"
                   ]
                 },
-                "open": "ui.novel.read"
+                "open": "ui.novel.read",
+                "pagination": {
+                  "maxPages": 150,
+                  "nextRule": ".page a[href~=^((https?:)?//m\\.biquge345\\.com)?/shu/[0-9]+_[0-9]+/$]:matchesOwn(^\\s*下一页\\s*$)@href"
+                }
               }
             },
             "ui.novel.read": {
               "content": {
                 "request": {
-                  "url": "{{url}}"
+                  "url": "{{url}}",
+                  "timeoutMs": 36000,
+                  "webView": {
+                    "enabled": true,
+                    "wait": {
+                      "until": "domready"
+                    }
+                  }
                 },
                 "response": {
                   "item": "$",
