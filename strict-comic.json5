@@ -16169,7 +16169,7 @@
                   "method": "GET"
                 },
                 "response": {
-                  "list": "h1 a[href], h2 a[href], h3 a[href], a[rel=bookmark][href]",
+                  "list": "a[rel=bookmark][href^=\"https://www.optipess.com/comic/\"], a[rel=bookmark][href^=\"/comic/\"]",
                   "fields": {
                     "title": "@text",
                     "detailUrl": {
@@ -16193,26 +16193,42 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head title@text"
+                    "title": "head title@text",
+                    "chaptersUrl": {
+                      "rule": "span.post-date@text",
+                      "regex": "((?:19|20)[0-9]{2})",
+                      "replacements": [
+                        {
+                          "pattern": "^([0-9]{4})$",
+                          "replacement": "/archive/?archive_year=$1"
+                        }
+                      ],
+                      "asUrl": true
+                    }
                   }
                 }
               },
               "chapters": {
                 "request": {
-                  "reuse": "info"
+                  "url": "{{ui.detail.info.chaptersUrl}}"
                 },
                 "response": {
-                  "list": "head > title",
+                  "format": "html",
+                  "engine": "xpath",
+                  "list": "//*[local-name()='tr'][.//*[@href=$url] or preceding-sibling::*[.//*[@href=$url]]]//*[@href and starts-with(@href,'https://www.optipess.com/comic/')]",
                   "fields": {
-                    "title": "@text",
+                    "title": "./text()",
                     "url": {
-                      "join": [
-                        "{{url}}"
-                      ]
+                      "rule": "./@href",
+                      "asUrl": true
                     }
                   }
                 },
-                "open": "ui.comic.read"
+                "open": "ui.comic.read",
+                "fallbackItem": {
+                  "title": "{{ui.detail.info.title}}",
+                  "url": "{{url}}"
+                }
               }
             },
             "ui.comic.read": {
