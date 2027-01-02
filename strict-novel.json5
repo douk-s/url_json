@@ -18561,7 +18561,7 @@
                       "asUrl": true
                     }
                   },
-                  "list": "dd a",
+                  "list": "#list dt:contains(正文) ~ dd a[href]||dd a",
                   "requiredFields": [
                     "title",
                     "url"
