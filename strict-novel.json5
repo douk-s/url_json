@@ -9550,6 +9550,10 @@
                       1
                     ]
                   }
+                },
+                "pagination": {
+                  "nextMarkerRule": ".wp-pagenavi a.nextpostslink[href]@href",
+                  "maxPages": 100
                 }
               }
             },
