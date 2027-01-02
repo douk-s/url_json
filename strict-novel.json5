@@ -74477,10 +74477,12 @@
                   "pageSize": 30,
                   "searchFields": [
                     "title"
-                  ]
+                  ],
+                  "nextRule": "a[href=/files/old/]@href",
+                  "maxPages": 2
                 },
                 "response": {
-                  "list": "a[href~=^((https?:)?//www\\.kanunu8\\.com)?/book[0-9]+/[0-9]+/$]",
+                  "list": "a[href~=^((https?:)?//www\\.kanunu8\\.com)?/book[0-9]*/[0-9]+/(index\\.html)?$], a[href~=^((https?:)?//www\\.kanunu8\\.com)?/files/old/[0-9]{4}/[0-9]+\\.html$]",
                   "fields": {
                     "title": "@text",
                     "detailUrl": {
@@ -74514,7 +74516,7 @@
                   "reuse": "info"
                 },
                 "response": {
-                  "list": "li a[href~=^[0-9]+\\.html$]",
+                  "list": "li a[href~=^[0-9]+\\.html$], a[href~=^[0-9]+/[0-9]+\\.html$], td a[href~=^[0-9]+\\.html$]",
                   "fields": {
                     "title": "@text",
                     "url": {
@@ -74539,7 +74541,12 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "body": "#Article@html"
+                    "body": {
+                      "first": [
+                        "#Article@html",
+                        "td:has(> p > br):not(:has(a)):not(:has(script)):not(:has(img))@html"
+                      ]
+                    }
                   }
                 },
                 "output": {
