@@ -13751,6 +13751,16 @@
                       "join": [
                         "{{archiveUrl}}"
                       ]
+                    },
+                    "cover": {
+                      "rule": "@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://img.comicfury.com/comics/428/72285a1769874946b124149f628718049.jpg"
+                        }
+                      ],
+                      "regex": "^Game Warped - Archive$"
                     }
                   }
                 },
@@ -13770,7 +13780,17 @@
                 "response": {
                   "item": "$",
                   "fields": {
-                    "title": "head > title@text"
+                    "title": "head > title@text",
+                    "cover": {
+                      "rule": "head > title@text",
+                      "replacements": [
+                        {
+                          "pattern": "^.+$",
+                          "replacement": "https://img.comicfury.com/comics/428/72285a1769874946b124149f628718049.jpg"
+                        }
+                      ],
+                      "regex": "^Game Warped - Archive$"
+                    }
                   }
                 }
               },
